@@ -15,7 +15,8 @@ cp -r assets/screenshots _site/assets/
 # reach api.github.com keeps them; one who can gets the numbers of that moment.
 # Without the stamp a sticker would still say "yesterday" a fortnight later.
 stamp=$(git log -1 --format=%cI 2>/dev/null || true)
-repo="Lonely0710/jpop-live-calendar"
+repo="Lonely0710/live-doki-app"
+python3 scripts/mirror-downloads.py "$repo"
 share=$(curl -fsS --max-time 10 "https://api.github.com/repos/$repo/languages" 2>/dev/null |
 	tr -d ' \n' | tr ',' '\n' | awk -F: '{ n = $2 + 0; total += n; if ($1 ~ /"Go"/) go = n }
 		END { if (total > 0 && go > 0) printf "%.1f", 100*go/total }' || true)
