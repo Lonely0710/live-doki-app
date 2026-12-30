@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"path/filepath"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/atomicfile"
+	"livedoki/internal/crawler"
+	"livedoki/internal/domain"
+	"livedoki/locales"
 )
 
 // Version is the layout of the cache file. Bump it when the saved shape
@@ -18,6 +20,7 @@ import (
 const Version = 1
 
 type file struct {
+	crawler.RefreshState
 	Version       int                         `json:"version"`
 	SavedAt       time.Time                   `json:"saved_at"`
 	AppVersion    string                      `json:"app_version,omitempty"`
@@ -28,64 +31,70 @@ type file struct {
 // A corrupt file is renamed to "<path>.corrupt" (best effort) and
 // reported, so the app can start empty and write a new snapshot.
 func Load(path string) ([]domain.PublicAnnouncement, error) {
-	b, err := os.ReadFile(path)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("读取缓存 %s：%w", path, err)
-	}
+	anns, _, err := LoadWithRefresh(path)
+	return anns, err
+}
+
+// LoadWithRefresh also reads the per-source refresh times and website links.
+func LoadWithRefresh(path string) ([]domain.PublicAnnouncement, crawler.RefreshState, error) {
 	var f file
-	if err := json.Unmarshal(b, &f); err != nil {
-		moved := path + ".corrupt"
-		if rerr := os.Rename(path, moved); rerr != nil {
-			return nil, fmt.Errorf("缓存文件损坏（未能移到 %s：%v）：%w", moved, rerr, err)
-		}
-		return nil, fmt.Errorf("缓存文件损坏（已移到 %s）：%w", moved, err)
+	if ok, err := readSnapshot(path, locales.CacheKindMain(), &f); !ok || err != nil {
+		return nil, crawler.RefreshState{}, err
 	}
 	if f.Version != Version {
-		return nil, fmt.Errorf("缓存版本为 %d，当前只支持 %d，已忽略", f.Version, Version)
+		return nil, crawler.RefreshState{}, errors.New(locales.CacheVersionUnsupported(locales.CacheKindMain(), f.Version, Version))
 	}
-	return f.Announcements, nil
+	return f.Announcements, f.RefreshState, nil
 }
 
 // Save writes the announcements to path atomically. An empty list keeps
 // the previous snapshot: nothing new was learned, and a cache that failed
 // to load must not be replaced by an empty one.
 func Save(path, appVersion string, anns []domain.PublicAnnouncement) error {
+	return SaveWithRefresh(path, appVersion, anns, crawler.RefreshState{})
+}
+
+// SaveWithRefresh commits the schedule and its data in the same write.
+func SaveWithRefresh(path, appVersion string, anns []domain.PublicAnnouncement, state crawler.RefreshState) error {
 	if len(anns) == 0 {
 		return nil
 	}
-	b, err := json.Marshal(file{
+	return writeSnapshot(path, locales.CacheKindMain(), file{
 		Version:       Version,
 		SavedAt:       time.Now(),
 		AppVersion:    appVersion,
 		Announcements: anns,
+		RefreshState:  state,
 	})
+}
+
+// readSnapshot reports whether a snapshot was loaded. Both caches quarantine
+// malformed JSON but leave unsupported versions in place.
+func readSnapshot(path, label string, dst any) (bool, error) {
+	b, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return false, nil
+	}
 	if err != nil {
-		return fmt.Errorf("编码缓存：%w", err)
+		return false, fmt.Errorf("%s: %w", locales.CacheReadFailed(label, path), err)
 	}
-	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return fmt.Errorf("创建缓存目录 %s：%w", dir, err)
+	if err := json.Unmarshal(b, dst); err != nil {
+		moved := path + ".corrupt"
+		if rerr := os.Rename(path, moved); rerr != nil {
+			return false, fmt.Errorf("%s: %w", locales.CacheCorruptMoveFailed(label, moved, rerr.Error()), err)
+		}
+		return false, fmt.Errorf("%s: %w", locales.CacheCorruptMoved(label, moved), err)
 	}
-	tmp, err := os.CreateTemp(dir, ".cache-*.tmp")
+	return true, nil
+}
+
+func writeSnapshot(path, label string, snapshot any) error {
+	b, err := json.Marshal(snapshot)
 	if err != nil {
-		return fmt.Errorf("创建缓存临时文件：%w", err)
+		return fmt.Errorf("%s: %w", locales.CacheEncodeFailed(label), err)
 	}
-	name := tmp.Name()
-	if _, err := tmp.Write(b); err != nil {
-		tmp.Close()
-		os.Remove(name)
-		return fmt.Errorf("写入缓存：%w", err)
-	}
-	if err := tmp.Close(); err != nil {
-		os.Remove(name)
-		return fmt.Errorf("写入缓存：%w", err)
-	}
-	if err := os.Rename(name, path); err != nil {
-		os.Remove(name)
-		return fmt.Errorf("替换缓存 %s：%w", path, err)
+	if err := atomicfile.Write(path, b, 0o600); err != nil {
+		return fmt.Errorf("%s: %w", locales.CacheWriteFailed(label, path), err)
 	}
 	return nil
 }

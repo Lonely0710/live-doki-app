@@ -1,16 +1,13 @@
 package config
 
 import (
-	"bytes"
 	"errors"
-	"fmt"
-	"os"
-	"path/filepath"
+	"slices"
 	"strings"
 
 	"gopkg.in/yaml.v3"
 
-	"jpop-live-calendar/locales"
+	"livedoki/locales"
 )
 
 // RemoveSource deletes the source id from the configuration file at
@@ -18,72 +15,24 @@ import (
 // and returns the file it wrote. A configuration read from the built-in
 // copy is written, without the source, to UserPath, which Load then reads.
 func RemoveSource(path, id string) (string, error) {
-	var src []byte
-	target := path
-	switch {
-	case path == Embedded:
-		src = embedded
-		p, err := UserPath()
-		if err != nil {
-			return "", err
-		}
-		target = p
-	case strings.HasPrefix(path, Embedded):
-		// The user's file is broken and the app runs on the defaults:
-		// writing would replace the file being fixed.
-		return "", errors.New(locales.ConfigBadFile())
-	default:
-		b, err := os.ReadFile(path)
-		if err != nil {
-			return "", err
-		}
-		src = b
-	}
-	out, err := removeSource(src, id)
-	if err != nil {
-		return "", err
-	}
-	if _, err := Parse(out); err != nil {
-		return "", fmt.Errorf("%s", locales.ConfigInvalidAfterRemove(err.Error()))
-	}
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return "", err
-	}
-	tmp := target + ".tmp"
-	if err := os.WriteFile(tmp, out, 0o644); err != nil {
-		return "", err
-	}
-	if err := os.Rename(tmp, target); err != nil {
-		os.Remove(tmp)
-		return "", err
-	}
-	return target, nil
+	return editSources(path, func(data []byte) ([]byte, error) {
+		return removeSource(data, id)
+	}, locales.ConfigInvalidAfterRemove)
 }
 
 // removeSource cuts the lines of one item of the sources list out of a
 // sources.yaml: from the comments right above it to the comments right
 // above what follows it, which belong to the next.
 func removeSource(b []byte, id string) ([]byte, error) {
-	var doc yaml.Node
-	if err := yaml.Unmarshal(b, &doc); err != nil {
+	_, seq, next, err := sourceList(b)
+	if err != nil {
 		return nil, err
 	}
-	if len(doc.Content) == 0 || doc.Content[0].Kind != yaml.MappingNode {
-		return nil, errors.New(locales.ConfigNotMapping())
-	}
-	root := doc.Content[0]
-	var seq *yaml.Node
-	next := 0 // the line of the key after sources, 0 at the end
-	for i := 0; i+1 < len(root.Content); i += 2 {
-		if root.Content[i].Value == "sources" {
-			seq = root.Content[i+1]
-			if i+2 < len(root.Content) {
-				next = root.Content[i+2].Line
-			}
-		}
-	}
-	if seq == nil || seq.Kind != yaml.SequenceNode {
+	if seq.Kind != yaml.SequenceNode {
 		return nil, errors.New(locales.ConfigNoSources())
+	}
+	if seq.Style&yaml.FlowStyle != 0 {
+		return nil, errors.New(locales.ConfigCannotLocate())
 	}
 	at := -1
 	for i, item := range seq.Content {
@@ -94,7 +43,7 @@ func removeSource(b []byte, id string) ([]byte, error) {
 		}
 	}
 	if at < 0 {
-		return nil, fmt.Errorf("%s", locales.ConfigNoSourceId(id))
+		return nil, errors.New(locales.ConfigNoSourceId(id))
 	}
 	lines := strings.SplitAfter(string(b), "\n")
 	end := len(lines) // exclusive, 0-based
@@ -115,16 +64,5 @@ func removeSource(b []byte, id string) ([]byte, error) {
 	for end < len(lines) && strings.TrimSpace(lines[end]) == "" && (start == 0 || strings.TrimSpace(lines[start-1]) == "") {
 		end++
 	}
-	var out bytes.Buffer
-	for _, l := range lines[:start] {
-		out.WriteString(l)
-	}
-	for _, l := range lines[end:] {
-		out.WriteString(l)
-	}
-	return out.Bytes(), nil
+	return []byte(strings.Join(slices.Delete(lines, start, end), "")), nil
 }
-
-func isComment(l string) bool { return strings.HasPrefix(strings.TrimSpace(l), "#") }
-
-func isBlankOrComment(l string) bool { return strings.TrimSpace(l) == "" || isComment(l) }

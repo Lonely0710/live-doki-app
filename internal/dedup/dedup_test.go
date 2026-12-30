@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 func at(day, hour int) time.Time { return time.Date(2026, 10, day, hour, 0, 0, 0, domain.Tokyo) }
@@ -193,5 +193,205 @@ func TestIncludeFilter(t *testing.T) {
 	}, Options{Include: func(id string) bool { return id != "demo" }})
 	if len(res.Events) != 0 {
 		t.Fatal("excluded source should not build events")
+	}
+}
+
+func TestSamePageCancellationKeepsPriorChanges(t *testing.T) {
+	s := NewStore()
+	a := ann("site", "https://example.org/tour", "ステラリウム TOUR 2026", "▼公演情報\n11月8日（日）東京 Spotify O-EAST\nOPEN 17:00 / START 18:00", at(1, 9))
+	a.ArtistHints = []string{"ステラリウム"}
+	s.Put(a)
+	a.RawText = strings.Replace(a.RawText, "18:00", "19:00", 1)
+	a.FetchedAt = at(1, 10)
+	s.Put(a)
+	a.Title = "【公演中止】" + a.Title
+	a.FetchedAt = at(1, 11)
+	s.Put(a)
+	if s.Put(a) != Unchanged {
+		t.Fatal("duplicate created a new revision")
+	}
+	for _, locale := range []string{"zh-Hans", "ja", "en"} {
+		res := Build(s.All(), Options{Locale: locale})
+		if len(res.Events) != 1 {
+			t.Fatalf("expected one show: %+v", res.Events)
+		}
+		e := res.Events[0]
+		if e.Status != domain.StatusCancelled || len(e.Changes) != 2 || e.Changes[0].Old != "18:00" || e.Changes[0].New != "19:00" || e.Changes[1].New != domain.StatusCancelled.Label(locale) || !e.Changes[1].At.Equal(a.FetchedAt) {
+			t.Fatalf("edits for %s: %+v", locale, e)
+		}
+	}
+}
+
+func TestConflictingOfficialClocksRequireReview(t *testing.T) {
+	a := ann("schedule", "https://example.org/live", "DOME TOUR", "2028.04.01(土) 北海道 大和ハウス プレミストドーム\n15:00 / 17:00", at(1, 9))
+	a.ArtistHints = []string{"Official髭男dism"}
+	a.Schedule = true
+	b := a
+	b.URL = "https://example.org/tour"
+	b.RawText = strings.Replace(a.RawText, "15:00 / 17:00", "15:30 / 17:30", 1)
+	r := Build([]domain.PublicAnnouncement{a, b}, Options{})
+	if len(r.Events) != 1 || !r.Events[0].NeedsReview || len(r.Events[0].AnnouncementIDs) != 2 || len(r.Events[0].Changes) != 2 {
+		t.Fatalf("%+v", r.Events)
+	}
+}
+
+func TestLinkRoundsSubstringTourMatch(t *testing.T) {
+	show := ann("live", "https://example.org/party", "one room party vol.8【東京】（＊FC会員限定ライブ）", "2027.09.02(木) 東京 豊洲PIT\nOPEN 18:00 / START 19:00", at(1, 9))
+	show.ArtistHints = []string{"back number"}
+	show.Schedule = true
+	ticket := ann("live", "https://example.org/party_ticket", "back number fanclub tour 2027 one room party vol.8", "◆チケット情報\nFC会員様限定受付（抽選制）\n受付期間\n2026年11月24日（火）18:00 ～\n2026年12月4日（金）18:59\n当選発表\n2026年12月24日（木）12:00", at(1, 10))
+	ticket.ArtistHints = []string{"back number"}
+	ticket.Schedule = true
+	r := Build([]domain.PublicAnnouncement{show, ticket}, Options{Artists: []domain.Artist{{Name: "back number"}}})
+	if len(r.Events) != 1 || len(r.Rounds) != 1 {
+		t.Fatalf("events=%d rounds=%d", len(r.Events), len(r.Rounds))
+	}
+	if len(r.Rounds[0].EventIDs) != 1 || r.Rounds[0].EventIDs[0] != r.Events[0].ID {
+		t.Fatalf("round not linked: %+v", r.Rounds[0])
+	}
+	if tourMatch("tour 2026", "my tour 2026") {
+		t.Fatal("short generic tour name must not substring-match")
+	}
+}
+
+func TestStoreDeleteAndPruneSources(t *testing.T) {
+	s := NewStore()
+	s.Put(ann("keep", "https://a.example/1", "t1", "b1", at(1, 9)))
+	s.Put(ann("drop", "https://b.example/1", "t2", "b2", at(1, 10)))
+	s.Put(ann("demo", "https://c.example/1", "t3", "b3", at(1, 11)))
+	if n := s.DeleteSource("drop"); n != 1 {
+		t.Fatalf("DeleteSource = %d, want 1", n)
+	}
+	if n := s.PruneSources(func(id string) bool { return id == "keep" }); n != 1 {
+		t.Fatalf("PruneSources = %d, want 1", n)
+	}
+	if got := s.All(); len(got) != 1 || got[0].SourceID != "keep" {
+		t.Fatalf("remaining = %+v", got)
+	}
+}
+
+func TestRoundDedupModeSuffix(t *testing.T) {
+	a := ann("live", "https://example.org/a", "OFFICIAL HIGE DANDISM DOME TOUR 2027-2028", "▼チケット受付情報\n≪年・月会員先行≫\n受付期間:2027年1月28日(木)12:00~2027年2月19日(金)23:59", at(1, 9))
+	a.ArtistHints = []string{"Official髭男dism"}
+	a.Schedule = true
+	b := ann("live", "https://example.org/b", "OFFICIAL HIGE DANDISM DOME TOUR 2027-2028", "▼チケット受付情報\n【年・月会員先行(抽選受付)】\n受付期間:2027年1月28日(木)12:00~2027年2月19日(金)23:59", at(1, 10))
+	b.ArtistHints = []string{"Official髭男dism"}
+	b.Schedule = true
+	r := Build([]domain.PublicAnnouncement{a, b}, Options{Artists: []domain.Artist{{Name: "Official髭男dism"}}})
+	if len(r.Rounds) != 1 {
+		t.Fatalf("expected 1 merged round, got %d: %+v", len(r.Rounds), r.Rounds)
+	}
+}
+
+func TestSameVenueMatineeAndRepeat(t *testing.T) {
+	if venueMatch("東京ドーム", "東京ドームシティホール") || !venueMatch("東京ドーム", "TOKYO DOME") || !venueMatch("京セラドーム大阪", "Kyocera Dome Osaka") || !venueMatch("広島グリーンアリーナ", "Hiroshima Green Arena (広島グリーンアリーナ)") {
+		t.Fatal("venue alias boundary")
+	}
+	a := ann("live", "https://a.example/1", "フィルムコンサート", `2026年8月1日(土) 神奈川 パシフィコ横浜 開場11:30 開演13:00
+2026年8月1日(土) 神奈川 パシフィコ横浜 開場16:30 開演18:00`, at(1, 1))
+	a.Schedule = true
+	a.ArtistHints = []string{"milet"}
+	b := a
+	b.URL = "https://a.example/2"
+	b.RawText = strings.Split(a.RawText, "\n")[1]
+	r := Build([]domain.PublicAnnouncement{a, b}, Options{})
+	if len(r.Events) != 2 || r.Events[0].ID == r.Events[1].ID || len(r.Events[1].AnnouncementIDs) != 2 || len(r.Events[0].Changes) > 0 {
+		t.Fatalf("%+v", r.Events)
+	}
+}
+
+func TestScopedSalesAndSeparateApplications(t *testing.T) {
+	a := ann("live", "https://a.example/1", "Vaundy JAPAN ARENA TOUR 2027-2028", `2027年5月1日(土) 大阪 大阪城ホール
+2028年2月11日(金・祝) 東京 国立代々木競技場 第一体育館
+VAWS先行
+12月21日(月)12:00～12月27日(日)23:59`, at(1, 9))
+	a.Schedule = true
+	a.ArtistHints = []string{"Vaundy"}
+	b := a
+	b.URL = "https://a.example/2"
+	b.RawText = strings.Replace(a.RawText, "VAWS先行", "VAWS先行東京公演", 1)
+	c := b
+	c.URL = "https://a.example/3"
+	c.RawText = strings.Replace(b.RawText, "12月21日(月)12:00～12月27日(日)23:59", "3月2日(月)12:00～3月16日(月)23:59", 1)
+	for _, aa := range [][]domain.PublicAnnouncement{{a, b, c}, {c, b, a}} {
+		r := Build(aa, Options{})
+		if len(r.Rounds) != 2 || r.Rounds[0].ID == r.Rounds[1].ID {
+			t.Fatalf("rounds %+v", r.Rounds)
+		}
+		for _, sale := range r.Rounds {
+			if len(sale.EventIDs) != 1 || sale.EventIDs[0] != r.Events[1].ID {
+				t.Fatalf("scope %+v", sale)
+			}
+		}
+	}
+}
+
+func TestVenueCheckFollowsRevisionAndTokyoDate(t *testing.T) {
+	a := ann("live", "https://a.example/tour", "WORLD TOUR", `2027/02/04(Thu) Oakland OAKLAND ARENA`, at(1, 1))
+	a.Schedule = true
+	a.ArtistHints = []string{"米津玄師"}
+	local := time.Date(2027, 2, 4, 20, 0, 0, 0, time.FixedZone("PST", -8*3600))
+	a.Checks = []domain.ScheduleCheck{{Date: domain.DateOf(local, local.Location()), Venue: "Oakland OAKLAND ARENA", URL: "https://venue.example/event", FetchedAt: at(2, 1), Text: "8:00 PM", Start: &local}}
+	s := NewStore()
+	s.Put(a)
+	b := a
+	b.Checks = nil
+	s.Put(b)
+	r := Build(s.All(), Options{})
+	if len(r.Events) != 1 || r.Events[0].StartDate.String() != "2027-02-05" || r.Events[0].StartAt == nil || r.Events[0].StartAt.String() != "13:00" || len(r.Announcements) != 2 || len(r.Events[0].AnnouncementIDs) != 2 || len(r.Events[0].Changes) == 0 {
+		t.Fatalf("%+v", r.Events)
+	}
+	b.RawText += "\nSTART 18:00"
+	s.Put(b)
+	r = Build(s.All(), Options{})
+	if len(r.Announcements) != 1 || r.Events[0].StartDate.String() != "2027-02-04" || r.Events[0].StartAt == nil || r.Events[0].StartAt.String() != "18:00" {
+		t.Fatalf("stale check: %+v", r.Events)
+	}
+	a.Checks[0].Venue = "A different hall"
+	if e := Build([]domain.PublicAnnouncement{a}, Options{}).Events[0]; e.StartAt != nil {
+		t.Fatalf("wrong venue: %+v", e)
+	}
+}
+
+func TestVerifiedFestivalDays(t *testing.T) {
+	a := ann("live", "https://a.example/tour", "NUMBER SHOT", `2026.08.01(土) 福岡 みずほPayPayドーム福岡
+2026.08.02(日) 福岡 みずほPayPayドーム福岡`, at(1, 1))
+	a.Schedule = true
+	a.ArtistHints = []string{"なとり"}
+	a.Checks = []domain.ScheduleCheck{{Date: domain.Date{Year: 2026, Month: 8, Day: 1}, Venue: "みずほPayPayドーム福岡", URL: "https://organizer.example/timetable", FetchedAt: at(2, 1), Text: "8/1 なとり", OnlyAppearance: true}}
+	c := make(ParseCache)
+	if r := c.Build([]domain.PublicAnnouncement{a}, Options{}); len(r.Events) != 1 || r.Events[0].StartDate.Day != 1 {
+		t.Fatalf("%+v", r.Events)
+	}
+	a.Checks = nil
+	if r := c.Build([]domain.PublicAnnouncement{a}, Options{}); len(r.Events) != 2 {
+		t.Fatal("check modified cached parse")
+	}
+}
+
+func TestLinkedNoticeWithOneRemainingShow(t *testing.T) {
+	a := ann("schedule", "https://example.org/special/", "Aimer 15th Anniversary PROJECT “NORANEKO”", `2026.11.3(火・祝) 横浜BUNTAI open 16:30 / start 17:30
+2027.1.23(土) 東京国際フォーラム ホールA open 16:30 / start 17:30
+NIGHT OWLS 最速先行
+11月14日(土)12:00～11月23日(月・祝)23:59
+15周年“NORANEKO”ロゴとライブロゴを、`, at(1, 9))
+	a.ArtistHints = []string{"Aimer"}
+	a.Schedule = true
+	b := a
+	b.URL = "https://example.org/news"
+	b.Title = "Sing like a Stray Cat"
+	b.RawText = `▼特設サイトはこちら
+https://example.org/special/
+【チケット情報】
+NIGHT OWLS 海外会員最速先行
+11月14日(土)12:00～11月23日(月・祝)23:59`
+	r := Build([]domain.PublicAnnouncement{a, b}, Options{})
+	if len(r.Events) != 2 || len(r.Rounds) != 2 || strings.Contains(r.Events[0].Title, "ロゴ") {
+		t.Fatalf("shows: %+v, rounds: %+v", r.Events, r.Rounds)
+	}
+	for _, round := range r.Rounds {
+		if len(round.EventIDs) != 1 || round.EventIDs[0] != r.Events[1].ID {
+			t.Fatalf("scope: %+v", round)
+		}
 	}
 }

@@ -27,7 +27,6 @@ func (a *App) InitLocale(tag string) {
 // system. The window redraws once MyGo reports the resolved language.
 func (a *App) ChooseLocale(tag string) {
 	a.langChoice = tag
-	a.langOpen = false
 	if a.opt.SaveLocale != nil {
 		if err := a.opt.SaveLocale(tag); err != nil {
 			log.Printf("locale.json: %v", err)

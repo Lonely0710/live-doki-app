@@ -1,8 +1,8 @@
-# Live Calendar — 公开数据源与艺人别名
+# LiveDoki — 公开数据源与艺人别名
 #
 # 读取顺序（找到即用）：
-#   1. 环境变量 LIVE_CALENDAR_CONFIG 指向的文件
-#   2. ~/Library/Application Support/Live Calendar/sources.yaml
+#   1. 环境变量 LIVEDOKI_CONFIG 指向的文件（兼容 LIVE_CALENDAR_CONFIG）
+#   2. ~/Library/Application Support/LiveDoki/sources.yaml
 #   3. 当前目录下的 config/sources.yaml（开发时就是本文件）
 #   4. 编译进 App 的本文件副本
 #
@@ -10,21 +10,26 @@
 # 每个站点请求间隔至少 delay（默认 2 秒）。不盲爬票务平台：票务链接只从
 # 官方公告里取得，并保留回到官方公告的来源。
 #
-# 两层来源（见 docs/jp_live_sources_and_crawling_guide.md）：
+# 两层来源按更新频率分别同步。
 #   layer: live   官方 LIVE / SCHEDULE 列表：发现新增演出与日程变更，每 12 小时
 #   layer: news   官方 NEWS / TICKET 公告：发现抽选受付、截止、追加与变更，每 4–6 小时
 #
 # kind: demo | rss | website | api
 #   rss      RSS 2.0 / RSS 1.0 / Atom。article.include（正则）只保留标题匹配的
-#            条目，适合厂牌 NEWS 这类混有多位艺人的 feed。article.title_only 为
-#            true 时先忽略 feed 自带摘要，只有打开原文页后才解析正文；max_age
-#            （如 30d）跳过旧条目。article.enabled 为 true 时，标题含 keywords 的
+#            条目，适合厂牌 / 事务所 NEWS 这类混有多位艺人的 feed 或列表页。
+#            article.title_only 为 true 时先忽略 feed 自带摘要，只有打开原文页
+#            后才解析正文；max_age（如 30d、180d）跳过旧条目（RSS 与 Sony Music
+#            api 均支持，website 可按链接首尾的 YYYY.MM.DD 筛选）。article.enabled 为 true 时，标题含 keywords 的
 #            条目会打开原文页，截取 body_start ~ body_end 之间的正文。
 #   website  艺人官网。没有 follow 时整页作为一条公告；有 follow（正则）时，
 #            该页是列表页：打开地址匹配 follow、且链接文字含 keywords
 #            （以 ^ 开头表示“以此开头”）、不含 exclude 的详情页，最多 max_per_sync 页。
-#            feature（正则）：从已读的页面里找到地址匹配的巡演专题页并一并读取
-#            （每次最多 3 页）——巡演专题由公告链接发现，不写死在配置里。
+#            feature（正则）：从已读的页面（含已读专题页的 1 跳子页，如 _ticket）
+#            里找到地址匹配的巡演专题页并一并读取（每次最多 4 页）——巡演专题由
+#            公告链接发现，不写死在配置里。配合 follow 与 article.item_title（不写
+#            item）时，同一巡演系列只先读 1 条代表详情页，专题页日期覆盖到的同系列
+#            其余场次跳过详情请求（支持剥离括号与末尾都道府县+公演，以及月历格
+#            外部日期上下文）；标题变化或新增场次仍会触发复查与专题刷新。
 #            article.item：有些站没有单篇地址，列表页把每条的标题、日期、正文都
 #            内联在同一页。写了 item（如 '<div class="trigger'）就按它切分，每段
 #            一条公告；item_title / item_date 指向该条自己的标题、日期标记，
@@ -36,23 +41,13 @@
 #            …/json/v2/artist/<目录>/live/…（Live 列表，日程层）与
 #            …/json/v2/artist/<目录>/information/…（NEWS，公告层，可用 keywords / exclude 过滤）。
 # interval: 自动同步间隔（Go duration，如 30m、6h、12h）；0 或不写表示只手动同步。
+# artists[].x_accounts: 公开的官方 X 账号列表，省略 @。未填写时尝试从艺人官网识别。
 # note:     说明（显示在“数据源”页），例如为什么默认关闭。
 # name / note 是界面源语言（简体中文）的写法。可选的 name_ja / name_en 与
 # note_ja / note_en 是同一数据源在日文、英文界面里的写法；切换界面语言后显示
 # 对应语言的那一条，没写的就显示 name / note 原文。自己新增的数据源不用写。
 
 sources:
-  - id: demo
-    name: 演示数据（虚构）
-    name_ja: 'デモデータ（架空）'
-    name_en: 'Demo data (fictional)'
-    kind: demo
-    enabled: false
-    interval: 0
-    note: 虚构示例数据，用于体验界面；与真实数据并列显示。
-    note_ja: '架空のサンプルデータ。画面を試すためのもので、実際のデータと並べて表示されます。'
-    note_en: 'Fictional sample data for trying the interface; shown alongside real data.'
-
   # ── 米津玄師 ──
   - id: official-yonezu
     name: 米津玄師 官网 LIVE
@@ -83,7 +78,7 @@ sources:
     follow: '^https://reissuerecords\.net/20\d\d/\d\d/\d\d/'
     article:
       keywords: [LIVE, チケット, 先行, 抽選, リセール, 公演, ツアー, TOUR]
-      exclude: [MV, GOODS]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
       max_per_sync: 3
       delay: 2s
 
@@ -98,10 +93,15 @@ sources:
     url: https://higedan.com/news/7/?range=future_event_end_time&sort=asc
     enabled: true
     interval: 12h
-    follow: '^https://higedan\.com/news/detail/\d+$'
+    # LIVE 和 NEWS 都把正文直接放在列表中。多场演出可共用同一个巡演专题。
     feature: '^https://event\.higedan\.com/feature/[A-Za-z0-9_]+$'
     article:
-      max_per_sync: 8
+      item: '<div class="trigger'
+      item_title: '<p class="tit">'
+      item_date: '<p class="date">'
+      body_start: '<div class="block--body">'
+      body_end: '</div>'
+      max_per_sync: 30
       delay: 2s
 
   - id: official-higedan-news
@@ -123,8 +123,8 @@ sources:
       item_date: '<p class="date">'
       body_start: '<div class="block--body">'
       max_per_sync: 4
-      # 站务维护类公告不是 Live 情报，挡在标题上。
-      exclude: [メンテナンス, グッズ, GOODS, 特典]
+      keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
       delay: 2s
 
   # 官方站维护 / 改版时的备用：只读厂牌 NEWS，不替代官方 LIVE 日程与抽选。
@@ -138,9 +138,9 @@ sources:
     url: https://news.ponycanyon.co.jp/tag/official%e9%ab%ad%e7%94%b7dism/feed/
     enabled: false
     interval: 6h
-    note: 仅厂牌新闻，可能缺少完整的 LIVE 日程与抽选；官方站维护时可启用。
-    note_ja: 'レーベルのニュースのみのため、LIVE 日程や抽選の情報が欠けることがあります。公式サイトのメンテナンス中に有効にしてください。'
-    note_en: 'Label news only: LIVE dates and lotteries may be missing. Turn it on while the official site is under maintenance.'
+    note: 仅厂牌新闻，日程可能不全。
+    note_ja: レーベルのニュースのみ。全公演は掲載されません。
+    note_en: Label news only. Some dates may be missing.
     article:
       enabled: true
       include: 'Official髭男dism|OFFICIAL HIGE DANDISM'
@@ -163,9 +163,31 @@ sources:
     enabled: true
     interval: 12h
     follow: '/schedule/detail/\d+$'
+    # 特设页（ringojamtour_shadows）采用定制 DOM（含隐藏票务切换块与 FAQ），
+    # 通用解析会把主办方与问答日期误读为场次，暂不开启 feature 折叠。
     article:
+      body_start: '<section class="section--detail'
+      body_end: '</section>'
       keywords: [^LIVE]
       max_per_sync: 12
+      delay: 2s
+
+  - id: official-mga-news
+    name: Mrs. GREEN APPLE 官网 NEWS
+    name_ja: 'Mrs. GREEN APPLE 公式 NEWS'
+    name_en: 'Mrs. GREEN APPLE Official NEWS'
+    kind: website
+    layer: news
+    artist: Mrs. GREEN APPLE
+    url: https://mrsgreenapple.com/news/1/
+    enabled: true
+    interval: 6h
+    follow: '/news/detail/\d+$'
+    feature: '^https://mrsgreenapple\.com/feature/(?:harmony|ceremony|babylon|zenjin)(?:_\d+)?/?(?:\?_normalbrowse_=1)?$'
+    article:
+      keywords: [Harmony, CEREMONY, ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
+      max_per_sync: 4
       delay: 2s
 
   # ── RADWIMPS ──
@@ -180,8 +202,27 @@ sources:
     enabled: true
     interval: 12h
     follow: '^https://radwimps\.jp/live/\d+/$'
+    feature: '^https://radwimps\.jp/[A-Za-z0-9_-]+/$'
     article:
+      max_age: 365d
       max_per_sync: 4
+      delay: 2s
+
+  - id: official-radwimps-news
+    name: RADWIMPS 官网 NEWS
+    name_ja: 'RADWIMPS 公式 NEWS'
+    name_en: 'RADWIMPS Official NEWS'
+    kind: website
+    layer: news
+    artist: RADWIMPS
+    url: https://radwimps.jp/news/
+    enabled: true
+    interval: 6h
+    follow: '^https://radwimps\.jp/news/\d+/$'
+    article:
+      keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
+      exclude: [ライブ全編, 武田祐介のゲスト出演, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
+      max_per_sync: 3
       delay: 2s
 
   # ── back number ──
@@ -196,7 +237,9 @@ sources:
     enabled: true
     interval: 12h
     follow: '^https://backnumber\.info/news/detail/\d+$'
+    feature: '^https://backnumber\.info/(?:feature/(?:oneroomparty(?:_vol\d+)?|(?:[A-Za-z0-9]+_)*[A-Za-z0-9]*(?i:tour|live)[A-Za-z0-9]*(?:_\d{4})?)(?:_ticket)?|[A-Za-z0-9_-]*(?i:tour|live)[A-Za-z0-9_-]*/?)(?:\?_normalbrowse_=1)?$'
     article:
+      item_title: '<p class="tit">'
       max_per_sync: 10
       delay: 2s
 
@@ -207,13 +250,14 @@ sources:
     kind: website
     layer: news
     artist: back number
-    url: https://backnumber.info/
+    url: https://backnumber.info/news/list/1
     enabled: true
     interval: 6h
     follow: '^https://backnumber\.info/news/detail/\d+$'
+    feature: '^https://backnumber\.info/(?:feature/(?:oneroomparty(?:_vol\d+)?|(?:[A-Za-z0-9]+_)*[A-Za-z0-9]*(?i:tour|live)[A-Za-z0-9]*(?:_\d{4})?)(?:_ticket)?|[A-Za-z0-9_-]*(?i:tour|live)[A-Za-z0-9_-]*/?)(?:\?_normalbrowse_=1)?$'
     article:
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, アイテム, store, 配信, キャンペーン, アプリ]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV, アイテム, store, 配信]
       max_per_sync: 3
       delay: 2s
 
@@ -228,6 +272,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/ryokusyaka/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-ryokushaka-news
     name: 緑黄色社会 官网 NEWS
@@ -240,8 +286,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [長屋晴子と穴見真吾の出演, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-yoasobi
     name: YOASOBI 官网 LIVE
@@ -253,6 +300,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/YOASOBI/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-yoasobi-news
     name: YOASOBI 官网 NEWS
@@ -265,8 +314,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-yuuri
     name: 優里 官网 LIVE
@@ -278,6 +328,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/yuri/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-yuuri-news
     name: 優里 官网 NEWS
@@ -290,8 +342,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-aimer
     name: Aimer 官网 LIVE
@@ -303,6 +356,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/aimer/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-aimer-news
     name: Aimer 官网 NEWS
@@ -315,8 +370,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-natori
     name: なとり LIVE/EVENT
@@ -328,6 +384,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/natori/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-natori-news
     name: なとり NEWS
@@ -340,8 +398,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-milet
     name: milet 官网 LIVE
@@ -353,6 +412,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/milet_music/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-milet-news
     name: milet 官网 NEWS
@@ -365,8 +426,9 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
   - id: official-kinggnu
     name: King Gnu 官网 LIVE
@@ -378,6 +440,8 @@ sources:
     url: https://www.sonymusic.co.jp/json/v2/artist/kinggnu/live/start/0/count/50
     enabled: true
     interval: 12h
+    article:
+      max_age: 180d
 
   - id: official-kinggnu-news
     name: King Gnu 官网 NEWS
@@ -390,12 +454,15 @@ sources:
     enabled: true
     interval: 6h
     article:
+      max_age: 180d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [【勢喜遊】, 【新井和輝】, 【常田大希】, 【井口理】, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
 
-  # ── Aimer 15 周年项目 ──
+  # ── Aimer 15 周年项目与新 FC ──
   - id: official-aimer-15th
     name: Aimer 15th “NORANEKO” LIVE
+    name_ja: 'Aimer 15th “NORANEKO” LIVE'
+    name_en: 'Aimer 15th “NORANEKO” LIVE'
     kind: website
     layer: live
     artist: Aimer
@@ -403,6 +470,22 @@ sources:
     enabled: true
     interval: 12h
     article:
+      delay: 2s
+
+  - id: official-aimer-nightowls
+    name: Aimer FC NIGHT OWLS お知らせ
+    name_ja: 'Aimer FC NIGHT OWLS お知らせ'
+    name_en: 'Aimer FC NIGHT OWLS News'
+    kind: website
+    layer: live
+    artist: Aimer
+    url: https://nightowls.aimer-official.com/news/3/
+    enabled: true
+    interval: 12h
+    follow: '/news/detail/\d+$'
+    feature: '^https://15th-noraneko\.aimer-official\.com/live/?$'
+    article:
+      max_per_sync: 4
       delay: 2s
 
   # ── 藤井風 ──
@@ -417,8 +500,9 @@ sources:
     enabled: true
     interval: 12h
     follow: '^https://fujiikaze\.com/tour/[a-z0-9-]+/$'
+    feature: '^https://hehn\.fujiikaze\.com/[a-z0-9-]+/?$'
     article:
-      max_per_sync: 3
+      max_per_sync: 2
       delay: 2s
 
   - id: official-fujiikaze-news
@@ -432,10 +516,11 @@ sources:
     enabled: true
     interval: 6h
     follow: '^https://fujiikaze\.com/news-article/news\d+/$'
-    feature: '^https://fujiikaze\.com/tour/[a-z0-9-]+/$'
+    feature: '^https://(?:fujiikaze\.com/tour|hehn\.fujiikaze\.com)/[a-z0-9-]{3,}/?$'
     article:
+      max_age: 120d
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール, リサイタル, Tour]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [POP UP STORE, Merch Stand, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV, out now, premiere, FULL PERFORMANCE]
       max_per_sync: 3
       delay: 2s
 
@@ -450,9 +535,6 @@ sources:
     url: https://www.hoshinogen.com/ticket/
     enabled: true
     interval: 6h
-    note: 官网没有 LIVE 日程，改读 TICKET 公告：受付、抽选、一般发售与公演信息。
-    note_ja: '公式サイトに LIVE 日程がないため、TICKET のお知らせを読みます：受付・抽選・一般発売・公演情報。'
-    note_en: 'The official site has no LIVE schedule, so this reads TICKET news: application windows, lotteries, general sales and show details.'
     follow: '^https://www\.hoshinogen\.com/ticket/detail/\?id=\d+$'
     article:
       exclude: [グッズ, GOODS, Live in Cinemas, 上映]
@@ -472,7 +554,7 @@ sources:
     follow: '^https://www\.hoshinogen\.com/news/detail/\?id=\d+$'
     article:
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
       max_per_sync: 3
       delay: 2s
 
@@ -484,12 +566,13 @@ sources:
     kind: website
     layer: live
     artist: Vaundy
-    url: https://vaundy.jp/news/2
+    url: https://vaundy.jp/news/2/
     enabled: true
     interval: 12h
     follow: '^https://vaundy\.jp/news/detail/\d+$'
-    feature: '^https://member\.vaundy\.jp/feature/[A-Za-z0-9_]*(?i:tour)'
+    feature: '^https://member\.vaundy\.jp/feature/[A-Za-z0-9_]*(?i:tour)[A-Za-z0-9_]*$'
     article:
+      item_title: '<h3>'
       exclude: [CANCELLED, 中止]
       max_per_sync: 10
       delay: 2s
@@ -501,14 +584,14 @@ sources:
     kind: website
     layer: news
     artist: Vaundy
-    url: https://vaundy.jp/news/1
+    url: https://vaundy.jp/news/1/
     enabled: true
     interval: 6h
     follow: '^https://vaundy\.jp/news/detail/\d+$'
-    feature: '^https://member\.vaundy\.jp/feature/[A-Za-z0-9_]*(?i:tour)'
+    feature: '^https://member\.vaundy\.jp/feature/[A-Za-z0-9_]*(?i:tour)[A-Za-z0-9_]*$'
     article:
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
       max_per_sync: 3
       delay: 2s
 
@@ -523,10 +606,28 @@ sources:
     url: https://ado-dokidokihimitsukichi-daigakuimo.com/
     enabled: false
     interval: 12h
-    note: 新官网由 JavaScript 渲染（Sheeta），服务端 HTML 无内容；改用下面的官方 NEWS。
-    note_ja: '新しい公式サイトは JavaScript（Sheeta）で描画され、サーバー側の HTML に中身がありません。下の公式 NEWS を使ってください。'
-    note_en: 'The new official site is drawn by JavaScript (Sheeta) with nothing in its server HTML; use the official NEWS source below instead.'
+    note: 官网需运行脚本，已启用事务所和厂牌新闻。
+    note_ja: 公式サイトは JavaScript が必要なため、事務所とレーベルのニュースを使用します。
+    note_en: The site requires JavaScript. Agency and label news are enabled.
     article:
+      delay: 2s
+
+  - id: official-ado-cloud9
+    name: Ado NEWS（Cloud Nine 官方事务所）
+    name_ja: 'Ado NEWS（Cloud Nine 公式事務所）'
+    name_en: 'Ado NEWS (Cloud Nine agency)'
+    kind: website
+    layer: news
+    artist: Ado
+    url: https://cloud9pro.co.jp/news/
+    enabled: true
+    interval: 6h
+    follow: '^https://cloud9pro\.co\.jp/news/p/\d+/$'
+    article:
+      include: '^Ado\b'
+      keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演, リセール]
+      exclude: [ゲストベーシスト, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
+      max_per_sync: 6
       delay: 2s
 
   - id: official-ado-news
@@ -536,13 +637,13 @@ sources:
     kind: website
     layer: news
     artist: Ado
-    url: https://www.universal-music.co.jp/ado/
+    url: https://www.universal-music.co.jp/ado/news/
     enabled: true
     interval: 6h
     follow: '/ado/news/20\d\d-\d\d-\d\d'
     article:
       keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, チケット, 開催決定, 出演]
-      exclude: [グッズ, GOODS, 特典, 配信リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リリース, アプリ, 返金受付]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
       max_per_sync: 3
       delay: 2s
 
@@ -559,6 +660,8 @@ sources:
     interval: 12h
     follow: '^https://zutomayo\.net/live/\d+$'
     article:
+      body_start: '<main class="ztmy-main'
+      body_end: '</main>'
       max_per_sync: 4
       delay: 2s
 
@@ -603,7 +706,7 @@ sources:
       max_per_sync: 2
       delay: 2s
       keywords: [出演, 公演, ツアー, TOUR, チケット, 受付, 先行, 抽選, 開催, 追加, 振替, 中止, 延期, ライブ]
-      exclude: [グッズ, GOODS, 特典, 配信, リリース, 放送, 上映, 雑誌, 掲載, インタビュー, レポート, キャンペーン, Blu-ray, DVD, アプリ, メンテナンス, サポートミュージシャン]
+      exclude: [suisがゲスト出演, グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, 配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV, サポートミュージシャン]
 
   # 官方站维护 / 改版时的备用：只读 Universal 厂牌 NEWS，不替代官方 LIVE 日程与抽选。
   - id: official-yorushika-label-news
@@ -616,9 +719,9 @@ sources:
     url: https://www.universal-music.co.jp/yorushika/feed/
     enabled: false
     interval: 6h
-    note: 仅 Universal 厂牌新闻，可能缺少完整的 LIVE 日程与抽选；官方站维护时可启用。
-    note_ja: 'Universal レーベルのニュースのみのため、LIVE 日程や抽選の情報が欠けることがあります。公式サイトのメンテナンス中に有効にしてください。'
-    note_en: 'Universal label news only: LIVE dates and lotteries may be missing. Turn it on while the official site is under maintenance.'
+    note: 仅厂牌新闻，日程可能不全。
+    note_ja: レーベルのニュースのみ。全公演は掲載されません。
+    note_en: Label news only. Some dates may be missing.
     article:
       enabled: true
       include: 'ヨルシカ|Yorushika'
@@ -645,6 +748,78 @@ sources:
       max_per_sync: 8
       delay: 2s
 
+  - id: official-atarayo-news
+    name: あたらよ 官网 NEWS
+    name_ja: 'あたらよ 公式 NEWS'
+    name_en: 'あたらよ Official NEWS'
+    kind: website
+    layer: news
+    artist: あたらよ
+    url: https://atarayo-jp.com/contents/news
+    enabled: true
+    interval: 6h
+    follow: '^https://atarayo-jp\.com/contents/\d+'
+    article:
+      keywords: [ツアー, TOUR, ライブ, LIVE, 公演, 先行, 抽選, 受付, チケット, 一般発売, 追加, 開催決定, 出演決定, リセール]
+      exclude: [グッズ, GOODS, 物販, 特典, 配信リリース, 先行配信, リリース, 放送, オンエア, 雑誌, 掲載, インタビュー, レポート, ライブレポート, Blu-ray, DVD, 映像, 上映, キャンペーン, ドラマ, メディア情報, 生配信, リスニングパーティ, Stationhead, Live Video, 公式ステーション, YouTube, 場外コンテンツ, フードパーク, POP-UP, ポストカード, デザイン缶, コラボ, 新商品, 会場先行販売, 同時購入, 完売御礼, 注意喚起, 不正売買, メンテナンス, アプリ, 返金受付, 通販, 会場受取, 店舗, 予約, MV]
+      max_per_sync: 3
+      delay: 2s
+
+  # ── 『ユイカ』 ──
+  - id: official-yuika
+    name: 『ユイカ』官网 LIVE/EVENT
+    name_ja: '『ユイカ』公式 LIVE/EVENT'
+    name_en: '『ユイカ』Official LIVE/EVENT'
+    kind: website
+    layer: news
+    artist: 『ユイカ』
+    url: https://yuika-official.jp/mob/news/diarKiji.php?cd=YI_NEWS&ct=LIVE_EVENT&site=YI
+    enabled: false
+    interval: 6h
+    follow: 'diarKijiShw\.php'
+    note: 官网限制抓取，已启用主办方日程。
+    note_ja: 公式サイトの取得制限により主催者の日程を使用します。
+    note_en: The site restricts crawling. Promoter schedules are enabled.
+    article:
+      keywords: [TOUR, LIVE, ライブ, ワンマン, 先行, 公演]
+      max_per_sync: 4
+      delay: 2s
+
+  # Official regional promoters publish artist listings without a login.
+  - id: official-yuika-sogo
+    name: 『ユイカ』关东公演（SOGO TOKYO）
+    name_ja: '『ユイカ』関東公演（SOGO TOKYO）'
+    name_en: 'Yuika Kanto shows (SOGO TOKYO)'
+    kind: website
+    layer: live
+    artist: 『ユイカ』
+    url: https://sogotokyo.com/artist/detail/1588
+    enabled: true
+    interval: 12h
+    follow: '^https://sogotokyo\.com/live_information/detail/\d+/?$'
+    article:
+      body_start: '<dt>EVENT TITLE</dt>'
+      body_end: '<dt>PRICE</dt>'
+      max_per_sync: 4
+      delay: 2s
+
+  - id: official-yuika-kyodo
+    name: 『ユイカ』关西公演（キョードー大阪）
+    name_ja: '『ユイカ』関西公演（キョードー大阪）'
+    name_en: 'Yuika Kansai shows (Kyodo Osaka)'
+    kind: website
+    layer: live
+    artist: 『ユイカ』
+    url: https://kyodo-osaka.co.jp/artist_list/detail/2740
+    enabled: true
+    interval: 12h
+    follow: '^https://kyodo-osaka\.co\.jp/search/detail/\d+/?$'
+    article:
+      body_start: '<th>日時</th>'
+      body_end: '<th>金額'
+      max_per_sync: 4
+      delay: 2s
+
   # ── 美波 ──
   - id: official-minami
     name: 美波 官网 LIVE SCHEDULE
@@ -656,7 +831,10 @@ sources:
     url: https://www.373official.com/pages/937733/schedule
     enabled: true
     interval: 12h
+    follow: '^https://www\.373official\.com/pages/[A-Za-z0-9]+$'
     article:
+      exclude: [グッズ, GOODS, 通販, 会場受取]
+      max_per_sync: 4
       delay: 2s
 
 # 头像：都是免账号的公开接口，按艺人名与别名查找，每秒至多 1 次请求。照片优先，
@@ -668,101 +846,98 @@ sources:
 #   itunes          只用 iTunes 的专辑封面。
 #   off             不联网查找，只用下面配置的 avatar_url / color，其余艺人按名字生成颜色。
 #   QQ 音乐这个接口腾讯没有公开文档；用的是专辑封面时，圆形里就是那张封面，
-#   主题色仍取自图里面积最大的色块。
+#   主题色从照片或封面中提取，忽略黑白灰背景和零散噪点。
 avatars: deezer
 
 # 艺人名与别名：同一艺人的不同写法会合并为一个艺人。
 #   avatar_url  头像地址（可选）。不填时按 avatars 的设置查找；填 none 表示不要头像。
-#   color       主题色（可选，#RRGGBB）。不填时取头像中面积最大的色块。
+#   color       主题色（可选，#RRGGBB）。不填时取头像代表色，缺少可用色彩时按名字生成。
 artists:
   - name: Official髭男dism
+    x_accounts: [officialhige]
     aliases: [ヒゲダン, Official HIGE DANdism, OFFICIAL HIGE DANDISM, Official Hige Dandism]
     official_url: https://higedan.com/
   - name: Mrs. GREEN APPLE
+    x_accounts: [AORINGOHUZIN]
     aliases: [ミセス, Mrs.GREEN APPLE, ミセスグリーンアップル]
     official_url: https://mrsgreenapple.com/
   - name: RADWIMPS
+    x_accounts: [RADWIMPS]
     aliases: [ラッドウィンプス]
     official_url: https://radwimps.jp/
   - name: back number
+    x_accounts: [backnumberstaff]
     aliases: [バックナンバー]
     official_url: https://backnumber.info/
   - name: 緑黄色社会
+    x_accounts: [ryokushaka]
     aliases: [リョクシャカ, Ryokuoushoku Shakai, Ryokushaka]
     official_url: https://www.ryokushaka.com/
   - name: YOASOBI
+    x_accounts: [YOASOBI_staff]
     aliases: [ヨアソビ]
     official_url: https://www.yoasobi-music.jp/
   - name: 藤井風
+    x_accounts: [fujiikazestaff]
     aliases: [Fujii Kaze, 藤井 風]
     official_url: https://fujiikaze.com/
   - name: 星野源
+    x_accounts: [gen_senden]
     aliases: [Gen Hoshino, 星野 源]
     official_url: https://www.hoshinogen.com/
   - name: Vaundy
+    x_accounts: [vaundy_engawa]
     aliases: [バウンディ]
     official_url: https://vaundy.jp/
   - name: Ado
+    x_accounts: [ado_staff, ado1024imokenp]
     aliases: [アド]
     official_url: https://ado-dokidokihimitsukichi-daigakuimo.com/
   - name: 優里
+    x_accounts: [yuuri_official]
     aliases: [Yuuri]
     official_url: https://www.yuuriweb.com/
   - name: Aimer
+    x_accounts: [Aimer_and_staff]
     aliases: [エメ]
     official_url: https://www.aimer-web.jp/
+    color: "#6B8EB6"
   - name: ZUTOMAYO
+    x_accounts: [zutomayo_staff, zutomayo]
     aliases: [ずっと真夜中でいいのに。, ずっと真夜中でいいのに, ずとまよ]
     official_url: https://zutomayo.net/
   - name: ヨルシカ
+    x_accounts: [nbuna_staff]
     aliases: [Yorushika]
     official_url: https://yorushika.com/
-    avatar_url: https://yorushika.com/apple-touch-icon.png
+    avatar_url: https://yorushika.com/ogimg.png
+    color: "#6AB4B8"
   - name: あたらよ
+    x_accounts: [Atarayo_band]
     aliases: [atarayo]
     official_url: https://atarayo-jp.com/
   - name: なとり
+    x_accounts: [Siritoriyowai_, otsumami_natori]
     aliases: [natori, Natori]
     official_url: https://www.sonymusic.co.jp/artist/natori/
   - name: 『ユイカ』
+    x_accounts: [yuika_singuitar]
     aliases: [ユイカ, yuika]
     official_url: https://yuika-official.jp/
   - name: milet
+    x_accounts: [milet_music]
     aliases: [ミレイ]
     official_url: https://www.milet.jp/
   - name: King Gnu
+    x_accounts: [KingGnu_JP]
     aliases: [キングヌー]
     official_url: https://kinggnu.jp/
+    color: "#A23C42"
   - name: 美波
+    x_accounts: [373STAFF]
     aliases: [Minami]
     official_url: https://www.373official.com/
   - name: 米津玄師
+    x_accounts: [hachi_08]
     aliases: [Kenshi Yonezu, ハチ]
     official_url: https://reissuerecords.net/
-
-  # 演示数据里的虚构艺人（follow: false = 只用于合并别名，不在「艺人」页常驻）
-  - name: ステラリウム
-    aliases: [Stellarium]
-    avatar_url: none
-    color: "#5B6CCF"
-    follow: false
-  - name: 夜光クラゲ
-    aliases: [Yakou Kurage]
-    avatar_url: none
-    color: "#2E9C9A"
-    follow: false
-  - name: Neon Orchard
-    aliases: [ネオンオーチャード]
-    avatar_url: none
-    color: "#C2457A"
-    follow: false
-  - name: 白昼夢ポスト
-    aliases: [Hakuchumu Post]
-    avatar_url: none
-    color: "#D98A2B"
-    follow: false
-  - name: ザ・クロマニヨンズ
-    aliases: [THE CRO-MAGNONS, クロマニヨンズ]
-    avatar_url: none
-    color: "#B8432F"
-    follow: false

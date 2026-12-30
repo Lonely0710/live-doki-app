@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Build the Windows installer of the app with packaging/windows/installer.nsi,
-# which draws the artwork of assets/installer/wizard.bmp and speaks the three
+# which draws the artwork of packaging/windows/wizard.bmp and speaks the three
 # languages of the app. mygo makes an installer too, but with the default
 # NSIS artwork and an English checkbox on the finish page; this one replaces
 # it (scripts/package.sh calls this script and falls back to mygo's when
 # makensis is missing).
 #
-# usage: scripts/windows-installer.sh --exe "build/windows-amd64/Live Calendar.exe" --out build/release/x-setup.exe
+# usage: scripts/windows-installer.sh --exe "build/windows-amd64/LiveDoki.exe" --out build/release/x-setup.exe
 #
 # Needs makensis (brew install makensis); the app name, version and
 # identifier come from mygo.json.
@@ -36,7 +36,7 @@ if ! command -v makensis >/dev/null 2>&1; then
   exit 1
 fi
 
-artwork="$root/assets/installer"
+artwork="$root/packaging/windows"
 script="$root/packaging/windows/installer.nsi"
 for f in "$exe" "$artwork/wizard.bmp" "$artwork/app.ico" "$script"; do
   if [[ ! -f "$f" ]]; then

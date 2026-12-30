@@ -13,8 +13,8 @@ import (
 	"syscall"
 	"unicode/utf16"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/resources/appicons"
+	"livedoki/config"
+	"livedoki/resources/appicons"
 )
 
 func persist(key string, done func(error)) {

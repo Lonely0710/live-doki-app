@@ -1,0 +1,26 @@
+# System deadline reminder notifications.
+
+reminder_title:
+  zh-Hans: "抽选截止提醒"
+  ja: "抽選締切リマインダー"
+  en: "Ticket deadline reminder"
+
+reminder_label:
+  args:
+    date: String
+  zh-Hans: "{date} 截止"
+  ja: "{date}締切"
+  en: "Closes {date}"
+
+reminder_label_at:
+  args:
+    date: String
+    time: String
+  zh-Hans: "{date} {time} 截止"
+  ja: "{date} {time}締切"
+  en: "Closes {date} at {time}"
+
+notify_unavailable:
+  zh-Hans: "系统通知不可用（需要打包后的 App）"
+  ja: "システム通知を利用できません（パッケージ化されたアプリが必要です）"
+  en: "System notifications are unavailable (a packaged app is required)"

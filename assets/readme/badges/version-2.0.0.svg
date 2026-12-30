@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34" role="img">
+  <title>LiveDoki v2.0.0</title>
+  <defs>
+    <path id="ticket" d="M3 0 H81.5 a2.5 2.5 0 0 0 5 0 H111 q3 0 3 3 v16 q0 3 -3 3 H86.5 a2.5 2.5 0 0 0 -5 0 H3 q-3 0 -3 -3 V3 Q0 0 3 0Z"/>
+    <clipPath id="edge"><use href="#ticket"/></clipPath>
+  </defs>
+  <g transform="translate(2 5) rotate(-3.6 57 11)">
+    <use href="#ticket" x="1.75" y="2.5" fill="#2E2A28" opacity=".28"/>
+    <use href="#ticket" fill="#F3ECDF"/>
+    <path fill="#E85A3A" d="M13 3.5 Q14 10 20.5 11 Q14 12 13 18.5 Q12 12 5.5 11 Q12 10 13 3.5Z"/>
+    <text x="23" y="16" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="700" fill="#2E2A28">v2.0.0</text>
+    <path clip-path="url(#edge)" fill="#E85A3A" d="M84 0h30v22h-30Z"/>
+    <g transform="translate(84 0)">
+      <path stroke="#2E2A28" stroke-dasharray="2 2" d="M0 2v18"/>
+      <path stroke="#FFFAF0" d="M5 5v12m2 0V5m6 0v12m2 0V5m4 0v12m5 0V5"/>
+      <path stroke="#FFFAF0" stroke-width="2.5" d="M10 5v12m12 0V5"/>
+    </g>
+    <use href="#ticket" fill="none" stroke="#2E2A28" stroke-width="1"/>
+  </g>
+</svg>

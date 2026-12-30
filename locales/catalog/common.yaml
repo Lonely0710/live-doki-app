@@ -1,0 +1,349 @@
+# Shared terms, actions, units, weekdays, and domain enum labels.
+# Any wording reused across 2+ features belongs here.
+
+common_cancel:
+  zh-Hans: "取消"
+  ja: "キャンセル"
+  en: "Cancel"
+
+common_close:
+  zh-Hans: "关闭"
+  ja: "閉じる"
+  en: "Close"
+
+common_delete:
+  zh-Hans: "删除"
+  ja: "削除"
+  en: "Delete"
+
+common_unknown:
+  zh-Hans: "未知"
+  ja: "不明"
+  en: "Unknown"
+
+common_tba:
+  zh-Hans: "未公布"
+  ja: "未定"
+  en: "TBA"
+
+common_today:
+  zh-Hans: "今天"
+  ja: "今日"
+  en: "Today"
+
+scope_all:
+  zh-Hans: "全部日期"
+  ja: "すべての日付"
+  en: "All dates"
+
+scope_today:
+  zh-Hans: "今天起"
+  ja: "今日から"
+  en: "From today"
+
+scope_past:
+  zh-Hans: "已过去"
+  ja: "過去"
+  en: "Past"
+
+event_type_festival:
+  zh-Hans: "Fes / 对拼 / 活动出演"
+  ja: "フェス / 対バン / イベント出演"
+  en: "Festival / joint show / event"
+
+event_type_event:
+  zh-Hans: "活动"
+  ja: "イベント"
+  en: "Event"
+
+event_type_solo:
+  zh-Hans: "专场 / 巡演"
+  ja: "ワンマン / ツアー"
+  en: "Solo show / tour"
+
+legend_live:
+  zh-Hans: "演出"
+  ja: "ライブ"
+  en: "Shows"
+
+legend_lottery:
+  zh-Hans: "抽选申请"
+  ja: "抽選受付"
+  en: "Lottery"
+
+legend_result:
+  zh-Hans: "结果公布"
+  ja: "結果発表"
+  en: "Results"
+
+legend_sale:
+  zh-Hans: "发售"
+  ja: "販売"
+  en: "Sale"
+
+legend_postponed:
+  zh-Hans: "延期/中止"
+  ja: "延期・中止"
+  en: "Postponed / cancelled"
+
+shows_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 场}}"
+  ja: "{n, plural, other {#公演}}"
+  en: "{n, plural, one {# show} other {# shows}}"
+
+shows_full_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 场演出}}"
+  ja: "{n, plural, other {#公演}}"
+  en: "{n, plural, one {# show} other {# shows}}"
+
+field_name:
+  zh-Hans: "名称"
+  ja: "名前"
+  en: "Name"
+
+field_name_placeholder:
+  zh-Hans: "例：某乐队官网 LIVE"
+  ja: "例：バンド公式ライブ情報"
+  en: "e.g. Official tour dates"
+
+field_kind:
+  zh-Hans: "类型"
+  ja: "種類"
+  en: "Type"
+
+field_layer:
+  zh-Hans: "内容"
+  ja: "内容"
+  en: "Content"
+
+field_interval:
+  zh-Hans: "同步间隔"
+  ja: "同期間隔"
+  en: "Sync interval"
+
+field_url:
+  zh-Hans: "地址"
+  ja: "URL"
+  en: "URL"
+
+field_artist_optional:
+  zh-Hans: "艺人（可选）"
+  ja: "アーティスト（任意）"
+  en: "Artist (optional)"
+
+field_artist_placeholder:
+  zh-Hans: "与配置中的艺人名一致"
+  ja: "設定と同じアーティスト名"
+  en: "Artist name from your settings"
+
+field_note_optional:
+  zh-Hans: "备注（可选）"
+  ja: "メモ（任意）"
+  en: "Note (optional)"
+
+field_note_placeholder:
+  zh-Hans: "显示在数据源卡片上"
+  ja: "データソースのカードに表示"
+  en: "Shown on the source card"
+
+entry_kind_lottery_open:
+  zh-Hans: "申请开始"
+  ja: "受付開始"
+  en: "Applications open"
+
+entry_kind_lottery_close:
+  zh-Hans: "申请截止"
+  ja: "受付締切"
+  en: "Applications close"
+
+entry_kind_result:
+  zh-Hans: "结果公布"
+  ja: "結果発表"
+  en: "Results announced"
+
+entry_kind_sale_open:
+  zh-Hans: "公开发售 / 先到先得"
+  ja: "一般発売・先着販売"
+  en: "Ticket sales open"
+
+entry_kind_lottery_open_short:
+  zh-Hans: "开始"
+  ja: "開始"
+  en: "Open"
+
+entry_kind_lottery_close_short:
+  zh-Hans: "截止"
+  ja: "締切"
+  en: "Close"
+
+entry_kind_result_short:
+  zh-Hans: "结果"
+  ja: "結果"
+  en: "Result"
+
+status_sold_out:
+  zh-Hans: "售罄"
+  ja: "完売"
+  en: "Sold out"
+
+status_postponed:
+  zh-Hans: "延期"
+  ja: "延期"
+  en: "Postponed"
+
+status_cancelled:
+  zh-Hans: "中止"
+  ja: "中止"
+  en: "Cancelled"
+
+status_announced:
+  zh-Hans: "已公布"
+  ja: "発表済み"
+  en: "Announced"
+
+round_fanclub:
+  zh-Hans: "FC 先行"
+  ja: "FC 先行"
+  en: "FC presale"
+
+round_official:
+  zh-Hans: "官方先行"
+  ja: "公式先行"
+  en: "Official presale"
+
+round_playguide:
+  zh-Hans: "售票平台先行"
+  ja: "プレイガイド先行"
+  en: "Ticket agency presale"
+
+round_general:
+  zh-Hans: "一般发售"
+  ja: "一般販売"
+  en: "General sale"
+
+round_other:
+  zh-Hans: "其他"
+  ja: "その他"
+  en: "Other"
+
+weekday_short_sun:
+  zh-Hans: "日"
+  ja: "日"
+  en: "Sun"
+
+weekday_short_mon:
+  zh-Hans: "一"
+  ja: "月"
+  en: "Mon"
+
+weekday_short_tue:
+  zh-Hans: "二"
+  ja: "火"
+  en: "Tue"
+
+weekday_short_wed:
+  zh-Hans: "三"
+  ja: "水"
+  en: "Wed"
+
+weekday_short_thu:
+  zh-Hans: "四"
+  ja: "木"
+  en: "Thu"
+
+weekday_short_fri:
+  zh-Hans: "五"
+  ja: "金"
+  en: "Fri"
+
+weekday_short_sat:
+  zh-Hans: "六"
+  ja: "土"
+  en: "Sat"
+
+weekday_long_sun:
+  zh-Hans: "周日"
+  ja: "日曜日"
+  en: "Sunday"
+
+weekday_long_mon:
+  zh-Hans: "周一"
+  ja: "月曜日"
+  en: "Monday"
+
+weekday_long_tue:
+  zh-Hans: "周二"
+  ja: "火曜日"
+  en: "Tuesday"
+
+weekday_long_wed:
+  zh-Hans: "周三"
+  ja: "水曜日"
+  en: "Wednesday"
+
+weekday_long_thu:
+  zh-Hans: "周四"
+  ja: "木曜日"
+  en: "Thursday"
+
+weekday_long_fri:
+  zh-Hans: "周五"
+  ja: "金曜日"
+  en: "Friday"
+
+weekday_long_sat:
+  zh-Hans: "周六"
+  ja: "土曜日"
+  en: "Saturday"
+
+date_range:
+  args:
+    from: String
+    to: String
+  zh-Hans: "{from} – {to}"
+  ja: "{from} – {to}"
+  en: "{from} – {to}"
+
+field_artist:
+  zh-Hans: "艺人"
+  ja: "アーティスト"
+  en: "Artist"
+
+field_venue:
+  zh-Hans: "场地"
+  ja: "会場"
+  en: "Venue"
+
+field_note:
+  zh-Hans: "备注"
+  ja: "メモ"
+  en: "Note"
+
+field_optional:
+  zh-Hans: "可选"
+  ja: "任意"
+  en: "Optional"
+
+common_sync_now:
+  zh-Hans: "立即同步"
+  ja: "今すぐ同期"
+  en: "Sync now"
+
+# Split-flap boards draw digits separately. Only inflect the trailing unit.
+stat_shows:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {场}}"
+  ja: "{n, plural, other {公演}}"
+  en: "{n, plural, one {show} other {shows}}"
+
+stat_tickets:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {项票务}}"
+  ja: "{n, plural, other {件のチケット情報}}"
+  en: "{n, plural, one {ticket date} other {ticket dates}}"

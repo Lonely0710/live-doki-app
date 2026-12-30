@@ -10,9 +10,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/geo"
+	"livedoki/config"
+	"livedoki/internal/domain"
+	"livedoki/internal/geo"
+	"livedoki/locales"
 )
 
 func mapApp(t *testing.T) *App {
@@ -81,7 +82,7 @@ func TestMapSelection(t *testing.T) {
 	m.box = ui.Rect{W: 800, H: 600}
 	s, ox, oy := m.camera(m.box)
 	cap := geo.Japan().Prefectures[geo.Japan().Find(prefs[0])].Capital
-	if got := m.hitMarker(st, ox+cap.X*s, oy+cap.Y*s); got < 0 {
+	if got := m.hitMarker(st, 0, ox+cap.X*s, oy+cap.Y*s); got < 0 {
 		t.Errorf("no marker on %s's capital", prefs[0])
 	}
 
@@ -98,6 +99,66 @@ func TestMapSelection(t *testing.T) {
 	}
 }
 
+func TestMapHitUsesVisibleCameraAndPaintedMarkers(t *testing.T) {
+	jp := geo.Japan()
+	tokyo, osaka := jp.Find("東京"), jp.Find("大阪")
+	m := mapView{
+		box:       ui.Rect{X: 252, Y: 184, W: 940, H: 610},
+		centred:   true,
+		zoom:      5,
+		center:    jp.Prefectures[osaka].Capital,
+		visZoom:   2,
+		visCenter: jp.Prefectures[tokyo].Capital,
+		smoothCam: true,
+	}
+	if got := m.hitPref(mapStats{}, 1, m.box.W/2, m.box.H/2); got != tokyo {
+		t.Fatalf("the visible prefecture should be Tokyo, got %d", got)
+	}
+	st := mapStats{byPref: map[string][]domain.Entry{"東京": make([]domain.Entry, 4), "神奈川": make([]domain.Entry, 2)}}
+	drawn := m.cachedMarkers(st, 2, m.box)
+	for _, mk := range drawn {
+		if got := m.hitPref(st, 2, mk.x-m.box.X, mk.y-m.box.Y); got != mk.pref {
+			t.Fatalf("marker %d hit %d at its painted center", mk.pref, got)
+		}
+		if &m.markers[0] != &drawn[0] {
+			t.Fatal("pointer tracking recomputed the painted marker layout")
+		}
+	}
+
+	s, ox, oy := m.drawCamera(m.box)
+	m.pan(12, -5)
+	s2, ox2, oy2 := m.camera(m.box)
+	if m.smoothCam || s2 != s || math.Abs(float64(ox2-ox-12)) > 0.01 || math.Abs(float64(oy2-oy+5)) > 0.01 {
+		t.Fatalf("drag interrupted zoom with a jump: scale %.3f to %.3f, delta %.2f %.2f", s, s2, ox2-ox, oy2-oy)
+	}
+}
+
+// Exercise changing cameras, including the hit test that follows a redraw.
+func BenchmarkMapGestureGeometry(b *testing.B) {
+	jp := geo.Japan()
+	st := mapStats{byPref: map[string][]domain.Entry{}}
+	for i, p := range jp.Prefectures {
+		st.byPref[p.Name] = make([]domain.Entry, 1+i%8)
+	}
+	for _, tc := range []struct {
+		name string
+		zoom float32
+	}{{"national", 1}, {"regional", 4}} {
+		b.Run(tc.name, func(b *testing.B) {
+			m := mapView{box: ui.Rect{X: 252, Y: 184, W: 940, H: 610}}
+			step := 0
+			for b.Loop() {
+				m.zoom = tc.zoom + float32(step%32)*0.01
+				s, ox, oy := m.camera(m.box)
+				m.updateOutlines(m.box, s, ox, oy)
+				m.cachedMarkers(st, 1, m.box)
+				m.hitMarker(st, 1, 400, 300)
+				step++
+			}
+		})
+	}
+}
+
 // TestMapPage drives the page in a window without a screen: the sidebar's
 // 地图 opens it with the inspector on all Japan, and choosing a
 // prefecture lists its shows. LIVE_CALENDAR_SNAPSHOT=dir saves pictures.
@@ -109,14 +170,23 @@ func TestMapPage(t *testing.T) {
 	if err := tt.Click("地图"); err != nil {
 		t.Fatal(err)
 	}
+	tt.Advance(300 * time.Millisecond)
 	tt.Frame()
 	if app.section != SectionMap {
 		t.Fatalf("section %v after clicking 地图", app.section)
 	}
-	if !tt.HasText("日本全国") {
-		t.Error("the inspector should show all Japan")
+	if app.inspectorShown() {
+		t.Fatal("floating inspector should start hidden on the map")
 	}
 	snapshot(t, tt, "map.png")
+	if err := tt.Click(locales.ToolbarInspectorShow(inspectorShortcut)); err != nil {
+		t.Fatal(err)
+	}
+	tt.Advance(300 * time.Millisecond)
+	tt.Frame()
+	if !tt.HasText("日本全国") {
+		t.Error("the floating inspector should show all Japan")
+	}
 
 	st := app.mapStats()
 	pref := "東京"
@@ -130,17 +200,37 @@ func TestMapPage(t *testing.T) {
 	if !tt.HasText(st.byPref[pref][0].Title) && !tt.HasText(app.artistNames(st.byPref[pref][0].ArtistIDs)) {
 		t.Errorf("%s's shows are not listed", pref)
 	}
+	if len(st.byPref[pref]) > 1 {
+		if err := tt.Click(locales.MapViewByVenue()); err != nil {
+			t.Fatalf("click By Venue toggle: %v", err)
+		}
+		tt.Frame()
+		if app.mapPrefView != 1 {
+			t.Fatalf("mapPrefView = %d, want 1 (by venue)", app.mapPrefView)
+		}
+		if err := tt.Click(locales.MapViewByDate()); err != nil {
+			t.Fatalf("click By Date toggle: %v", err)
+		}
+		tt.Frame()
+		if app.mapPrefView != 0 {
+			t.Fatalf("mapPrefView = %d, want 0 (by date)", app.mapPrefView)
+		}
+	}
 	snapshot(t, tt, "map-pref.png")
 
-	// Clicking a prefecture on the map chooses it too.
+	// Closing the inspector and clicking a map marker opens it on that prefecture.
+	app.inspector = false
+	tt.Advance(300 * time.Millisecond)
+	tt.Frame()
 	m := &app.mapCam
 	b := m.box
 	target := geo.Japan().Prefectures[geo.Japan().Find(st.prefs()[len(st.prefs())-1])]
 	s, ox, oy := m.camera(ui.Rect{W: b.W, H: b.H})
 	tt.ClickAt(b.X+ox+target.Capital.X*s, b.Y+oy+target.Capital.Y*s)
+	tt.Advance(300 * time.Millisecond)
 	tt.Frame()
-	if app.mapPref != target.Name {
-		t.Errorf("clicking %s's marker chose %q", target.Name, app.mapPref)
+	if !app.inspectorShown() || app.mapPref != target.Name {
+		t.Errorf("clicking %s's marker got inspector=%v pref=%q", target.Name, app.inspectorShown(), app.mapPref)
 	}
 	m.zoomAt(2.5, b.W*0.62, b.H*0.62)
 	tt.Frame()

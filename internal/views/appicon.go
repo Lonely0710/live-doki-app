@@ -5,28 +5,26 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
-	"jpop-live-calendar/resources/appicons"
+	"livedoki/internal/theme"
+	"livedoki/locales"
+	"livedoki/resources/appicons"
 )
 
-// appIconSize is the side of an icon in the App 图标 card, and appIconTile
-// the width of its tile, the name under the icon included.
+// appIconSize is the side of an icon in the App 图标 card.
 const (
-	appIconSize = 72
-	appIconTile = 112
+	appIconSize = 56
 )
 
 // appIconName is the name an icon reads by, under it and for assistive
 // technologies.
 func appIconName(key string) string {
 	switch key {
-	case appicons.SpotlightCalendar:
-		return locales.SettingsAppIconSpotlightCalendar()
-	case appicons.TicketSquare:
-		return locales.SettingsAppIconTicketSquare()
-	case appicons.SpotlightLive10:
-		return locales.SettingsAppIconSpotlightLive10()
+	case appicons.Chorus:
+		return locales.SettingsAppIconChorus()
+	case appicons.Ticket:
+		return locales.SettingsAppIconTicket()
+	case appicons.Showday:
+		return locales.SettingsAppIconShowday()
 	}
 	return locales.SettingsAppIconDefault()
 }
@@ -43,44 +41,56 @@ func (a *App) iconThumb(key string) *ui.Bitmap {
 	return b
 }
 
-// appIconCard is the 设置 card of the app icons, a row of its own under
-// General and Artists: every icon whole at 72 pt with its name, the chosen
-// one ringed in coral. A click applies the icon now and for good.
-func (a *App) appIconCard(c *ui.Context) {
-	card(c).FillWidth().Padding(12, 16, 14).Children(func() {
-		settingsHeading(c, locales.SettingsAppIcon(), "")
-		ui.Box(c).Height(1).FillWidth().Margin(10, 0, 12, 0).Background(theme.GridLine)
-		ui.Row(c).Gap(12).Padding(0, 12).AlignItems(ui.Start).Children(func() {
-			for _, key := range appicons.Keys {
-				a.appIconTile(c, key)
+// appIconGrid is the Settings Appearance sectioned card of app icons:
+// every icon whole at 56 pt with its name, the chosen one ringed in coral.
+// A click applies the icon now and for good.
+func (a *App) appIconGrid(c *ui.Context) {
+	sectionGroup(c, locales.SettingsAppIcon(), nil, func() {
+		a.settingsCard(c).FillWidth().Padding(16).Gap(12).Children(func() {
+			ui.Row(c).FillWidth().Gap(12).AlignItems(ui.Start).Wrap().Children(func() {
+				for _, key := range appicons.Keys {
+					a.appIconTile(c, key)
+				}
+			})
+			if a.appIconFailed {
+				ui.Text(c, locales.SettingsAppIconFailed()).FontSize(theme.FontCaption).
+					TextColor(theme.CoralText).Margin(2, 4, 0, 4)
 			}
 		})
-		if a.appIconFailed {
-			ui.Text(c, locales.SettingsAppIconFailed()).FontSize(theme.CaptionSize).
-				TextColor(theme.LiveCoral).Margin(10, 12, 0, 12)
-		}
 	})
 }
 
 func (a *App) appIconTile(c *ui.Context, key string) {
 	name := appIconName(key)
 	chosen := a.appIcon == key
-	b := ui.ButtonBase(c).Width(appIconTile).Padding(10, 6, 8).Radius(theme.Radius+4).
-		Label(name).Border(2, ui.Color{})
+	b := ui.ButtonBase(c.Key("appicon:"+key)).Grow(1).MinWidth(116).Padding(12, 8, 10).Radius(theme.CardRadius).
+		Label(name).Tooltip(name).Selected(chosen)
+	targetBG := theme.CardSurface
+	targetBD := theme.PaperRim
 	switch {
 	case chosen:
-		b.Border(2, theme.LiveCoral).Background(theme.SelectedBg)
+		targetBG = theme.Hover
+		targetBD = theme.Action
+	case b.Pressed():
+		targetBG = theme.Pressed
 	case b.Hovered():
-		b.Background(theme.Hover)
+		targetBG = theme.Hover
+	}
+	// A layout border changes both the flex basis and the caption baseline.
+	// Paint the ring inside the tile and keep the whole grid stationary.
+	rim := b.AnimateColor("tile-bd", targetBD, colorAnimFast())
+	b.Background(b.AnimateColor("tile-bg", targetBG, colorAnimFast())).Border(1, rim)
+	if chosen {
+		b.InsetShadow(0, 0, 0, 0.5, rim)
 	}
 	if b.Children(func() {
 		ui.Column(c).Gap(8).AlignItems(ui.Center).Children(func() {
 			if bmp := a.iconThumb(key); bmp != nil {
 				ui.Image(c, bmp).Fit(ui.Contain).Size(appIconSize, appIconSize).Shrink(0)
 			}
-			t := ui.Text(c, name).FontSize(12).SingleLine()
+			t := ui.Text(c, name).FontSize(theme.FontCaption).FontWeight(theme.WeightMedium).SingleLine()
 			if chosen {
-				t.Bold().TextColor(theme.LiveCoral)
+				t.TextColor(theme.CoralText)
 			} else {
 				t.TextColor(theme.TextSecondary)
 			}

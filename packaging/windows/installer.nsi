@@ -2,7 +2,7 @@
 ;
 ; mygo makes one too, but with the default NSIS artwork and an English
 ; checkbox on the finish page. This script draws the app's own artwork
-; (wizard.bmp, from assets/installer/wizard.svg) and speaks the three
+; (wizard.bmp, from packaging/windows/wizard.svg) and speaks the three
 ; languages of the app. @NAME@, @VERSION@, @ID@ and @EXE@ are filled in by
 ; the shell script; app.exe, app.ico and wizard.bmp sit next to this file
 ; in the temporary directory makensis runs in.

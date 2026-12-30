@@ -11,8 +11,8 @@ import (
 	"github.com/egoist/mygo/i18n"
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/config"
+	"livedoki/internal/domain"
 )
 
 // readCatalog reads one of the app's message catalogs: the texts the UI is
@@ -61,19 +61,39 @@ func renderedTexts(t *testing.T, tag string) []string {
 		tt.Frame()
 	}
 	collect()
+	// Exercise expanded sidebar and floating inspector as well as defaults.
+	app.sideHide = false
+	app.inspector = true
+	tt.Advance(350 * time.Millisecond)
+	collect()
 	for _, s := range []Section{SectionCalendar, SectionMap, SectionArtists, SectionSources, SectionSettings} {
 		app.section = s
+		if s == SectionSettings {
+			for tab := 0; tab < settingsTabCount; tab++ {
+				app.settingsTab = tab
+				collect()
+			}
+			continue
+		}
 		collect()
 	}
-	app.langOpen = true
-	app.userOpen = true
-	collect()
-	app.langOpen = false
-	app.userOpen = false
+	app.section = SectionCalendar
 	app.filterOpen = true
 	collect()
 	app.filterOpen = false
 	app.section = SectionSources
+	app.srcRoute = srcRouteArtist
+	for _, tab := range []int{srcArtistOverview, srcArtistShows, srcArtistSources} {
+		app.srcArtistTab = tab
+		collect()
+	}
+	app.srcRoute = srcRouteIndex
+	for _, tab := range []int{srcHubArtists, srcHubSources, srcHubIssues, srcHubLogs} {
+		app.srcHubTab = tab
+		collect()
+	}
+	app.srcRoute = srcRouteArtist
+	app.srcArtistTab = srcArtistOverview
 	app.sourceForm.open = true
 	collect()
 	out := make([]string, 0, len(seen))

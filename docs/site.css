@@ -1,0 +1,83 @@
+@font-face{font-family:"PP Editorial New";font-weight:800;font-style:normal;font-display:swap;src:url("../resources/PPEditorialNew-Ultrabold.otf") format("opentype")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-style:normal;font-display:swap;src:url("fonts/GeistMono.ttf") format("truetype")}
+@font-face{font-family:"CJK Serif SC";font-weight:400;src:local("Source Han Serif SC"),local("思源宋体"),local("SourceHanSerifSC-Regular"),local("Source Han Serif CN"),local("Noto Serif SC"),local("Noto Serif CJK SC"),local("Songti SC"),local("STSong"),local("SimSun");unicode-range:U+2E80-30FF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:"CJK Serif SC";font-weight:700;src:local("Source Han Serif SC Bold"),local("思源宋体 Bold"),local("SourceHanSerifSC-Bold"),local("Noto Serif SC Bold"),local("Noto Serif CJK SC Bold"),local("Songti SC Bold"),local("STSong Bold"),local("SimSun");unicode-range:U+2E80-30FF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+@font-face{font-family:"CJK Serif SC";font-weight:900;src:local("Source Han Serif SC Heavy"),local("思源宋体 Heavy"),local("SourceHanSerifSC-Heavy"),local("Noto Serif SC Black"),local("Noto Serif CJK SC Black"),local("Songti SC Black"),local("SimSun");unicode-range:U+2E80-30FF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
+:root{
+  --paper:#F3ECDF;--white:#FFFEFB;--ink:#2E2A28;--coral:#E85A3A;--action:#BB4025;
+  --spot:#FFD9A8;--mist:#D8D1C7;--ash:#8C847B;
+  --brand:"PP Editorial New",Georgia,serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","CJK Serif SC","Songti SC","STSong","SimSun",serif;
+  --ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans SC",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,"Geist Mono",monospace;
+  --board:"SF Mono",ui-monospace,Menlo,Consolas,"Hiragino Sans","PingFang SC","Microsoft YaHei",monospace;
+}
+html:lang(zh){--serif:"CJK Serif SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Songti SC","STSong","SimSun",serif}
+:lang(ja){--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP","CJK Serif SC","Songti SC","STSong","SimSun",serif}
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--action);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.mast,.mast .ml,.mast .mr,.edition,.lang,.btn,.cta{display:flex;align-items:center}
+.mast{justify-content:space-between;gap:14px;font:11px var(--mono);letter-spacing:.14em;padding:14px 0;border-bottom:1px solid var(--ink);text-transform:uppercase}
+.mast a{text-decoration:none}
+.mast a:hover{color:var(--action)}
+.mast .mr{gap:18px}
+.edition{gap:12px;white-space:nowrap}
+.edition img{width:34px;height:34px}
+.os{margin-left:12px;padding-left:12px;border-left:1px solid #b8afa4}
+.lang{border-radius:3px;border:1px solid var(--ink);overflow:hidden;flex-shrink:0}
+.lang button{font:600 10px var(--mono);letter-spacing:.06em;background:none;border:0;padding:3px 7px}
+.lang button[data-l=en]{font-size:12px;letter-spacing:0;padding:2px 7px}
+.lang button+button{border-left:1px solid var(--ink)}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline-offset:-3px}
+.brand{font:800 clamp(78px,12vw,152px)/1.05 var(--brand);letter-spacing:-.032em}
+.brand i{font-style:normal;color:var(--coral)}
+.cta{flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;justify-content:center;gap:10px;font:600 13px var(--mono);letter-spacing:.08em;padding:13px 20px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;text-transform:uppercase;transition:transform .2s,box-shadow .2s;box-shadow:4px 4px 0 var(--ink)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral)}}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn svg{width:18px;height:18px;flex-shrink:0;fill:currentColor}
+/* Use the completed frame at rest. Download and Check start with empty strokes. */
+.icon,.download-icon::before,.out-link::after,.history-link::after,.disclosure::after{
+  content:"";display:inline-block;flex:none;vertical-align:middle;
+  width:var(--size,18px);height:var(--size,18px);background:currentColor;
+  -webkit-mask:var(--symbol) 100% 0/auto 100% no-repeat;mask:var(--symbol) 100% 0/auto 100% no-repeat;
+  animation:var(--play-icon,none) var(--duration) steps(var(--steps))
+}
+.out-link::after{--size:1em;margin-left:.3em}
+.disclosure::after{--size:15px;margin-left:7px;transition:transform .2s}
+.disclosure[aria-expanded=true]::after{transform:rotate(180deg)}
+.close-icon{--size:21px}
+@keyframes kubai{from{mask-position:0% 0}to{mask-position:100% 0}}
+@media(hover:hover){:is(a,button):hover{--play-icon:kubai}}
+:is(a,button):focus-visible,.icon-tap,.ticket:focus-within+.hint{--play-icon:kubai}
+@media(hover:hover){.ticket:hover+.hint{--play-icon:kubai}}
+footer{border-top:3px double var(--ink);margin-top:40px;padding:22px 0 max(42px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){
+  .os{display:none}
+  .mast .mr{gap:12px}
+}
+@media(max-width:680px){
+  .wrap{padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  .mast{padding:8px 0;gap:8px;font-size:11px;letter-spacing:.02em}
+  .mast a.gh{white-space:nowrap}
+  .edition,.mast .mr{gap:8px}
+  .edition img{width:30px;height:30px}
+  .lang button{min-width:38px;min-height:38px;font-size:12px}
+  .mast a.edition,.mast a.gh{min-height:44px}
+  .mast a.edition{display:flex}
+  .cta .btn{min-height:46px}
+  .brand{font-size:clamp(44px,18vw,100px)}
+  .cta{gap:8px;margin-top:22px}
+  .cta .btn{flex:auto;padding:12px 8px;font-size:12px;white-space:nowrap}
+  footer{flex-direction:column;gap:6px;align-items:center;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body::before,#regions::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}

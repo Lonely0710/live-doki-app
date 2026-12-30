@@ -10,11 +10,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	icons "jpop-live-calendar/packages/spotlight-icons"
-
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/internal/icons"
+	"livedoki/internal/theme"
+	"livedoki/locales"
 )
 
 // sourceDraft is the 数据源 page's "新增数据源" form. It lives in the app
@@ -83,25 +82,19 @@ func parseSourceInterval(s string) time.Duration {
 // sized to what it holds, so choosing and typing read apart.
 func (a *App) sourceFormView(c *ui.Context) {
 	f := &a.sourceForm
-	card(c).Padding(16, 20).Gap(0).Children(func() {
-		ui.Row(c).Gap(12).AlignItems(ui.Start).Padding(0, 0, 14, 0).Children(func() {
-			ui.Column(c).Gap(3).Grow(1).Shrink(1).Children(func() {
-				ui.Text(c, locales.SourceFormTitle()).FontSize(15).Bold()
-				codeText(c, locales.SourceFormNote(), theme.CaptionSize).TextColor(theme.TextSecondary)
-			})
-			if iconButton(c, icons.Clear, locales.CommonCancel(), false, false).Clicked() {
-				f.open = false
-			}
-		})
-		formDivider(c)
+	preferenceGroup(c, locales.SourcesAdd(), func() {
+		if iconButton(c, icons.Clear, locales.CommonCancel(), false, false).Clicked() {
+			f.open = false
+		}
+	}, func() {
+		codeText(c, locales.SourceFormNote(), theme.FontCaption).TextColor(theme.TextSecondary).LineHeight(theme.LineBody).Margin(6, 0, 0, 0)
 		formSection(c, func() {
-			formLine(c, locales.FieldKind(), "", func() {
+			preferenceRow(c, locales.FieldKind(), "", func() {
 				segChoice(c, &f.kind, &f.seg[0], sourceKindIDs, sourceKindLabel, locales.FieldKind())
 			})
-			formLine(c, locales.FieldUrl(), "", func() {
+			preferenceRow(c, locales.FieldUrl(), "", func() {
 				ui.Column(c).Gap(5).Grow(1).Shrink(1).Children(func() {
-					ui.TextInput(c, &f.url).Width(460).MaxWidthPercent(100).Font("monospace").
-						Label(locales.FieldUrl()).Placeholder("https://")
+					settingInput(c, "url", &f.url, 460, locales.FieldUrl(), "https://").Font(theme.FontMono).AutoFocus()
 					help := locales.SourceFormHelpWebsite()
 					if f.kind == string(domain.SourceRSS) {
 						help = locales.SourceFormHelpRss()
@@ -109,14 +102,12 @@ func (a *App) sourceFormView(c *ui.Context) {
 					caption(c, help)
 				})
 			})
-			formLine(c, locales.FieldName(), "", func() {
-				ui.TextInput(c, &f.name).Width(300).MaxWidthPercent(100).Label(locales.FieldName()).
-					Placeholder(locales.FieldNamePlaceholder())
+			preferenceRow(c, locales.FieldName(), "", func() {
+				settingInput(c, "name", &f.name, 300, locales.FieldName(), locales.FieldNamePlaceholder())
 			})
 		})
-		formDivider(c)
 		formSection(c, func() {
-			formLine(c, locales.FieldLayer(), "", func() {
+			preferenceRow(c, locales.FieldLayer(), "", func() {
 				ui.Row(c).Gap(12).AlignItems(ui.Center).Shrink(1).Children(func() {
 					segChoice(c, &f.layer, &f.seg[1], sourceLayerIDs, sourceLayerLabel, locales.FieldLayer())
 					hint := locales.SourceLayerLiveHint()
@@ -126,30 +117,26 @@ func (a *App) sourceFormView(c *ui.Context) {
 					caption(c, hint).Shrink(1)
 				})
 			})
-			formLine(c, locales.FieldInterval(), "", func() {
+			preferenceRow(c, locales.FieldInterval(), "", func() {
 				segChoice(c, &f.interval, &f.seg[2], sourceIntervalIDs, sourceIntervalLabel, locales.FieldInterval())
 			})
 		})
-		formDivider(c)
 		formSection(c, func() {
-			formLine(c, locales.FieldArtist(), locales.FieldOptional(), func() {
-				ui.TextInput(c, &f.artist).Width(240).MaxWidthPercent(100).Label(locales.FieldArtistOptional()).
-					Placeholder(locales.FieldArtistPlaceholder())
+			preferenceRow(c, locales.FieldArtist(), locales.FieldOptional(), func() {
+				settingInput(c, "artist", &f.artist, 240, locales.FieldArtistOptional(), locales.FieldArtistPlaceholder())
 			})
-			formLine(c, locales.FieldNote(), locales.FieldOptional(), func() {
-				ui.TextInput(c, &f.note).Width(460).MaxWidthPercent(100).Label(locales.FieldNoteOptional()).
-					Placeholder(locales.FieldNotePlaceholder())
+			preferenceRow(c, locales.FieldNote(), locales.FieldOptional(), func() {
+				settingInput(c, "note", &f.note, 460, locales.FieldNoteOptional(), locales.FieldNotePlaceholder())
 			})
 		})
-		formDivider(c)
 		ui.Row(c).Gap(10).AlignItems(ui.Center).Padding(14, 0, 0, 0).Children(func() {
 			ui.Column(c).Gap(3).Grow(1).Shrink(1).Children(func() {
 				if f.err != "" {
-					ui.Text(c, f.err).FontSize(12.5).Bold().TextColor(theme.StatusError)
+					ui.Text(c, f.err).FontSize(theme.FontCaption).FontWeight(theme.WeightMedium).LineHeight(theme.LineBody).TextColor(theme.DestructiveText)
 				}
 				caption(c, locales.SourceFormAfter())
 			})
-			if ui.Button(c, locales.CommonCancel()).Clicked() {
+			if cancelButton(c).Clicked() {
 				f.open = false
 			}
 			if primaryButton(c, locales.SourceFormAdd()).Clicked() {
@@ -159,31 +146,9 @@ func (a *App) sourceFormView(c *ui.Context) {
 	})
 }
 
-// formLabelW is the width of the form's label column.
-const formLabelW = 104
-
-// formSection is a block of form lines between two dividers.
+// formSection is a block of form lines separated by whitespace.
 func formSection(c *ui.Context, lines func()) {
-	ui.Column(c).Gap(12).Padding(14, 0).Children(lines)
-}
-
-// formDivider is the hairline between the blocks of a form.
-func formDivider(c *ui.Context) {
-	ui.Box(c).Height(1).FillWidth().Background(theme.MistGray.Alpha(0.8))
-}
-
-// formLine is one labelled control: the label, and a note such as 可选 under
-// it, in the label column; the control on the right.
-func formLine(c *ui.Context, label, note string, control func()) {
-	ui.Row(c).Gap(16).AlignItems(ui.Start).Children(func() {
-		ui.Column(c).Width(formLabelW).Shrink(0).Gap(1).Padding(6, 0, 0, 0).Children(func() {
-			ui.Text(c, label).FontSize(13).Bold()
-			if note != "" {
-				caption(c, note)
-			}
-		})
-		ui.Row(c).Grow(1).Shrink(1).AlignItems(ui.Center).MinHeight(30).Children(control)
-	})
+	ui.Column(c).Padding(8, 0).Children(lines)
 }
 
 // segChoice is a segmented control over stable IDs: idx is the index it
@@ -197,40 +162,8 @@ func segChoice(c *ui.Context, sel *string, idx *int, ids []string, label func(st
 			*idx = i
 		}
 	}
-	seg := ui.SegmentedBase(c, idx, len(ids))
-	seg.Track.Height(30).Padding(2).Gap(2).Radius(theme.Radius).AlignItems(ui.Center).
-		Background(theme.PaperIvory).Border(1, theme.MistGray).Shrink(0).Label(aria).Children(func() {
-		for i, text := range labels {
-			s := seg.Segment(i).Height(24).Padding(0, 12).Radius(theme.Radius - 2).AlignItems(ui.Center).Label(text)
-			switch {
-			case *idx == i:
-				s.Background(theme.LiveCoral)
-			case s.Hovered():
-				s.Background(theme.Hover)
-			}
-			s.Children(func() {
-				t := ui.Text(c, text).FontSize(12.5).SingleLine()
-				if *idx == i {
-					t.Bold().TextColor(theme.CloudWhite)
-				}
-			})
-		}
-	})
+	segmentedChoice(c, idx, labels, aria, nil)
 	*sel = ids[*idx]
-}
-
-// primaryButton is the coral button of a form's main action.
-func primaryButton(c *ui.Context, text string) ui.Element {
-	b := ui.ButtonBase(c).Height(30).Padding(0, 16).Radius(theme.Radius).Label(text).Background(theme.LiveCoral)
-	switch {
-	case b.Pressed():
-		b.Background(theme.LiveCoral.Alpha(0.8).Over(theme.InkCharcoal))
-	case b.Hovered():
-		b.Background(theme.LiveCoral.Alpha(0.88).Over(theme.InkCharcoal))
-	}
-	return b.Children(func() {
-		ui.Text(c, text).FontSize(13).Bold().TextColor(theme.CloudWhite).SingleLine()
-	})
 }
 
 // draftSource validates the form and builds the source it names.

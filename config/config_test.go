@@ -8,21 +8,24 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 func TestDefault(t *testing.T) {
 	c := Default()
-	if len(c.Sources) < 2 || c.Sources[0].Kind != domain.SourceDemo {
+	if len(c.Sources) < 1 {
 		t.Fatalf("sources = %+v", c.Sources)
 	}
-	yz := c.Sources[1]
+	yz := c.Sources[0]
 	if yz.ID != "official-yonezu" || yz.Kind != domain.SourceOfficialSite || yz.Artist != "米津玄師" || yz.Interval != 12*time.Hour || yz.Layer != domain.LayerLive || yz.Article.MaxPerSync != 3 || yz.Article.Delay != 2*time.Second {
 		t.Errorf("official-yonezu = %+v", yz)
 	}
 	for _, s := range c.Sources {
 		if s.ID == "skream-news" {
 			t.Error("skream-news is still configured")
+		}
+		if s.ID == "demo" || s.Kind == domain.SourceDemo {
+			t.Error("demo source is still configured")
 		}
 	}
 	if len(c.Artists) == 0 {
@@ -35,15 +38,15 @@ func TestDefault(t *testing.T) {
 // in the "数据源" page or in its buttons' tooltips.
 func TestSourceTranslations(t *testing.T) {
 	c := Default()
-	demo := c.Sources[0]
+	yz := c.Sources[0]
 	for tag, want := range map[string]string{
-		"zh-Hans": "演示数据（虚构）",
-		"":        "演示数据（虚构）",
-		"ja":      "デモデータ（架空）",
-		"en":      "Demo data (fictional)",
-		"ja-JP":   "デモデータ（架空）",
+		"zh-Hans": "米津玄師 官网 LIVE",
+		"":        "米津玄師 官网 LIVE",
+		"ja":      "米津玄師 公式 LIVE",
+		"en":      "米津玄師 Official LIVE",
+		"ja-JP":   "米津玄師 公式 LIVE",
 	} {
-		if got := demo.DisplayName(tag); got != want {
+		if got := yz.DisplayName(tag); got != want {
 			t.Errorf("DisplayName(%q) = %q, want %q", tag, got, want)
 		}
 	}
@@ -165,7 +168,7 @@ func TestRemoveSource(t *testing.T) {
 		t.Fatalf("RemoveSource = %q, %v", got, err)
 	}
 	b, _ := os.ReadFile(path)
-	if bytes.Contains(b, []byte("id: official-yonezu\n")) || !bytes.Contains(b, []byte("# Live Calendar")) {
+	if bytes.Contains(b, []byte("id: official-yonezu\n")) || !bytes.Contains(b, []byte("# LiveDoki")) {
 		t.Errorf("file after removal:\n%s", b)
 	}
 	if _, err := RemoveSource(path, "nope"); err == nil {
@@ -173,5 +176,29 @@ func TestRemoveSource(t *testing.T) {
 	}
 	if _, err := RemoveSource(Embedded+"（broken）", "demo"); err == nil {
 		t.Error("wrote over a broken file")
+	}
+}
+
+func TestRemoveSourceRejectsInlineList(t *testing.T) {
+	const data = "sources: [{id: one, kind: demo}, {id: two, kind: demo}]\n"
+	if _, err := removeSource([]byte(data), "two"); err == nil {
+		t.Fatal("line-based removal would delete both sources")
+	}
+}
+
+func TestPublicAccounts(t *testing.T) {
+	for _, a := range Default().Artists {
+		if len(a.XAccounts) == 0 {
+			t.Errorf("no official handle for %s", a.Name)
+		}
+	}
+	for _, bad := range []string{"@example", "a-b", "name, NAME", "account_12345678", "https://x.com/a"} {
+		if _, err := Parse([]byte("artists:\n  - name: Artist\n    x_accounts: [" + bad + "]\n")); err == nil {
+			t.Errorf("accepted %s", bad)
+		}
+	}
+	c, err := Parse([]byte("artists:\n  - name: Artist\n    x_accounts: [stage_42, staff_42]\n  - name: Second"))
+	if err != nil || len(c.Artists[0].XAccounts) != 2 || len(c.Artists[1].XAccounts) != 0 {
+		t.Fatal(c, err)
 	}
 }

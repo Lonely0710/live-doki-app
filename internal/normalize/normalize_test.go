@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 func TestText(t *testing.T) {
@@ -81,6 +81,15 @@ func TestURL(t *testing.T) {
 	if got := URL("https://x.jp/news/1/?utm_source=rss#top"); got != "https://x.jp/news/1" {
 		t.Fatal(got)
 	}
+	if got := URL("https://mrsgreenapple.com/feature/harmony_2?_normalbrowse_=1"); got != "https://mrsgreenapple.com/feature/harmony_2" {
+		t.Fatal(got)
+	}
+}
+
+func TestTextInvisibleChars(t *testing.T) {
+	if got := Text("12:00\u2060～\u200b13:00\ufeff"); got != "12:00~13:00" {
+		t.Fatalf("Text = %q", got)
+	}
 }
 
 func TestSplitPrefectureCitiesAndRepeats(t *testing.T) {
@@ -90,6 +99,9 @@ func TestSplitPrefectureCitiesAndRepeats(t *testing.T) {
 		"その他 香港・AsiaWorld-Arena": "|香港・AsiaWorld-Arena",
 		"広島 広島LIVE VANQUISH":     "広島|広島LIVE VANQUISH",
 		"東京 東京ドーム":               "東京|東京ドーム",
+		"GLION ARENA KOBE（兵庫県）":  "兵庫|GLION ARENA KOBE",
+		"Zepp Sapporo(北海道)":      "北海道|Zepp Sapporo",
+		"(上海) CANCELLED":         "|(上海) CANCELLED",
 	} {
 		p, v := SplitPrefecture(in)
 		if p+"|"+v != want {

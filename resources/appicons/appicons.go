@@ -6,18 +6,17 @@ package appicons
 
 import "embed"
 
-// The keys of the icons, in the order the settings show them. prefs.json
-// keeps one of them; Default is the icon the app is built with
-// (resources/icon.png).
+// Keep the existing preference keys and Windows shortcut filenames across
+// the artwork change. Default is also the bundle icon (resources/icon.png).
 const (
-	Default           = "default"
-	SpotlightCalendar = "spotlight-calendar"
-	TicketSquare      = "ticket-square"
-	SpotlightLive10   = "spotlight-live10"
+	Default = "default"
+	Chorus  = "spotlight-live10"
+	Ticket  = "ticket-square"
+	Showday = "spotlight-calendar"
 )
 
-// Keys lists the icons in the order the settings show them.
-var Keys = []string{Default, SpotlightCalendar, TicketSquare, SpotlightLive10}
+// Keys follows the artwork order: Wink, Chorus, Ticket, Show Day.
+var Keys = []string{Default, Chorus, Ticket, Showday}
 
 //go:embed thumbs/*.png
 var thumbs embed.FS
@@ -41,9 +40,7 @@ func Normalize(key string) string {
 	return Default
 }
 
-// Thumb is the 144-px picture of an icon for the settings card (72 pt on
-// a Retina screen): the tile itself, its transparent margin trimmed, so
-// every icon shows whole and at the same size.
+// Thumb is the 144-px tile for the settings card, without the transparent margin.
 func Thumb(key string) []byte {
 	b, _ := thumbs.ReadFile("thumbs/" + Normalize(key) + ".png")
 	return b

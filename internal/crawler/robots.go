@@ -3,10 +3,10 @@ package crawler
 import (
 	"bufio"
 	"context"
+	"io"
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 )
 
 // robots holds the rules of robots.txt that apply to the app: the group
@@ -75,7 +75,6 @@ func (f *Fetcher) loadRobots(ctx context.Context, hs *hostState, u *url.URL) *ro
 	}
 	req.Header.Set("User-Agent", f.ua())
 	resp, err := f.Client.Do(req)
-	hs.last = time.Now()
 	if err != nil {
 		// Unreachable for now: RFC 9309 says to crawl nothing until it can
 		// be read, and the fetcher retries soon (robotsRetryTTL).
@@ -84,11 +83,15 @@ func (f *Fetcher) loadRobots(ctx context.Context, hs *hostState, u *url.URL) *ro
 	defer resp.Body.Close()
 	switch {
 	case resp.StatusCode >= 500:
+		// Drain the small error body so Go's HTTP transport keeps the TCP/TLS
+		// connection alive for the real request that follows.
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 		// A site under maintenance often answers robots.txt itself with a
 		// 503. Treat it as disallowed for now, but retry soon: it is not a
 		// rule the site chose.
 		return &robots{disallow: []string{"/"}, unavailable: true, status: resp.StatusCode}
 	case resp.StatusCode >= 400:
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 		return &robots{} // no robots.txt (any 4xx): no rules, as RFC 9309 says
 	}
 	return parseRobots(resp.Body, "livecalendar")

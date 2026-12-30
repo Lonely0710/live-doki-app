@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"github.com/egoist/mygo/ui"
+
+	"livedoki/internal/theme"
 )
 
 // TestMain registers the app's own faces before any test runs: the window
@@ -13,9 +15,7 @@ import (
 // shows rather than a serif the machine happens to have.
 func TestMain(m *testing.M) {
 	for _, f := range []struct{ path, name string }{
-		{"../../resources/Pacifico-Regular.ttf", "Pacifico"},
-		{"../../resources/EBGaramond-Regular.ttf", "EB Garamond"},
-		{"../../resources/PPEditorialNew-Ultrabold.otf", "PP Editorial New"},
+		{"../../resources/PPEditorialNew-Ultrabold.otf", theme.FontBrand},
 	} {
 		b, err := os.ReadFile(f.path)
 		if err != nil {

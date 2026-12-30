@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"time"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/crawler"
+	"livedoki/config"
+	"livedoki/internal/crawler"
 )
 
 // NewGetters returns the getters the app uses for a config's avatars

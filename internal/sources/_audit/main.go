@@ -21,11 +21,11 @@ import (
 	"strings"
 	"time"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/crawler"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/parser"
-	"jpop-live-calendar/internal/sources"
+	"livedoki/config"
+	"livedoki/internal/crawler"
+	"livedoki/internal/domain"
+	"livedoki/internal/parser"
+	"livedoki/internal/sources"
 )
 
 func main() {

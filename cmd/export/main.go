@@ -16,20 +16,19 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"path/filepath"
 	"sort"
 	"time"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/cache"
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/crawler"
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/geo"
+	"livedoki/config"
+	"livedoki/internal/atomicfile"
+	"livedoki/internal/buildinfo"
+	"livedoki/internal/cache"
+	"livedoki/internal/catalog"
+	"livedoki/internal/crawler"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
+	"livedoki/internal/geo"
 )
-
-const version = "1.2.1"
 
 type moment struct {
 	Date string `json:"date"`           // YYYY-MM-DD, Asia/Tokyo
@@ -75,11 +74,12 @@ type round struct {
 	Review   bool     `json:"needs_review,omitempty"`
 }
 
+// Only publish the sync state. Raw errors can include local network details
+// and belong in the build log.
 type source struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
 	State string `json:"state"`
-	Err   string `json:"error,omitempty"`
 	Count int    `json:"announcements"`
 }
 
@@ -122,12 +122,13 @@ func main() {
 	sch := crawler.New(cat, srcs)
 	sch.Timeout = *timeout
 	if *cachePath != "" {
-		anns, err := cache.Load(*cachePath)
+		anns, state, err := cache.LoadWithRefresh(*cachePath)
 		if err != nil {
 			log.Printf("cache: %v", err)
 		}
 		cat.SetInclude(sch.Enabled)
 		cat.Restore(anns)
+		sch.RestoreRefreshState(state)
 		log.Printf("cache: %d announcements restored", len(anns))
 	}
 
@@ -147,29 +148,20 @@ func main() {
 		log.Fatal("every source failed; keeping the previous data")
 	}
 	if *cachePath != "" {
-		if err := os.MkdirAll(filepath.Dir(*cachePath), 0o755); err == nil {
-			if err := cache.Save(*cachePath, version, cat.Announcements()); err != nil {
-				log.Printf("cache: %v", err)
-			}
+		if err := cache.SaveWithRefresh(*cachePath, buildinfo.Version, cat.Announcements(), sch.RefreshState()); err != nil {
+			log.Printf("cache: %v", err)
 		}
 	}
 
 	o := build(cat.Snapshot(), sch, cfg)
-	if err := os.MkdirAll(filepath.Dir(*out), 0o755); err != nil {
-		log.Fatal(err)
+	j, err := json.MarshalIndent(o, "", " ")
+	if err != nil {
+		log.Fatalf("编码日历数据：%v", err)
 	}
-	j, _ := json.MarshalIndent(o, "", " ")
-	if err := os.WriteFile(*out, append(j, '\n'), 0o644); err != nil {
+	if err := atomicfile.Write(*out, append(j, '\n'), 0o644); err != nil {
 		log.Fatal(err)
 	}
 	fmt.Printf("%s: %d artists, %d upcoming shows, %d open rounds\n", *out, len(o.Artists), len(o.Events), len(o.Rounds))
-}
-
-func tokyo() *time.Location {
-	if l, err := time.LoadLocation("Asia/Tokyo"); err == nil {
-		return l
-	}
-	return time.FixedZone("JST", 9*3600)
 }
 
 func mom(m *domain.Moment) *moment {
@@ -191,10 +183,9 @@ func clock(c *domain.Clock) string {
 }
 
 func build(s *catalog.Snapshot, sch *crawler.Scheduler, cfg config.Config) output {
-	loc := tokyo()
 	now := time.Now()
-	today := domain.DateOf(now, loc)
-	o := output{GeneratedAt: now.UTC().Truncate(time.Second), Version: version, Timezone: "Asia/Tokyo",
+	today := domain.DateOf(now, domain.Tokyo)
+	o := output{GeneratedAt: now.UTC().Truncate(time.Second), Version: buildinfo.Version, Timezone: domain.TokyoName,
 		Artists: []artist{}, Events: []event{}, Rounds: []round{}, Sources: []source{}}
 
 	colors := map[string]string{}
@@ -271,7 +262,7 @@ func build(s *catalog.Snapshot, sch *crawler.Scheduler, cfg config.Config) outpu
 	sort.SliceStable(o.Artists, func(i, j int) bool { return o.Artists[i].Name < o.Artists[j].Name })
 
 	for _, st := range sch.Statuses() {
-		src := source{ID: st.Config.ID, Name: st.Config.Name, State: string(st.State), Err: st.LastRun.Err, Count: s.PerSource[st.Config.ID]}
+		src := source{ID: st.Config.ID, Name: st.Config.Name, State: string(st.State), Count: s.PerSource[st.Config.ID]}
 		if !st.Config.Enabled {
 			src.State = "disabled"
 		}

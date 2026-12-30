@@ -14,7 +14,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 	"golang.org/x/text/width"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 // Text folds compatibility characters (KANGXI radicals such as "⽇" to
@@ -22,7 +22,7 @@ import (
 // unifies wave dashes and trims each line's spaces.
 func Text(s string) string {
 	s = norm.NFKC.String(width.Fold.String(s))
-	s = strings.NewReplacer("〜", "~", "～", "~", "−", "-", "‐", "-", "–", "-", "\u00a0", " ", "\r\n", "\n", "\r", "\n").Replace(s)
+	s = strings.NewReplacer("〜", "~", "～", "~", "−", "-", "‐", "-", "–", "-", "\u00a0", " ", "\u2060", "", "\u200b", "", "\ufeff", "", "\r\n", "\n", "\r", "\n").Replace(s)
 	lines := strings.Split(s, "\n")
 	for i, l := range lines {
 		lines[i] = strings.TrimSpace(l)
@@ -88,10 +88,13 @@ var cities = map[string]string{
 	"松山": "愛媛", "博多": "福岡", "北九州": "福岡", "那覇": "沖縄",
 }
 
+var trailingPrefRe = regexp.MustCompile(`^(.+?)\s*[(（]([^()（）]+)[)）]\s*$`)
+
 // SplitPrefecture splits "広島 広島LIVE VANQUISH" into the prefecture and
-// the venue; without a leading prefecture it returns the text as venue.
-// A leading city ("仙台 ...") names its prefecture, and a repeated
-// prefecture ("大阪 大阪・大阪城ホール") is dropped from the venue.
+// the venue; without a leading prefecture it checks a trailing "(兵庫県)"
+// or returns the text as venue. A leading city ("仙台 ...") names its
+// prefecture, and a repeated prefecture ("大阪 大阪・大阪城ホール") is
+// dropped from the venue.
 func SplitPrefecture(s string) (pref, venue string) {
 	s = strings.TrimSpace(s)
 	for _, o := range []string{"その他 ", "海外 "} {
@@ -101,6 +104,13 @@ func SplitPrefecture(s string) (pref, venue string) {
 	if pref == "" {
 		if first, rest, ok := strings.Cut(s, " "); ok && cities[first] != "" {
 			pref, venue = cities[first], strings.TrimSpace(rest)
+		}
+	}
+	if pref == "" {
+		if m := trailingPrefRe.FindStringSubmatch(s); m != nil {
+			if p := Prefecture(m[2]); p != "" && strings.TrimSpace(m[1]) != "" {
+				return p, strings.TrimSpace(m[1])
+			}
 		}
 	}
 	if pref != "" {
@@ -226,7 +236,7 @@ func URL(u string) string {
 	if base, q, ok := strings.Cut(u, "?"); ok {
 		var keep []string
 		for _, p := range strings.Split(q, "&") {
-			if !strings.HasPrefix(p, "utm_") && p != "" {
+			if !strings.HasPrefix(p, "utm_") && !strings.HasPrefix(p, "_normalbrowse_=") && p != "" {
 				keep = append(keep, p)
 			}
 		}

@@ -2,8 +2,9 @@
 # Build the app and collect what ships, per version, in one place:
 #
 #   build/release/<version>/
-#     jpop-live-calendar-<goos>-<goarch>-<version>.<ext>
-#     SHA256SUMS.txt
+#     livedoki-<goos>-<goarch>-<version>.<ext>
+#     update-<platform>.json, signed archives and optional deltas
+#     SHA256SUMS.txt, SHA256SUMS.txt.sig
 #
 # Everything else under build/ is an intermediate: the builds mygo and this
 # script make are removed once the packages are in the release folder.
@@ -33,7 +34,52 @@ if [[ -z "$version" ]]; then
   exit 1
 fi
 
-release="build/release/$version"
+final="build/release/$version"
+stage=""
+signed=0
+
+# Use the CI secret first, then the MyGo keygen location. Keep the key out
+# of command arguments, the repository and unrelated packaging processes.
+prepare_release() {
+  local key_dir
+  case "$1" in
+    darwin/*|windows/*|all)
+      signed=1
+      signing_key=${MYGO_UPDATER_PRIVATE_KEY:-}
+      unset MYGO_UPDATER_PRIVATE_KEY
+      if [[ -z "$signing_key" ]]; then
+        key_dir="${XDG_CONFIG_HOME:-$HOME/.config}/mygo/update-keys"
+        if [[ "$(uname -s)" == Darwin ]]; then
+          key_dir="$HOME/Library/Application Support/mygo/update-keys"
+        fi
+        local key_file="${MYGO_UPDATER_KEY_FILE:-$key_dir/mygo-update.key}"
+        if [[ ! -s "$key_file" ]]; then
+          echo "package: missing update signing key at $key_file; set MYGO_UPDATER_PRIVATE_KEY or MYGO_UPDATER_KEY_FILE" >&2
+          exit 1
+        fi
+        signing_key=$(cat "$key_file")
+      fi
+      ;;
+  esac
+  mkdir -p build/release
+  stage=$(mktemp -d build/.staging-release.XXXXXX)
+  release="$stage/new"
+  mkdir "$release"
+  # Until both signatures and checksums are ready, the previous release
+  # remains untouched. Keep other platforms on a single-platform rebuild.
+  if [[ -d "$final" && ( "$1" != all || "$(uname -s)" != Darwin ) ]]; then
+    cp -R "$final/." "$release/"
+  fi
+}
+
+cleanup_stage() {
+  [[ -n "$stage" ]] || return 0
+  if [[ -d "$stage/previous" && ! -e "$final" ]]; then
+    mv "$stage/previous" "$final" || return 1
+  fi
+  rm -rf "$stage"
+}
+trap cleanup_stage EXIT
 
 # Whether this run put a package in the release folder; the checksums are
 # written once every platform of the run is in.
@@ -60,17 +106,20 @@ sizeof() {
 # release, so they sit beside the installers under mygo's naming, not this
 # script's.
 collect_updates() {
-  local built=$1 f name found=0
-  for f in "$built"/*.tar.gz "$built"/*.delta "$built"/update-*.json; do
+  local built=$1 slug=$2 f name
+  for f in "$built/livedoki-$version-$slug.tar.gz" "$built/update-$slug.json"; do
+    if [[ ! -s "$f" ]]; then
+      echo "package: missing signed update file $f" >&2
+      exit 1
+    fi
+  done
+  rm -f "$release"/livedoki-*-"$slug".tar.gz "$release"/livedoki-*-"$slug".delta
+  for f in "$built/livedoki-$version-$slug.tar.gz" "$built"/livedoki-*-to-"$version-$slug".delta "$built/update-$slug.json"; do
     [[ -f "$f" ]] || continue
     name=$(basename "$f")
     cp "$f" "$release/$name"
     add_artifact
-    found=1
   done
-  if [[ $found -eq 0 ]]; then
-    echo "package: no update files: set MYGO_UPDATER_PRIVATE_KEY, or installed apps cannot update themselves" >&2
-  fi
 }
 
 # package_platform goos/goarch builds one platform and moves its artifact
@@ -80,12 +129,17 @@ package_platform() {
   goos=${platform%%/*}
   goarch=${platform#*/}
   slug="$goos-$goarch"
-  base="jpop-live-calendar-$slug-$version"
+  base="livedoki-$slug-$version"
   built="build/$slug"
   built_dirs[${#built_dirs[@]}]=$built
 
   echo "package: $base"
-  go tool mygo build -platform "$platform"
+  if [[ "$goos" == windows ]] && command -v makensis >/dev/null 2>&1; then
+    # Build the branded installer once, below.
+    MYGO_UPDATER_PRIVATE_KEY="${signing_key:-}" go tool mygo build -platform "$platform" -skip-installer
+  else
+    MYGO_UPDATER_PRIVATE_KEY="${signing_key:-}" go tool mygo build -platform "$platform"
+  fi
 
   mkdir -p "$release"
   rm -f "$release/$base.exe" "$release/$base.zip" "$release/$base.dmg" \
@@ -93,21 +147,16 @@ package_platform() {
 
   case "$goos" in
     windows)
-      # The executable stands alone: main.go embeds the tray icons and the
-      # script font with go:embed, and mygo embeds the window icon in the
-      # executable, so the copies of resources/ that mygo puts next to it are
-      # not read at run time. It therefore ships as itself, one file, with no
-      # zip to unpack first. If the app ever reads resources/ at run time, it
-      # is this that has to ship them too.
-      local exe
-      exe=$(find "$built" -maxdepth 1 -name '*.exe' ! -name '* Setup *' -print -quit)
-      if [[ -z "$exe" ]]; then
-        echo "package: no .exe in $built" >&2
+      # All runtime artwork is embedded. Never pick up an NSIS executable
+      # when collecting the portable app from the same directory.
+      local exe="$built/LiveDoki.exe"
+      if [[ ! -f "$exe" ]]; then
+        echo "package: missing $exe" >&2
         exit 1
       fi
       cp "$exe" "$release/$base.exe"
       add_artifact "$release/$base.exe"
-      # Our own installer, not mygo's: it draws assets/installer/wizard.bmp
+      # Our own installer, not mygo's: it draws packaging/windows/wizard.bmp
       # instead of the NSIS default artwork, says the finish-page checkbox in
       # the app's three languages, and installs the executable alone (it
       # needs no resource files next to it). mygo's is the fallback.
@@ -115,7 +164,7 @@ package_platform() {
         scripts/windows-installer.sh --exe "$exe" --out "$release/$base-setup.exe"
         add_artifact "$release/$base-setup.exe"
       else
-        local setup="$built/Live Calendar Setup $version $goarch.exe"
+        local setup="$built/livedoki-setup-$version-$goarch.exe"
         if [[ -f "$setup" ]]; then
           echo "package: no makensis, shipping mygo's installer with the NSIS artwork" >&2
           cp "$setup" "$release/$base-setup.exe"
@@ -130,18 +179,18 @@ package_platform() {
       if [[ -n "$dmg" ]]; then
         cp "$dmg" "$release/$base.dmg"
         # The window of mygo's image is white; put the artwork of
-        # assets/dmg/background.png behind the app and the Applications link.
+        # packaging/darwin/background.png behind the app and the Applications link.
         if [[ -n "$app" ]] && command -v python3 >/dev/null 2>&1; then
           python3 scripts/dmg-layout.py "$release/$base.dmg" \
-            --background assets/dmg/background.png \
-            --background-2x "assets/dmg/background@2x.png" \
+            --background packaging/darwin/background.png \
+            --background-2x "packaging/darwin/background@2x.png" \
             --app-name "$(basename "$app")"
         else
           echo "package: no python3 or no .app, keeping the plain Finder window" >&2
         fi
         add_artifact "$release/$base.dmg"
       else
-        app="$built/Live Calendar.app"
+        app="$built/LiveDoki.app"
         if [[ ! -d "$app" ]]; then
           echo "package: no .app or .dmg in $built" >&2
           exit 1
@@ -176,7 +225,7 @@ package_platform() {
   # Only the platforms this app ships: Linux's install archive already went
   # to the release folder under this script's name.
   case "$goos" in
-    darwin|windows) collect_updates "$built" ;;
+    darwin|windows) collect_updates "$built" "$slug" ;;
   esac
 }
 
@@ -188,7 +237,7 @@ finish() {
 
   local f
   local parts=()
-  for f in "$release"/jpop-live-calendar-* "$release"/live-calendar-* "$release"/update-*.json; do
+  for f in "$release"/livedoki-* "$release"/update-*.json; do
     [[ -f "$f" ]] || continue
     parts[${#parts[@]}]=$(basename "$f")
   done
@@ -201,8 +250,18 @@ finish() {
     sum="sha256sum"
   fi
   (cd "$release" && $sum "${parts[@]}" >SHA256SUMS.txt)
+  if [[ $signed == 1 ]]; then
+    MYGO_UPDATER_PRIVATE_KEY="$signing_key" go run ./cmd/releasecheck -sign "$release"
+    unset signing_key
+    go run ./cmd/releasecheck "$release"
+  fi
+  (cd "$release" && $sum -c SHA256SUMS.txt)
+  if [[ -d "$final" ]]; then mv "$final" "$stage/previous"; fi
+  mv "$release" "$final"
+  release="$final"
 
-  rm -rf build/.DS_Store "$release/.DS_Store"
+  # MyGo's checksums refer to intermediate filenames removed below.
+  rm -f build/SHA256SUMS build/.DS_Store "$release/.DS_Store"
   local dir
   for dir in "${built_dirs[@]}"; do
     rm -rf "$dir"
@@ -219,7 +278,7 @@ case "${1:-}" in
   clean)
     # Intermediates only: the per-platform builds of mygo and the staging of
     # this script. build/release/ holds the packages and stays.
-    rm -rf build/.staging-* build/.DS_Store
+    rm -rf build/.staging-* build/.DS_Store build/SHA256SUMS
     for dir in build/*/; do
       [[ -d "$dir" ]] || continue
       [[ "$(basename "$dir")" == release ]] || rm -rf "$dir"
@@ -228,6 +287,7 @@ case "${1:-}" in
     exit 0
     ;;
   all)
+    prepare_release all
     platforms=(windows/amd64)
     if [[ "$(uname -s)" == Darwin ]]; then
       platforms=(darwin/arm64 windows/amd64)
@@ -240,10 +300,13 @@ case "${1:-}" in
     finish
     ;;
   "")
-    package_platform "$(go env GOOS)/$(go env GOARCH)"
+    host="$(go env GOOS)/$(go env GOARCH)"
+    prepare_release "$host"
+    package_platform "$host"
     finish
     ;;
   */*)
+    prepare_release "$1"
     package_platform "$1"
     finish
     ;;

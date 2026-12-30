@@ -31,8 +31,10 @@ func platformModifiers(mac, other ui.Modifiers) ui.Modifiers {
 // The shortcuts as the interface writes them: their glyphs set apart, so
 // "⌘Q" reads as keys wherever a tooltip or a settings row spells it out.
 var (
+	settingsShortcut  = spacedKeys(platformText("⌘,", "Ctrl+,"))
 	todayShortcut     = spacedKeys(platformText("⌘T", "Ctrl+T"))
 	syncShortcut      = spacedKeys(platformText("⌘R", "Ctrl+R"))
+	quitShortcut      = spacedKeys("⌘Q")
 	inspectorShortcut = spacedKeys(platformText("⌥⌘I", "Ctrl+Alt+I"))
 	sidebarShortcut   = spacedKeys(platformText("⌃⌘S", "Ctrl+Shift+S"))
 	sidebarModifiers  = platformModifiers(ui.Cmd|ui.Ctrl, ui.Cmd|ui.Shift)

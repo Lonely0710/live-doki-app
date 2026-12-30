@@ -1,0 +1,15 @@
+# Shared catalog configuration for locales/catalog/*.yaml.
+# Every non-underscore *.yaml file in this directory is loaded automatically.
+source: zh-Hans
+locales:
+  - zh-Hans
+  - ja
+  - en
+priority_files:
+  - common.yaml
+  - chrome.yaml
+forbidden_terms:
+  - term: 场馆未公布
+    prefer: 场地未公布
+  - term: Live Calendar
+    prefer: LiveDoki

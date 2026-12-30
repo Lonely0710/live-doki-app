@@ -8,6 +8,7 @@ import (
 	"github.com/egoist/mygo/i18n"
 
 	// MyGo's own strings in the app's languages.
+	_ "github.com/egoist/mygo/locales/ja"
 	_ "github.com/egoist/mygo/locales/zh-Hans"
 )
 
@@ -35,186 +36,6 @@ type Messages struct{ locale string }
 // source language.
 func In(locale string) Messages { return Messages{locale} }
 
-// NavCalendar says "日历"
-// in the language the app shows.
-func NavCalendar() string { return In(i18n.Locale()).NavCalendar() }
-
-// NavCalendar says "日历"
-// in the language of msgs.
-func (msgs Messages) NavCalendar() string {
-	return Catalog.Format(msgs.locale, "nav_calendar", nil)
-}
-
-// NavList says "列表"
-// in the language the app shows.
-func NavList() string { return In(i18n.Locale()).NavList() }
-
-// NavList says "列表"
-// in the language of msgs.
-func (msgs Messages) NavList() string {
-	return Catalog.Format(msgs.locale, "nav_list", nil)
-}
-
-// NavMap says "地图"
-// in the language the app shows.
-func NavMap() string { return In(i18n.Locale()).NavMap() }
-
-// NavMap says "地图"
-// in the language of msgs.
-func (msgs Messages) NavMap() string {
-	return Catalog.Format(msgs.locale, "nav_map", nil)
-}
-
-// NavArtists says "艺人"
-// in the language the app shows.
-func NavArtists() string { return In(i18n.Locale()).NavArtists() }
-
-// NavArtists says "艺人"
-// in the language of msgs.
-func (msgs Messages) NavArtists() string {
-	return Catalog.Format(msgs.locale, "nav_artists", nil)
-}
-
-// NavSources says "数据"
-// in the language the app shows.
-func NavSources() string { return In(i18n.Locale()).NavSources() }
-
-// NavSources says "数据"
-// in the language of msgs.
-func (msgs Messages) NavSources() string {
-	return Catalog.Format(msgs.locale, "nav_sources", nil)
-}
-
-// NavSettings says "设置"
-// in the language the app shows.
-func NavSettings() string { return In(i18n.Locale()).NavSettings() }
-
-// NavSettings says "设置"
-// in the language of msgs.
-func (msgs Messages) NavSettings() string {
-	return Catalog.Format(msgs.locale, "nav_settings", nil)
-}
-
-// NavAccount says "用户"
-// in the language the app shows.
-func NavAccount() string { return In(i18n.Locale()).NavAccount() }
-
-// NavAccount says "用户"
-// in the language of msgs.
-func (msgs Messages) NavAccount() string {
-	return Catalog.Format(msgs.locale, "nav_account", nil)
-}
-
-// NavLanguage says "语言"
-// in the language the app shows.
-func NavLanguage() string { return In(i18n.Locale()).NavLanguage() }
-
-// NavLanguage says "语言"
-// in the language of msgs.
-func (msgs Messages) NavLanguage() string {
-	return Catalog.Format(msgs.locale, "nav_language", nil)
-}
-
-// NavBrowse says "浏览"
-// in the language the app shows.
-func NavBrowse() string { return In(i18n.Locale()).NavBrowse() }
-
-// NavBrowse says "浏览"
-// in the language of msgs.
-func (msgs Messages) NavBrowse() string {
-	return Catalog.Format(msgs.locale, "nav_browse", nil)
-}
-
-// NavRecentDeadlines says "近期截止"
-// in the language the app shows.
-func NavRecentDeadlines() string { return In(i18n.Locale()).NavRecentDeadlines() }
-
-// NavRecentDeadlines says "近期截止"
-// in the language of msgs.
-func (msgs Messages) NavRecentDeadlines() string {
-	return Catalog.Format(msgs.locale, "nav_recent_deadlines", nil)
-}
-
-// LangTitle says "界面语言"
-// in the language the app shows.
-func LangTitle() string { return In(i18n.Locale()).LangTitle() }
-
-// LangTitle says "界面语言"
-// in the language of msgs.
-func (msgs Messages) LangTitle() string {
-	return Catalog.Format(msgs.locale, "lang_title", nil)
-}
-
-// LangFollowSystem says "跟随系统"
-// in the language the app shows.
-func LangFollowSystem() string { return In(i18n.Locale()).LangFollowSystem() }
-
-// LangFollowSystem says "跟随系统"
-// in the language of msgs.
-func (msgs Messages) LangFollowSystem() string {
-	return Catalog.Format(msgs.locale, "lang_follow_system", nil)
-}
-
-// TrayOpen says "打开 Live Calendar"
-// in the language the app shows.
-func TrayOpen() string { return In(i18n.Locale()).TrayOpen() }
-
-// TrayOpen says "打开 Live Calendar"
-// in the language of msgs.
-func (msgs Messages) TrayOpen() string {
-	return Catalog.Format(msgs.locale, "tray_open", nil)
-}
-
-// TraySync says "立即同步"
-// in the language the app shows.
-func TraySync() string { return In(i18n.Locale()).TraySync() }
-
-// TraySync says "立即同步"
-// in the language of msgs.
-func (msgs Messages) TraySync() string {
-	return Catalog.Format(msgs.locale, "tray_sync", nil)
-}
-
-// TrayQuit says "退出 Live Calendar"
-// in the language the app shows.
-func TrayQuit() string { return In(i18n.Locale()).TrayQuit() }
-
-// TrayQuit says "退出 Live Calendar"
-// in the language of msgs.
-func (msgs Messages) TrayQuit() string {
-	return Catalog.Format(msgs.locale, "tray_quit", nil)
-}
-
-// TrayTooltip says "Live Calendar · 日本音乐 Live 情报日历"
-// in the language the app shows.
-func TrayTooltip() string { return In(i18n.Locale()).TrayTooltip() }
-
-// TrayTooltip says "Live Calendar · 日本音乐 Live 情报日历"
-// in the language of msgs.
-func (msgs Messages) TrayTooltip() string {
-	return Catalog.Format(msgs.locale, "tray_tooltip", nil)
-}
-
-// AccountSoon says "用户功能将在后续版本开放"
-// in the language the app shows.
-func AccountSoon() string { return In(i18n.Locale()).AccountSoon() }
-
-// AccountSoon says "用户功能将在后续版本开放"
-// in the language of msgs.
-func (msgs Messages) AccountSoon() string {
-	return Catalog.Format(msgs.locale, "account_soon", nil)
-}
-
-// AccountNote says "当前版本无需登录，所有数据均为公开信息。"
-// in the language the app shows.
-func AccountNote() string { return In(i18n.Locale()).AccountNote() }
-
-// AccountNote says "当前版本无需登录，所有数据均为公开信息。"
-// in the language of msgs.
-func (msgs Messages) AccountNote() string {
-	return Catalog.Format(msgs.locale, "account_note", nil)
-}
-
 // CommonCancel says "取消"
 // in the language the app shows.
 func CommonCancel() string { return In(i18n.Locale()).CommonCancel() }
@@ -235,16 +56,6 @@ func (msgs Messages) CommonClose() string {
 	return Catalog.Format(msgs.locale, "common_close", nil)
 }
 
-// CommonAdd says "添加"
-// in the language the app shows.
-func CommonAdd() string { return In(i18n.Locale()).CommonAdd() }
-
-// CommonAdd says "添加"
-// in the language of msgs.
-func (msgs Messages) CommonAdd() string {
-	return Catalog.Format(msgs.locale, "common_add", nil)
-}
-
 // CommonDelete says "删除"
 // in the language the app shows.
 func CommonDelete() string { return In(i18n.Locale()).CommonDelete() }
@@ -253,16 +64,6 @@ func CommonDelete() string { return In(i18n.Locale()).CommonDelete() }
 // in the language of msgs.
 func (msgs Messages) CommonDelete() string {
 	return Catalog.Format(msgs.locale, "common_delete", nil)
-}
-
-// CommonOk says "好"
-// in the language the app shows.
-func CommonOk() string { return In(i18n.Locale()).CommonOk() }
-
-// CommonOk says "好"
-// in the language of msgs.
-func (msgs Messages) CommonOk() string {
-	return Catalog.Format(msgs.locale, "common_ok", nil)
 }
 
 // CommonUnknown says "未知"
@@ -295,6 +96,756 @@ func (msgs Messages) CommonToday() string {
 	return Catalog.Format(msgs.locale, "common_today", nil)
 }
 
+// ScopeAll says "全部日期"
+// in the language the app shows.
+func ScopeAll() string { return In(i18n.Locale()).ScopeAll() }
+
+// ScopeAll says "全部日期"
+// in the language of msgs.
+func (msgs Messages) ScopeAll() string {
+	return Catalog.Format(msgs.locale, "scope_all", nil)
+}
+
+// ScopeToday says "今天起"
+// in the language the app shows.
+func ScopeToday() string { return In(i18n.Locale()).ScopeToday() }
+
+// ScopeToday says "今天起"
+// in the language of msgs.
+func (msgs Messages) ScopeToday() string {
+	return Catalog.Format(msgs.locale, "scope_today", nil)
+}
+
+// ScopePast says "已过去"
+// in the language the app shows.
+func ScopePast() string { return In(i18n.Locale()).ScopePast() }
+
+// ScopePast says "已过去"
+// in the language of msgs.
+func (msgs Messages) ScopePast() string {
+	return Catalog.Format(msgs.locale, "scope_past", nil)
+}
+
+// EventTypeFestival says "Fes / 对拼 / 活动出演"
+// in the language the app shows.
+func EventTypeFestival() string { return In(i18n.Locale()).EventTypeFestival() }
+
+// EventTypeFestival says "Fes / 对拼 / 活动出演"
+// in the language of msgs.
+func (msgs Messages) EventTypeFestival() string {
+	return Catalog.Format(msgs.locale, "event_type_festival", nil)
+}
+
+// EventTypeEvent says "活动"
+// in the language the app shows.
+func EventTypeEvent() string { return In(i18n.Locale()).EventTypeEvent() }
+
+// EventTypeEvent says "活动"
+// in the language of msgs.
+func (msgs Messages) EventTypeEvent() string {
+	return Catalog.Format(msgs.locale, "event_type_event", nil)
+}
+
+// EventTypeSolo says "专场 / 巡演"
+// in the language the app shows.
+func EventTypeSolo() string { return In(i18n.Locale()).EventTypeSolo() }
+
+// EventTypeSolo says "专场 / 巡演"
+// in the language of msgs.
+func (msgs Messages) EventTypeSolo() string {
+	return Catalog.Format(msgs.locale, "event_type_solo", nil)
+}
+
+// LegendLive says "演出"
+// in the language the app shows.
+func LegendLive() string { return In(i18n.Locale()).LegendLive() }
+
+// LegendLive says "演出"
+// in the language of msgs.
+func (msgs Messages) LegendLive() string {
+	return Catalog.Format(msgs.locale, "legend_live", nil)
+}
+
+// LegendLottery says "抽选申请"
+// in the language the app shows.
+func LegendLottery() string { return In(i18n.Locale()).LegendLottery() }
+
+// LegendLottery says "抽选申请"
+// in the language of msgs.
+func (msgs Messages) LegendLottery() string {
+	return Catalog.Format(msgs.locale, "legend_lottery", nil)
+}
+
+// LegendResult says "结果公布"
+// in the language the app shows.
+func LegendResult() string { return In(i18n.Locale()).LegendResult() }
+
+// LegendResult says "结果公布"
+// in the language of msgs.
+func (msgs Messages) LegendResult() string {
+	return Catalog.Format(msgs.locale, "legend_result", nil)
+}
+
+// LegendSale says "发售"
+// in the language the app shows.
+func LegendSale() string { return In(i18n.Locale()).LegendSale() }
+
+// LegendSale says "发售"
+// in the language of msgs.
+func (msgs Messages) LegendSale() string {
+	return Catalog.Format(msgs.locale, "legend_sale", nil)
+}
+
+// LegendPostponed says "延期/中止"
+// in the language the app shows.
+func LegendPostponed() string { return In(i18n.Locale()).LegendPostponed() }
+
+// LegendPostponed says "延期/中止"
+// in the language of msgs.
+func (msgs Messages) LegendPostponed() string {
+	return Catalog.Format(msgs.locale, "legend_postponed", nil)
+}
+
+// ShowsCount says "{n, plural, other {# 场}}"
+// in the language the app shows.
+func ShowsCount(n int) string { return In(i18n.Locale()).ShowsCount(n) }
+
+// ShowsCount says "{n, plural, other {# 场}}"
+// in the language of msgs.
+func (msgs Messages) ShowsCount(n int) string {
+	return Catalog.Format(msgs.locale, "shows_count", map[string]any{"n": n})
+}
+
+// ShowsFullCount says "{n, plural, other {# 场演出}}"
+// in the language the app shows.
+func ShowsFullCount(n int) string { return In(i18n.Locale()).ShowsFullCount(n) }
+
+// ShowsFullCount says "{n, plural, other {# 场演出}}"
+// in the language of msgs.
+func (msgs Messages) ShowsFullCount(n int) string {
+	return Catalog.Format(msgs.locale, "shows_full_count", map[string]any{"n": n})
+}
+
+// FieldName says "名称"
+// in the language the app shows.
+func FieldName() string { return In(i18n.Locale()).FieldName() }
+
+// FieldName says "名称"
+// in the language of msgs.
+func (msgs Messages) FieldName() string {
+	return Catalog.Format(msgs.locale, "field_name", nil)
+}
+
+// FieldNamePlaceholder says "例：某乐队官网 LIVE"
+// in the language the app shows.
+func FieldNamePlaceholder() string { return In(i18n.Locale()).FieldNamePlaceholder() }
+
+// FieldNamePlaceholder says "例：某乐队官网 LIVE"
+// in the language of msgs.
+func (msgs Messages) FieldNamePlaceholder() string {
+	return Catalog.Format(msgs.locale, "field_name_placeholder", nil)
+}
+
+// FieldKind says "类型"
+// in the language the app shows.
+func FieldKind() string { return In(i18n.Locale()).FieldKind() }
+
+// FieldKind says "类型"
+// in the language of msgs.
+func (msgs Messages) FieldKind() string {
+	return Catalog.Format(msgs.locale, "field_kind", nil)
+}
+
+// FieldLayer says "内容"
+// in the language the app shows.
+func FieldLayer() string { return In(i18n.Locale()).FieldLayer() }
+
+// FieldLayer says "内容"
+// in the language of msgs.
+func (msgs Messages) FieldLayer() string {
+	return Catalog.Format(msgs.locale, "field_layer", nil)
+}
+
+// FieldInterval says "同步间隔"
+// in the language the app shows.
+func FieldInterval() string { return In(i18n.Locale()).FieldInterval() }
+
+// FieldInterval says "同步间隔"
+// in the language of msgs.
+func (msgs Messages) FieldInterval() string {
+	return Catalog.Format(msgs.locale, "field_interval", nil)
+}
+
+// FieldUrl says "地址"
+// in the language the app shows.
+func FieldUrl() string { return In(i18n.Locale()).FieldUrl() }
+
+// FieldUrl says "地址"
+// in the language of msgs.
+func (msgs Messages) FieldUrl() string {
+	return Catalog.Format(msgs.locale, "field_url", nil)
+}
+
+// FieldArtistOptional says "艺人（可选）"
+// in the language the app shows.
+func FieldArtistOptional() string { return In(i18n.Locale()).FieldArtistOptional() }
+
+// FieldArtistOptional says "艺人（可选）"
+// in the language of msgs.
+func (msgs Messages) FieldArtistOptional() string {
+	return Catalog.Format(msgs.locale, "field_artist_optional", nil)
+}
+
+// FieldArtistPlaceholder says "与配置中的艺人名一致"
+// in the language the app shows.
+func FieldArtistPlaceholder() string { return In(i18n.Locale()).FieldArtistPlaceholder() }
+
+// FieldArtistPlaceholder says "与配置中的艺人名一致"
+// in the language of msgs.
+func (msgs Messages) FieldArtistPlaceholder() string {
+	return Catalog.Format(msgs.locale, "field_artist_placeholder", nil)
+}
+
+// FieldNoteOptional says "备注（可选）"
+// in the language the app shows.
+func FieldNoteOptional() string { return In(i18n.Locale()).FieldNoteOptional() }
+
+// FieldNoteOptional says "备注（可选）"
+// in the language of msgs.
+func (msgs Messages) FieldNoteOptional() string {
+	return Catalog.Format(msgs.locale, "field_note_optional", nil)
+}
+
+// FieldNotePlaceholder says "显示在数据源卡片上"
+// in the language the app shows.
+func FieldNotePlaceholder() string { return In(i18n.Locale()).FieldNotePlaceholder() }
+
+// FieldNotePlaceholder says "显示在数据源卡片上"
+// in the language of msgs.
+func (msgs Messages) FieldNotePlaceholder() string {
+	return Catalog.Format(msgs.locale, "field_note_placeholder", nil)
+}
+
+// EntryKindLotteryOpen says "申请开始"
+// in the language the app shows.
+func EntryKindLotteryOpen() string { return In(i18n.Locale()).EntryKindLotteryOpen() }
+
+// EntryKindLotteryOpen says "申请开始"
+// in the language of msgs.
+func (msgs Messages) EntryKindLotteryOpen() string {
+	return Catalog.Format(msgs.locale, "entry_kind_lottery_open", nil)
+}
+
+// EntryKindLotteryClose says "申请截止"
+// in the language the app shows.
+func EntryKindLotteryClose() string { return In(i18n.Locale()).EntryKindLotteryClose() }
+
+// EntryKindLotteryClose says "申请截止"
+// in the language of msgs.
+func (msgs Messages) EntryKindLotteryClose() string {
+	return Catalog.Format(msgs.locale, "entry_kind_lottery_close", nil)
+}
+
+// EntryKindResult says "结果公布"
+// in the language the app shows.
+func EntryKindResult() string { return In(i18n.Locale()).EntryKindResult() }
+
+// EntryKindResult says "结果公布"
+// in the language of msgs.
+func (msgs Messages) EntryKindResult() string {
+	return Catalog.Format(msgs.locale, "entry_kind_result", nil)
+}
+
+// EntryKindSaleOpen says "公开发售 / 先到先得"
+// in the language the app shows.
+func EntryKindSaleOpen() string { return In(i18n.Locale()).EntryKindSaleOpen() }
+
+// EntryKindSaleOpen says "公开发售 / 先到先得"
+// in the language of msgs.
+func (msgs Messages) EntryKindSaleOpen() string {
+	return Catalog.Format(msgs.locale, "entry_kind_sale_open", nil)
+}
+
+// EntryKindLotteryOpenShort says "开始"
+// in the language the app shows.
+func EntryKindLotteryOpenShort() string { return In(i18n.Locale()).EntryKindLotteryOpenShort() }
+
+// EntryKindLotteryOpenShort says "开始"
+// in the language of msgs.
+func (msgs Messages) EntryKindLotteryOpenShort() string {
+	return Catalog.Format(msgs.locale, "entry_kind_lottery_open_short", nil)
+}
+
+// EntryKindLotteryCloseShort says "截止"
+// in the language the app shows.
+func EntryKindLotteryCloseShort() string { return In(i18n.Locale()).EntryKindLotteryCloseShort() }
+
+// EntryKindLotteryCloseShort says "截止"
+// in the language of msgs.
+func (msgs Messages) EntryKindLotteryCloseShort() string {
+	return Catalog.Format(msgs.locale, "entry_kind_lottery_close_short", nil)
+}
+
+// EntryKindResultShort says "结果"
+// in the language the app shows.
+func EntryKindResultShort() string { return In(i18n.Locale()).EntryKindResultShort() }
+
+// EntryKindResultShort says "结果"
+// in the language of msgs.
+func (msgs Messages) EntryKindResultShort() string {
+	return Catalog.Format(msgs.locale, "entry_kind_result_short", nil)
+}
+
+// StatusSoldOut says "售罄"
+// in the language the app shows.
+func StatusSoldOut() string { return In(i18n.Locale()).StatusSoldOut() }
+
+// StatusSoldOut says "售罄"
+// in the language of msgs.
+func (msgs Messages) StatusSoldOut() string {
+	return Catalog.Format(msgs.locale, "status_sold_out", nil)
+}
+
+// StatusPostponed says "延期"
+// in the language the app shows.
+func StatusPostponed() string { return In(i18n.Locale()).StatusPostponed() }
+
+// StatusPostponed says "延期"
+// in the language of msgs.
+func (msgs Messages) StatusPostponed() string {
+	return Catalog.Format(msgs.locale, "status_postponed", nil)
+}
+
+// StatusCancelled says "中止"
+// in the language the app shows.
+func StatusCancelled() string { return In(i18n.Locale()).StatusCancelled() }
+
+// StatusCancelled says "中止"
+// in the language of msgs.
+func (msgs Messages) StatusCancelled() string {
+	return Catalog.Format(msgs.locale, "status_cancelled", nil)
+}
+
+// StatusAnnounced says "已公布"
+// in the language the app shows.
+func StatusAnnounced() string { return In(i18n.Locale()).StatusAnnounced() }
+
+// StatusAnnounced says "已公布"
+// in the language of msgs.
+func (msgs Messages) StatusAnnounced() string {
+	return Catalog.Format(msgs.locale, "status_announced", nil)
+}
+
+// RoundFanclub says "FC 先行"
+// in the language the app shows.
+func RoundFanclub() string { return In(i18n.Locale()).RoundFanclub() }
+
+// RoundFanclub says "FC 先行"
+// in the language of msgs.
+func (msgs Messages) RoundFanclub() string {
+	return Catalog.Format(msgs.locale, "round_fanclub", nil)
+}
+
+// RoundOfficial says "官方先行"
+// in the language the app shows.
+func RoundOfficial() string { return In(i18n.Locale()).RoundOfficial() }
+
+// RoundOfficial says "官方先行"
+// in the language of msgs.
+func (msgs Messages) RoundOfficial() string {
+	return Catalog.Format(msgs.locale, "round_official", nil)
+}
+
+// RoundPlayguide says "售票平台先行"
+// in the language the app shows.
+func RoundPlayguide() string { return In(i18n.Locale()).RoundPlayguide() }
+
+// RoundPlayguide says "售票平台先行"
+// in the language of msgs.
+func (msgs Messages) RoundPlayguide() string {
+	return Catalog.Format(msgs.locale, "round_playguide", nil)
+}
+
+// RoundGeneral says "一般发售"
+// in the language the app shows.
+func RoundGeneral() string { return In(i18n.Locale()).RoundGeneral() }
+
+// RoundGeneral says "一般发售"
+// in the language of msgs.
+func (msgs Messages) RoundGeneral() string {
+	return Catalog.Format(msgs.locale, "round_general", nil)
+}
+
+// RoundOther says "其他"
+// in the language the app shows.
+func RoundOther() string { return In(i18n.Locale()).RoundOther() }
+
+// RoundOther says "其他"
+// in the language of msgs.
+func (msgs Messages) RoundOther() string {
+	return Catalog.Format(msgs.locale, "round_other", nil)
+}
+
+// WeekdayShortSun says "日"
+// in the language the app shows.
+func WeekdayShortSun() string { return In(i18n.Locale()).WeekdayShortSun() }
+
+// WeekdayShortSun says "日"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortSun() string {
+	return Catalog.Format(msgs.locale, "weekday_short_sun", nil)
+}
+
+// WeekdayShortMon says "一"
+// in the language the app shows.
+func WeekdayShortMon() string { return In(i18n.Locale()).WeekdayShortMon() }
+
+// WeekdayShortMon says "一"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortMon() string {
+	return Catalog.Format(msgs.locale, "weekday_short_mon", nil)
+}
+
+// WeekdayShortTue says "二"
+// in the language the app shows.
+func WeekdayShortTue() string { return In(i18n.Locale()).WeekdayShortTue() }
+
+// WeekdayShortTue says "二"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortTue() string {
+	return Catalog.Format(msgs.locale, "weekday_short_tue", nil)
+}
+
+// WeekdayShortWed says "三"
+// in the language the app shows.
+func WeekdayShortWed() string { return In(i18n.Locale()).WeekdayShortWed() }
+
+// WeekdayShortWed says "三"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortWed() string {
+	return Catalog.Format(msgs.locale, "weekday_short_wed", nil)
+}
+
+// WeekdayShortThu says "四"
+// in the language the app shows.
+func WeekdayShortThu() string { return In(i18n.Locale()).WeekdayShortThu() }
+
+// WeekdayShortThu says "四"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortThu() string {
+	return Catalog.Format(msgs.locale, "weekday_short_thu", nil)
+}
+
+// WeekdayShortFri says "五"
+// in the language the app shows.
+func WeekdayShortFri() string { return In(i18n.Locale()).WeekdayShortFri() }
+
+// WeekdayShortFri says "五"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortFri() string {
+	return Catalog.Format(msgs.locale, "weekday_short_fri", nil)
+}
+
+// WeekdayShortSat says "六"
+// in the language the app shows.
+func WeekdayShortSat() string { return In(i18n.Locale()).WeekdayShortSat() }
+
+// WeekdayShortSat says "六"
+// in the language of msgs.
+func (msgs Messages) WeekdayShortSat() string {
+	return Catalog.Format(msgs.locale, "weekday_short_sat", nil)
+}
+
+// WeekdayLongSun says "周日"
+// in the language the app shows.
+func WeekdayLongSun() string { return In(i18n.Locale()).WeekdayLongSun() }
+
+// WeekdayLongSun says "周日"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongSun() string {
+	return Catalog.Format(msgs.locale, "weekday_long_sun", nil)
+}
+
+// WeekdayLongMon says "周一"
+// in the language the app shows.
+func WeekdayLongMon() string { return In(i18n.Locale()).WeekdayLongMon() }
+
+// WeekdayLongMon says "周一"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongMon() string {
+	return Catalog.Format(msgs.locale, "weekday_long_mon", nil)
+}
+
+// WeekdayLongTue says "周二"
+// in the language the app shows.
+func WeekdayLongTue() string { return In(i18n.Locale()).WeekdayLongTue() }
+
+// WeekdayLongTue says "周二"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongTue() string {
+	return Catalog.Format(msgs.locale, "weekday_long_tue", nil)
+}
+
+// WeekdayLongWed says "周三"
+// in the language the app shows.
+func WeekdayLongWed() string { return In(i18n.Locale()).WeekdayLongWed() }
+
+// WeekdayLongWed says "周三"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongWed() string {
+	return Catalog.Format(msgs.locale, "weekday_long_wed", nil)
+}
+
+// WeekdayLongThu says "周四"
+// in the language the app shows.
+func WeekdayLongThu() string { return In(i18n.Locale()).WeekdayLongThu() }
+
+// WeekdayLongThu says "周四"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongThu() string {
+	return Catalog.Format(msgs.locale, "weekday_long_thu", nil)
+}
+
+// WeekdayLongFri says "周五"
+// in the language the app shows.
+func WeekdayLongFri() string { return In(i18n.Locale()).WeekdayLongFri() }
+
+// WeekdayLongFri says "周五"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongFri() string {
+	return Catalog.Format(msgs.locale, "weekday_long_fri", nil)
+}
+
+// WeekdayLongSat says "周六"
+// in the language the app shows.
+func WeekdayLongSat() string { return In(i18n.Locale()).WeekdayLongSat() }
+
+// WeekdayLongSat says "周六"
+// in the language of msgs.
+func (msgs Messages) WeekdayLongSat() string {
+	return Catalog.Format(msgs.locale, "weekday_long_sat", nil)
+}
+
+// DateRange says "{from} – {to}"
+// in the language the app shows.
+func DateRange(from string, to string) string { return In(i18n.Locale()).DateRange(from, to) }
+
+// DateRange says "{from} – {to}"
+// in the language of msgs.
+func (msgs Messages) DateRange(from string, to string) string {
+	return Catalog.Format(msgs.locale, "date_range", map[string]any{"from": from, "to": to})
+}
+
+// FieldArtist says "艺人"
+// in the language the app shows.
+func FieldArtist() string { return In(i18n.Locale()).FieldArtist() }
+
+// FieldArtist says "艺人"
+// in the language of msgs.
+func (msgs Messages) FieldArtist() string {
+	return Catalog.Format(msgs.locale, "field_artist", nil)
+}
+
+// FieldVenue says "场地"
+// in the language the app shows.
+func FieldVenue() string { return In(i18n.Locale()).FieldVenue() }
+
+// FieldVenue says "场地"
+// in the language of msgs.
+func (msgs Messages) FieldVenue() string {
+	return Catalog.Format(msgs.locale, "field_venue", nil)
+}
+
+// FieldNote says "备注"
+// in the language the app shows.
+func FieldNote() string { return In(i18n.Locale()).FieldNote() }
+
+// FieldNote says "备注"
+// in the language of msgs.
+func (msgs Messages) FieldNote() string {
+	return Catalog.Format(msgs.locale, "field_note", nil)
+}
+
+// FieldOptional says "可选"
+// in the language the app shows.
+func FieldOptional() string { return In(i18n.Locale()).FieldOptional() }
+
+// FieldOptional says "可选"
+// in the language of msgs.
+func (msgs Messages) FieldOptional() string {
+	return Catalog.Format(msgs.locale, "field_optional", nil)
+}
+
+// CommonSyncNow says "立即同步"
+// in the language the app shows.
+func CommonSyncNow() string { return In(i18n.Locale()).CommonSyncNow() }
+
+// CommonSyncNow says "立即同步"
+// in the language of msgs.
+func (msgs Messages) CommonSyncNow() string {
+	return Catalog.Format(msgs.locale, "common_sync_now", nil)
+}
+
+// StatShows says "{n, plural, other {场}}"
+// in the language the app shows.
+func StatShows(n int) string { return In(i18n.Locale()).StatShows(n) }
+
+// StatShows says "{n, plural, other {场}}"
+// in the language of msgs.
+func (msgs Messages) StatShows(n int) string {
+	return Catalog.Format(msgs.locale, "stat_shows", map[string]any{"n": n})
+}
+
+// StatTickets says "{n, plural, other {项票务}}"
+// in the language the app shows.
+func StatTickets(n int) string { return In(i18n.Locale()).StatTickets(n) }
+
+// StatTickets says "{n, plural, other {项票务}}"
+// in the language of msgs.
+func (msgs Messages) StatTickets(n int) string {
+	return Catalog.Format(msgs.locale, "stat_tickets", map[string]any{"n": n})
+}
+
+// NavCalendar says "日历"
+// in the language the app shows.
+func NavCalendar() string { return In(i18n.Locale()).NavCalendar() }
+
+// NavCalendar says "日历"
+// in the language of msgs.
+func (msgs Messages) NavCalendar() string {
+	return Catalog.Format(msgs.locale, "nav_calendar", nil)
+}
+
+// NavMap says "地图"
+// in the language the app shows.
+func NavMap() string { return In(i18n.Locale()).NavMap() }
+
+// NavMap says "地图"
+// in the language of msgs.
+func (msgs Messages) NavMap() string {
+	return Catalog.Format(msgs.locale, "nav_map", nil)
+}
+
+// NavArtists says "艺人"
+// in the language the app shows.
+func NavArtists() string { return In(i18n.Locale()).NavArtists() }
+
+// NavArtists says "艺人"
+// in the language of msgs.
+func (msgs Messages) NavArtists() string {
+	return Catalog.Format(msgs.locale, "nav_artists", nil)
+}
+
+// NavSources says "数据源"
+// in the language the app shows.
+func NavSources() string { return In(i18n.Locale()).NavSources() }
+
+// NavSources says "数据源"
+// in the language of msgs.
+func (msgs Messages) NavSources() string {
+	return Catalog.Format(msgs.locale, "nav_sources", nil)
+}
+
+// NavSettings says "设置"
+// in the language the app shows.
+func NavSettings() string { return In(i18n.Locale()).NavSettings() }
+
+// NavSettings says "设置"
+// in the language of msgs.
+func (msgs Messages) NavSettings() string {
+	return Catalog.Format(msgs.locale, "nav_settings", nil)
+}
+
+// NavBrowse says "浏览"
+// in the language the app shows.
+func NavBrowse() string { return In(i18n.Locale()).NavBrowse() }
+
+// NavBrowse says "浏览"
+// in the language of msgs.
+func (msgs Messages) NavBrowse() string {
+	return Catalog.Format(msgs.locale, "nav_browse", nil)
+}
+
+// NavRecentDeadlines says "近期截止"
+// in the language the app shows.
+func NavRecentDeadlines() string { return In(i18n.Locale()).NavRecentDeadlines() }
+
+// NavRecentDeadlines says "近期截止"
+// in the language of msgs.
+func (msgs Messages) NavRecentDeadlines() string {
+	return Catalog.Format(msgs.locale, "nav_recent_deadlines", nil)
+}
+
+// DeadlinesWindow30d says "未来 30 天"
+// in the language the app shows.
+func DeadlinesWindow30d() string { return In(i18n.Locale()).DeadlinesWindow30d() }
+
+// DeadlinesWindow30d says "未来 30 天"
+// in the language of msgs.
+func (msgs Messages) DeadlinesWindow30d() string {
+	return Catalog.Format(msgs.locale, "deadlines_window_30d", nil)
+}
+
+// DeadlinesCount says "{n, plural, other {# 项抽选}}"
+// in the language the app shows.
+func DeadlinesCount(n int) string { return In(i18n.Locale()).DeadlinesCount(n) }
+
+// DeadlinesCount says "{n, plural, other {# 项抽选}}"
+// in the language of msgs.
+func (msgs Messages) DeadlinesCount(n int) string {
+	return Catalog.Format(msgs.locale, "deadlines_count", map[string]any{"n": n})
+}
+
+// LangTitle says "语言"
+// in the language the app shows.
+func LangTitle() string { return In(i18n.Locale()).LangTitle() }
+
+// LangTitle says "语言"
+// in the language of msgs.
+func (msgs Messages) LangTitle() string {
+	return Catalog.Format(msgs.locale, "lang_title", nil)
+}
+
+// LangFollowSystem says "系统"
+// in the language the app shows.
+func LangFollowSystem() string { return In(i18n.Locale()).LangFollowSystem() }
+
+// LangFollowSystem says "系统"
+// in the language of msgs.
+func (msgs Messages) LangFollowSystem() string {
+	return Catalog.Format(msgs.locale, "lang_follow_system", nil)
+}
+
+// TrayOpen says "打开 LiveDoki"
+// in the language the app shows.
+func TrayOpen() string { return In(i18n.Locale()).TrayOpen() }
+
+// TrayOpen says "打开 LiveDoki"
+// in the language of msgs.
+func (msgs Messages) TrayOpen() string {
+	return Catalog.Format(msgs.locale, "tray_open", nil)
+}
+
+// TrayQuit says "退出 LiveDoki"
+// in the language the app shows.
+func TrayQuit() string { return In(i18n.Locale()).TrayQuit() }
+
+// TrayQuit says "退出 LiveDoki"
+// in the language of msgs.
+func (msgs Messages) TrayQuit() string {
+	return Catalog.Format(msgs.locale, "tray_quit", nil)
+}
+
+// TrayTooltip says "LiveDoki — 日本音乐 Live 日历"
+// in the language the app shows.
+func TrayTooltip() string { return In(i18n.Locale()).TrayTooltip() }
+
+// TrayTooltip says "LiveDoki — 日本音乐 Live 日历"
+// in the language of msgs.
+func (msgs Messages) TrayTooltip() string {
+	return Catalog.Format(msgs.locale, "tray_tooltip", nil)
+}
+
 // DeadlineItemLabel says "截止 {title}"
 // in the language the app shows.
 func DeadlineItemLabel(title string) string { return In(i18n.Locale()).DeadlineItemLabel(title) }
@@ -303,16 +854,6 @@ func DeadlineItemLabel(title string) string { return In(i18n.Locale()).DeadlineI
 // in the language of msgs.
 func (msgs Messages) DeadlineItemLabel(title string) string {
 	return Catalog.Format(msgs.locale, "deadline_item_label", map[string]any{"title": title})
-}
-
-// DeadlineDue says "{date} 截止"
-// in the language the app shows.
-func DeadlineDue(date string) string { return In(i18n.Locale()).DeadlineDue(date) }
-
-// DeadlineDue says "{date} 截止"
-// in the language of msgs.
-func (msgs Messages) DeadlineDue(date string) string {
-	return Catalog.Format(msgs.locale, "deadline_due", map[string]any{"date": date})
 }
 
 // DeadlineInPrefix says "还有"
@@ -355,11 +896,11 @@ func (msgs Messages) DeadlineToday() string {
 	return Catalog.Format(msgs.locale, "deadline_today", nil)
 }
 
-// NoDeadlines says "30 天内没有截止的受付"
+// NoDeadlines says "未来 30 天暂无截止事项"
 // in the language the app shows.
 func NoDeadlines() string { return In(i18n.Locale()).NoDeadlines() }
 
-// NoDeadlines says "30 天内没有截止的受付"
+// NoDeadlines says "未来 30 天暂无截止事项"
 // in the language of msgs.
 func (msgs Messages) NoDeadlines() string {
 	return Catalog.Format(msgs.locale, "no_deadlines", nil)
@@ -375,11 +916,21 @@ func (msgs Messages) SyncRunning() string {
 	return Catalog.Format(msgs.locale, "sync_running", nil)
 }
 
-// SyncNoSources says "没有开启的数据源"
+// SyncFailedShort says "{n, plural, other {# 项异常}}"
+// in the language the app shows.
+func SyncFailedShort(n int) string { return In(i18n.Locale()).SyncFailedShort(n) }
+
+// SyncFailedShort says "{n, plural, other {# 项异常}}"
+// in the language of msgs.
+func (msgs Messages) SyncFailedShort(n int) string {
+	return Catalog.Format(msgs.locale, "sync_failed_short", map[string]any{"n": n})
+}
+
+// SyncNoSources says "没有启用的数据源"
 // in the language the app shows.
 func SyncNoSources() string { return In(i18n.Locale()).SyncNoSources() }
 
-// SyncNoSources says "没有开启的数据源"
+// SyncNoSources says "没有启用的数据源"
 // in the language of msgs.
 func (msgs Messages) SyncNoSources() string {
 	return Catalog.Format(msgs.locale, "sync_no_sources", nil)
@@ -395,13 +946,13 @@ func (msgs Messages) SyncNever() string {
 	return Catalog.Format(msgs.locale, "sync_never", nil)
 }
 
-// SyncUpdatedFailed says "更新于 {time} · {n, plural, other {# 个失败}}"
+// SyncUpdatedFailed says "更新于 {time}  {n, plural, other {# 个失败}}"
 // in the language the app shows.
 func SyncUpdatedFailed(time_ string, n int) string {
 	return In(i18n.Locale()).SyncUpdatedFailed(time_, n)
 }
 
-// SyncUpdatedFailed says "更新于 {time} · {n, plural, other {# 个失败}}"
+// SyncUpdatedFailed says "更新于 {time}  {n, plural, other {# 个失败}}"
 // in the language of msgs.
 func (msgs Messages) SyncUpdatedFailed(time_ string, n int) string {
 	return Catalog.Format(msgs.locale, "sync_updated_failed", map[string]any{"time": time_, "n": n})
@@ -427,16 +978,6 @@ func (msgs Messages) ToolbarLabel() string {
 	return Catalog.Format(msgs.locale, "toolbar_label", nil)
 }
 
-// ToolbarToday says "今天"
-// in the language the app shows.
-func ToolbarToday() string { return In(i18n.Locale()).ToolbarToday() }
-
-// ToolbarToday says "今天"
-// in the language of msgs.
-func (msgs Messages) ToolbarToday() string {
-	return Catalog.Format(msgs.locale, "toolbar_today", nil)
-}
-
 // ToolbarTodayTooltip says "回到今天 ({shortcut})"
 // in the language the app shows.
 func ToolbarTodayTooltip(shortcut string) string {
@@ -459,13 +1000,13 @@ func (msgs Messages) ToolbarFilter() string {
 	return Catalog.Format(msgs.locale, "toolbar_filter", nil)
 }
 
-// ToolbarSync says "立即同步 ({shortcut}) · {status}"
+// ToolbarSync says "立即同步 ({shortcut})  {status}"
 // in the language the app shows.
 func ToolbarSync(shortcut string, status string) string {
 	return In(i18n.Locale()).ToolbarSync(shortcut, status)
 }
 
-// ToolbarSync says "立即同步 ({shortcut}) · {status}"
+// ToolbarSync says "立即同步 ({shortcut})  {status}"
 // in the language of msgs.
 func (msgs Messages) ToolbarSync(shortcut string, status string) string {
 	return Catalog.Format(msgs.locale, "toolbar_sync", map[string]any{"shortcut": shortcut, "status": status})
@@ -577,16 +1118,6 @@ func (msgs Messages) SearchClear() string {
 	return Catalog.Format(msgs.locale, "search_clear", nil)
 }
 
-// FilterTitle says "筛选"
-// in the language the app shows.
-func FilterTitle() string { return In(i18n.Locale()).FilterTitle() }
-
-// FilterTitle says "筛选"
-// in the language of msgs.
-func (msgs Messages) FilterTitle() string {
-	return Catalog.Format(msgs.locale, "filter_title", nil)
-}
-
 // FilterReset says "重置筛选"
 // in the language the app shows.
 func FilterReset() string { return In(i18n.Locale()).FilterReset() }
@@ -607,21 +1138,21 @@ func (msgs Messages) FilterKinds() string {
 	return Catalog.Format(msgs.locale, "filter_kinds", nil)
 }
 
-// FilterChanged says "只看有更新的"
+// FilterChanged says "仅看有更新的"
 // in the language the app shows.
 func FilterChanged() string { return In(i18n.Locale()).FilterChanged() }
 
-// FilterChanged says "只看有更新的"
+// FilterChanged says "仅看有更新的"
 // in the language of msgs.
 func (msgs Messages) FilterChanged() string {
 	return Catalog.Format(msgs.locale, "filter_changed", nil)
 }
 
-// FilterReview says "只看需确认的"
+// FilterReview says "仅看需确认的"
 // in the language the app shows.
 func FilterReview() string { return In(i18n.Locale()).FilterReview() }
 
-// FilterReview says "只看需确认的"
+// FilterReview says "仅看需确认的"
 // in the language of msgs.
 func (msgs Messages) FilterReview() string {
 	return Catalog.Format(msgs.locale, "filter_review", nil)
@@ -647,11 +1178,11 @@ func (msgs Messages) FilterRegion() string {
 	return Catalog.Format(msgs.locale, "filter_region", nil)
 }
 
-// FilterCity says "城市（地区首府）"
+// FilterCity says "城市（地区中心）"
 // in the language the app shows.
 func FilterCity() string { return In(i18n.Locale()).FilterCity() }
 
-// FilterCity says "城市（地区首府）"
+// FilterCity says "城市（地区中心）"
 // in the language of msgs.
 func (msgs Messages) FilterCity() string {
 	return Catalog.Format(msgs.locale, "filter_city", nil)
@@ -675,16 +1206,6 @@ func FilterSources(on int, all int) string { return In(i18n.Locale()).FilterSour
 // in the language of msgs.
 func (msgs Messages) FilterSources(on int, all int) string {
 	return Catalog.Format(msgs.locale, "filter_sources", map[string]any{"on": on, "all": all})
-}
-
-// FilterSourcesLabel says "数据源"
-// in the language the app shows.
-func FilterSourcesLabel() string { return In(i18n.Locale()).FilterSourcesLabel() }
-
-// FilterSourcesLabel says "数据源"
-// in the language of msgs.
-func (msgs Messages) FilterSourcesLabel() string {
-	return Catalog.Format(msgs.locale, "filter_sources_label", nil)
 }
 
 // StepPrevMonth says "上个月"
@@ -767,36 +1288,6 @@ func (msgs Messages) StepNextPage() string {
 	return Catalog.Format(msgs.locale, "step_next_page", nil)
 }
 
-// ScopeAll says "全部日期"
-// in the language the app shows.
-func ScopeAll() string { return In(i18n.Locale()).ScopeAll() }
-
-// ScopeAll says "全部日期"
-// in the language of msgs.
-func (msgs Messages) ScopeAll() string {
-	return Catalog.Format(msgs.locale, "scope_all", nil)
-}
-
-// ScopeToday says "今天起"
-// in the language the app shows.
-func ScopeToday() string { return In(i18n.Locale()).ScopeToday() }
-
-// ScopeToday says "今天起"
-// in the language of msgs.
-func (msgs Messages) ScopeToday() string {
-	return Catalog.Format(msgs.locale, "scope_today", nil)
-}
-
-// ScopePast says "已过去"
-// in the language the app shows.
-func ScopePast() string { return In(i18n.Locale()).ScopePast() }
-
-// ScopePast says "已过去"
-// in the language of msgs.
-func (msgs Messages) ScopePast() string {
-	return Catalog.Format(msgs.locale, "scope_past", nil)
-}
-
 // ModeMonth says "月"
 // in the language the app shows.
 func ModeMonth() string { return In(i18n.Locale()).ModeMonth() }
@@ -837,44 +1328,494 @@ func (msgs Messages) ModeAgenda() string {
 	return Catalog.Format(msgs.locale, "mode_agenda", nil)
 }
 
-// CalendarLiveTooltip says "Live 以艺人主题色显示：取自头像中面积最大的色块"
+// FilterDone says "完成"
+// in the language the app shows.
+func FilterDone() string { return In(i18n.Locale()).FilterDone() }
+
+// FilterDone says "完成"
+// in the language of msgs.
+func (msgs Messages) FilterDone() string {
+	return Catalog.Format(msgs.locale, "filter_done", nil)
+}
+
+// FilterMatches says "{n, plural, other {匹配 # 项}}"
+// in the language the app shows.
+func FilterMatches(n int) string { return In(i18n.Locale()).FilterMatches(n) }
+
+// FilterMatches says "{n, plural, other {匹配 # 项}}"
+// in the language of msgs.
+func (msgs Messages) FilterMatches(n int) string {
+	return Catalog.Format(msgs.locale, "filter_matches", map[string]any{"n": n})
+}
+
+// SidebarResizerLabel says "调整侧边栏宽度"
+// in the language the app shows.
+func SidebarResizerLabel() string { return In(i18n.Locale()).SidebarResizerLabel() }
+
+// SidebarResizerLabel says "调整侧边栏宽度"
+// in the language of msgs.
+func (msgs Messages) SidebarResizerLabel() string {
+	return Catalog.Format(msgs.locale, "sidebar_resizer_label", nil)
+}
+
+// SidebarResizerTooltip says "拖动调整侧边栏宽度，聚焦后也可按 ←/→"
+// in the language the app shows.
+func SidebarResizerTooltip() string { return In(i18n.Locale()).SidebarResizerTooltip() }
+
+// SidebarResizerTooltip says "拖动调整侧边栏宽度，聚焦后也可按 ←/→"
+// in the language of msgs.
+func (msgs Messages) SidebarResizerTooltip() string {
+	return Catalog.Format(msgs.locale, "sidebar_resizer_tooltip", nil)
+}
+
+// ArtistsEmptyTitle says "还没有艺人"
+// in the language the app shows.
+func ArtistsEmptyTitle() string { return In(i18n.Locale()).ArtistsEmptyTitle() }
+
+// ArtistsEmptyTitle says "还没有艺人"
+// in the language of msgs.
+func (msgs Messages) ArtistsEmptyTitle() string {
+	return Catalog.Format(msgs.locale, "artists_empty_title", nil)
+}
+
+// ArtistsEmptyBody says "同步数据源后可查看艺人和巡演。"
+// in the language the app shows.
+func ArtistsEmptyBody() string { return In(i18n.Locale()).ArtistsEmptyBody() }
+
+// ArtistsEmptyBody says "同步数据源后可查看艺人和巡演。"
+// in the language of msgs.
+func (msgs Messages) ArtistsEmptyBody() string {
+	return Catalog.Format(msgs.locale, "artists_empty_body", nil)
+}
+
+// ArtistsListLabel says "艺人列表"
+// in the language the app shows.
+func ArtistsListLabel() string { return In(i18n.Locale()).ArtistsListLabel() }
+
+// ArtistsListLabel says "艺人列表"
+// in the language of msgs.
+func (msgs Messages) ArtistsListLabel() string {
+	return Catalog.Format(msgs.locale, "artists_list_label", nil)
+}
+
+// ArtistNoUpcoming says "暂无后续演出"
+// in the language the app shows.
+func ArtistNoUpcoming() string { return In(i18n.Locale()).ArtistNoUpcoming() }
+
+// ArtistNoUpcoming says "暂无后续演出"
+// in the language of msgs.
+func (msgs Messages) ArtistNoUpcoming() string {
+	return Catalog.Format(msgs.locale, "artist_no_upcoming", nil)
+}
+
+// ArtistNext says "下一场 {date}"
+// in the language the app shows.
+func ArtistNext(date string) string { return In(i18n.Locale()).ArtistNext(date) }
+
+// ArtistNext says "下一场 {date}"
+// in the language of msgs.
+func (msgs Messages) ArtistNext(date string) string {
+	return Catalog.Format(msgs.locale, "artist_next", map[string]any{"date": date})
+}
+
+// ArtistDetailLabel says "艺人详情"
+// in the language the app shows.
+func ArtistDetailLabel() string { return In(i18n.Locale()).ArtistDetailLabel() }
+
+// ArtistDetailLabel says "艺人详情"
+// in the language of msgs.
+func (msgs Messages) ArtistDetailLabel() string {
+	return Catalog.Format(msgs.locale, "artist_detail_label", nil)
+}
+
+// ArtistEmptyBody says "暂未找到公开演出或票务信息。"
+// in the language the app shows.
+func ArtistEmptyBody() string { return In(i18n.Locale()).ArtistEmptyBody() }
+
+// ArtistEmptyBody says "暂未找到公开演出或票务信息。"
+// in the language of msgs.
+func (msgs Messages) ArtistEmptyBody() string {
+	return Catalog.Format(msgs.locale, "artist_empty_body", nil)
+}
+
+// ArtistToggle says "展开或折叠 {name}"
+// in the language the app shows.
+func ArtistToggle(name string) string { return In(i18n.Locale()).ArtistToggle(name) }
+
+// ArtistToggle says "展开或折叠 {name}"
+// in the language of msgs.
+func (msgs Messages) ArtistToggle(name string) string {
+	return Catalog.Format(msgs.locale, "artist_toggle", map[string]any{"name": name})
+}
+
+// ArtistOpens says "开始 {time}"
+// in the language the app shows.
+func ArtistOpens(time_ string) string { return In(i18n.Locale()).ArtistOpens(time_) }
+
+// ArtistOpens says "开始 {time}"
+// in the language of msgs.
+func (msgs Messages) ArtistOpens(time_ string) string {
+	return Catalog.Format(msgs.locale, "artist_opens", map[string]any{"time": time_})
+}
+
+// ArtistCloses says "截止 {time}"
+// in the language the app shows.
+func ArtistCloses(time_ string) string { return In(i18n.Locale()).ArtistCloses(time_) }
+
+// ArtistCloses says "截止 {time}"
+// in the language of msgs.
+func (msgs Messages) ArtistCloses(time_ string) string {
+	return Catalog.Format(msgs.locale, "artist_closes", map[string]any{"time": time_})
+}
+
+// ArtistHiddenEnded says "已隐藏 {n, plural, other {# 个已结束的巡演}}"
+// in the language the app shows.
+func ArtistHiddenEnded(n int) string { return In(i18n.Locale()).ArtistHiddenEnded(n) }
+
+// ArtistHiddenEnded says "已隐藏 {n, plural, other {# 个已结束的巡演}}"
+// in the language of msgs.
+func (msgs Messages) ArtistHiddenEnded(n int) string {
+	return Catalog.Format(msgs.locale, "artist_hidden_ended", map[string]any{"n": n})
+}
+
+// ArtistHideEnded says "隐藏已结束的巡演"
+// in the language the app shows.
+func ArtistHideEnded() string { return In(i18n.Locale()).ArtistHideEnded() }
+
+// ArtistHideEnded says "隐藏已结束的巡演"
+// in the language of msgs.
+func (msgs Messages) ArtistHideEnded() string {
+	return Catalog.Format(msgs.locale, "artist_hide_ended", nil)
+}
+
+// ArtistShowEnded says "显示已结束的巡演"
+// in the language the app shows.
+func ArtistShowEnded() string { return In(i18n.Locale()).ArtistShowEnded() }
+
+// ArtistShowEnded says "显示已结束的巡演"
+// in the language of msgs.
+func (msgs Messages) ArtistShowEnded() string {
+	return Catalog.Format(msgs.locale, "artist_show_ended", nil)
+}
+
+// ArtistAllTours says "全部巡演"
+// in the language the app shows.
+func ArtistAllTours() string { return In(i18n.Locale()).ArtistAllTours() }
+
+// ArtistAllTours says "全部巡演"
+// in the language of msgs.
+func (msgs Messages) ArtistAllTours() string {
+	return Catalog.Format(msgs.locale, "artist_all_tours", nil)
+}
+
+// ArtistTourFilter says "巡演主题：{label}"
+// in the language the app shows.
+func ArtistTourFilter(label string) string { return In(i18n.Locale()).ArtistTourFilter(label) }
+
+// ArtistTourFilter says "巡演主题：{label}"
+// in the language of msgs.
+func (msgs Messages) ArtistTourFilter(label string) string {
+	return Catalog.Format(msgs.locale, "artist_tour_filter", map[string]any{"label": label})
+}
+
+// ArtistTourFilterTooltip says "按巡演主题筛选"
+// in the language the app shows.
+func ArtistTourFilterTooltip() string { return In(i18n.Locale()).ArtistTourFilterTooltip() }
+
+// ArtistTourFilterTooltip says "按巡演主题筛选"
+// in the language of msgs.
+func (msgs Messages) ArtistTourFilterTooltip() string {
+	return Catalog.Format(msgs.locale, "artist_tour_filter_tooltip", nil)
+}
+
+// ArtistTourTitle says "巡演主题"
+// in the language the app shows.
+func ArtistTourTitle() string { return In(i18n.Locale()).ArtistTourTitle() }
+
+// ArtistTourTitle says "巡演主题"
+// in the language of msgs.
+func (msgs Messages) ArtistTourTitle() string {
+	return Catalog.Format(msgs.locale, "artist_tour_title", nil)
+}
+
+// ArtistOnly says "只看{label}"
+// in the language the app shows.
+func ArtistOnly(label string) string { return In(i18n.Locale()).ArtistOnly(label) }
+
+// ArtistOnly says "只看{label}"
+// in the language of msgs.
+func (msgs Messages) ArtistOnly(label string) string {
+	return Catalog.Format(msgs.locale, "artist_only", map[string]any{"label": label})
+}
+
+// ArtistSolo says "单场演出 / 活动"
+// in the language the app shows.
+func ArtistSolo() string { return In(i18n.Locale()).ArtistSolo() }
+
+// ArtistSolo says "单场演出 / 活动"
+// in the language of msgs.
+func (msgs Messages) ArtistSolo() string {
+	return Catalog.Format(msgs.locale, "artist_solo", nil)
+}
+
+// ArtistAvatarRole says "{name} 的头像"
+// in the language the app shows.
+func ArtistAvatarRole(name string) string { return In(i18n.Locale()).ArtistAvatarRole(name) }
+
+// ArtistAvatarRole says "{name} 的头像"
+// in the language of msgs.
+func (msgs Messages) ArtistAvatarRole(name string) string {
+	return Catalog.Format(msgs.locale, "artist_avatar_role", map[string]any{"name": name})
+}
+
+// ArtistPin says "置顶 {name}"
+// in the language the app shows.
+func ArtistPin(name string) string { return In(i18n.Locale()).ArtistPin(name) }
+
+// ArtistPin says "置顶 {name}"
+// in the language of msgs.
+func (msgs Messages) ArtistPin(name string) string {
+	return Catalog.Format(msgs.locale, "artist_pin", map[string]any{"name": name})
+}
+
+// ArtistUnpin says "取消置顶 {name}"
+// in the language the app shows.
+func ArtistUnpin(name string) string { return In(i18n.Locale()).ArtistUnpin(name) }
+
+// ArtistUnpin says "取消置顶 {name}"
+// in the language of msgs.
+func (msgs Messages) ArtistUnpin(name string) string {
+	return Catalog.Format(msgs.locale, "artist_unpin", map[string]any{"name": name})
+}
+
+// ArtistPinSaveFailed says "置顶状态未能保存：{err}"
+// in the language the app shows.
+func ArtistPinSaveFailed(err string) string { return In(i18n.Locale()).ArtistPinSaveFailed(err) }
+
+// ArtistPinSaveFailed says "置顶状态未能保存：{err}"
+// in the language of msgs.
+func (msgs Messages) ArtistPinSaveFailed(err string) string {
+	return Catalog.Format(msgs.locale, "artist_pin_save_failed", map[string]any{"err": err})
+}
+
+// ArtistLegendBoth says "演出和票务"
+// in the language the app shows.
+func ArtistLegendBoth() string { return In(i18n.Locale()).ArtistLegendBoth() }
+
+// ArtistLegendBoth says "演出和票务"
+// in the language of msgs.
+func (msgs Messages) ArtistLegendBoth() string {
+	return Catalog.Format(msgs.locale, "artist_legend_both", nil)
+}
+
+// ArtistMonthClear says "清除 {month} 筛选"
+// in the language the app shows.
+func ArtistMonthClear(month string) string { return In(i18n.Locale()).ArtistMonthClear(month) }
+
+// ArtistMonthClear says "清除 {month} 筛选"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthClear(month string) string {
+	return Catalog.Format(msgs.locale, "artist_month_clear", map[string]any{"month": month})
+}
+
+// ArtistMonthSelect says "按 {month} 筛选演出与票务"
+// in the language the app shows.
+func ArtistMonthSelect(month string) string { return In(i18n.Locale()).ArtistMonthSelect(month) }
+
+// ArtistMonthSelect says "按 {month} 筛选演出与票务"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthSelect(month string) string {
+	return Catalog.Format(msgs.locale, "artist_month_select", map[string]any{"month": month})
+}
+
+// ArtistTourEnded says "已结束"
+// in the language the app shows.
+func ArtistTourEnded() string { return In(i18n.Locale()).ArtistTourEnded() }
+
+// ArtistTourEnded says "已结束"
+// in the language of msgs.
+func (msgs Messages) ArtistTourEnded() string {
+	return Catalog.Format(msgs.locale, "artist_tour_ended", nil)
+}
+
+// ArtistMonthsMore says "展开全部 {n} 个月"
+// in the language the app shows.
+func ArtistMonthsMore(n int) string { return In(i18n.Locale()).ArtistMonthsMore(n) }
+
+// ArtistMonthsMore says "展开全部 {n} 个月"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthsMore(n int) string {
+	return Catalog.Format(msgs.locale, "artist_months_more", map[string]any{"n": n})
+}
+
+// ArtistMonthsLess says "收起历史月份"
+// in the language the app shows.
+func ArtistMonthsLess() string { return In(i18n.Locale()).ArtistMonthsLess() }
+
+// ArtistMonthsLess says "收起历史月份"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthsLess() string {
+	return Catalog.Format(msgs.locale, "artist_months_less", nil)
+}
+
+// ArtistTabTours says "巡演"
+// in the language the app shows.
+func ArtistTabTours() string { return In(i18n.Locale()).ArtistTabTours() }
+
+// ArtistTabTours says "巡演"
+// in the language of msgs.
+func (msgs Messages) ArtistTabTours() string {
+	return Catalog.Format(msgs.locale, "artist_tab_tours", nil)
+}
+
+// ArtistTabLotteries says "抽选"
+// in the language the app shows.
+func ArtistTabLotteries() string { return In(i18n.Locale()).ArtistTabLotteries() }
+
+// ArtistTabLotteries says "抽选"
+// in the language of msgs.
+func (msgs Messages) ArtistTabLotteries() string {
+	return Catalog.Format(msgs.locale, "artist_tab_lotteries", nil)
+}
+
+// ArtistTabSwitchLabel says "切换巡演与抽选视图"
+// in the language the app shows.
+func ArtistTabSwitchLabel() string { return In(i18n.Locale()).ArtistTabSwitchLabel() }
+
+// ArtistTabSwitchLabel says "切换巡演与抽选视图"
+// in the language of msgs.
+func (msgs Messages) ArtistTabSwitchLabel() string {
+	return Catalog.Format(msgs.locale, "artist_tab_switch_label", nil)
+}
+
+// ArtistLotteriesActive says "进行中"
+// in the language the app shows.
+func ArtistLotteriesActive() string { return In(i18n.Locale()).ArtistLotteriesActive() }
+
+// ArtistLotteriesActive says "进行中"
+// in the language of msgs.
+func (msgs Messages) ArtistLotteriesActive() string {
+	return Catalog.Format(msgs.locale, "artist_lotteries_active", nil)
+}
+
+// ArtistLotteriesUpcoming says "即将开始"
+// in the language the app shows.
+func ArtistLotteriesUpcoming() string { return In(i18n.Locale()).ArtistLotteriesUpcoming() }
+
+// ArtistLotteriesUpcoming says "即将开始"
+// in the language of msgs.
+func (msgs Messages) ArtistLotteriesUpcoming() string {
+	return Catalog.Format(msgs.locale, "artist_lotteries_upcoming", nil)
+}
+
+// ArtistRoundLottery says "抽选"
+// in the language the app shows.
+func ArtistRoundLottery() string { return In(i18n.Locale()).ArtistRoundLottery() }
+
+// ArtistRoundLottery says "抽选"
+// in the language of msgs.
+func (msgs Messages) ArtistRoundLottery() string {
+	return Catalog.Format(msgs.locale, "artist_round_lottery", nil)
+}
+
+// ArtistRoundFcfs says "先到先得"
+// in the language the app shows.
+func ArtistRoundFcfs() string { return In(i18n.Locale()).ArtistRoundFcfs() }
+
+// ArtistRoundFcfs says "先到先得"
+// in the language of msgs.
+func (msgs Messages) ArtistRoundFcfs() string {
+	return Catalog.Format(msgs.locale, "artist_round_fcfs", nil)
+}
+
+// ArtistLotteriesEndedToggle says "已结束 {n, plural, other {# 轮}}"
+// in the language the app shows.
+func ArtistLotteriesEndedToggle(n int) string { return In(i18n.Locale()).ArtistLotteriesEndedToggle(n) }
+
+// ArtistLotteriesEndedToggle says "已结束 {n, plural, other {# 轮}}"
+// in the language of msgs.
+func (msgs Messages) ArtistLotteriesEndedToggle(n int) string {
+	return Catalog.Format(msgs.locale, "artist_lotteries_ended_toggle", map[string]any{"n": n})
+}
+
+// ArtistTicketsEmptyTitle says "暂无公开票务信息"
+// in the language the app shows.
+func ArtistTicketsEmptyTitle() string { return In(i18n.Locale()).ArtistTicketsEmptyTitle() }
+
+// ArtistTicketsEmptyTitle says "暂无公开票务信息"
+// in the language of msgs.
+func (msgs Messages) ArtistTicketsEmptyTitle() string {
+	return Catalog.Format(msgs.locale, "artist_tickets_empty_title", nil)
+}
+
+// ArtistTicketsEmptyBody says "官方公布抽选或一般发售时间后，日程会自动显示在这里。"
+// in the language the app shows.
+func ArtistTicketsEmptyBody() string { return In(i18n.Locale()).ArtistTicketsEmptyBody() }
+
+// ArtistTicketsEmptyBody says "官方公布抽选或一般发售时间后，日程会自动显示在这里。"
+// in the language of msgs.
+func (msgs Messages) ArtistTicketsEmptyBody() string {
+	return Catalog.Format(msgs.locale, "artist_tickets_empty_body", nil)
+}
+
+// ArtistMonthEmptyTitle says "本月暂无演出"
+// in the language the app shows.
+func ArtistMonthEmptyTitle() string { return In(i18n.Locale()).ArtistMonthEmptyTitle() }
+
+// ArtistMonthEmptyTitle says "本月暂无演出"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthEmptyTitle() string {
+	return Catalog.Format(msgs.locale, "artist_month_empty_title", nil)
+}
+
+// ArtistMonthEmptyBody says "可切换到「抽选」查看本月票务节点，或清除月份筛选查看全部演出。"
+// in the language the app shows.
+func ArtistMonthEmptyBody() string { return In(i18n.Locale()).ArtistMonthEmptyBody() }
+
+// ArtistMonthEmptyBody says "可切换到「抽选」查看本月票务节点，或清除月份筛选查看全部演出。"
+// in the language of msgs.
+func (msgs Messages) ArtistMonthEmptyBody() string {
+	return Catalog.Format(msgs.locale, "artist_month_empty_body", nil)
+}
+
+// ArtistsHeadingCount says "{n, plural, other {# 位艺人}}"
+// in the language the app shows.
+func ArtistsHeadingCount(n int) string { return In(i18n.Locale()).ArtistsHeadingCount(n) }
+
+// ArtistsHeadingCount says "{n, plural, other {# 位艺人}}"
+// in the language of msgs.
+func (msgs Messages) ArtistsHeadingCount(n int) string {
+	return Catalog.Format(msgs.locale, "artists_heading_count", map[string]any{"n": n})
+}
+
+// ArtistsHeadingPinned says "{n, plural, other {# 位已置顶}}"
+// in the language the app shows.
+func ArtistsHeadingPinned(n int) string { return In(i18n.Locale()).ArtistsHeadingPinned(n) }
+
+// ArtistsHeadingPinned says "{n, plural, other {# 位已置顶}}"
+// in the language of msgs.
+func (msgs Messages) ArtistsHeadingPinned(n int) string {
+	return Catalog.Format(msgs.locale, "artists_heading_pinned", map[string]any{"n": n})
+}
+
+// CalendarLiveTooltip says "色条代表艺人主题色"
 // in the language the app shows.
 func CalendarLiveTooltip() string { return In(i18n.Locale()).CalendarLiveTooltip() }
 
-// CalendarLiveTooltip says "Live 以艺人主题色显示：取自头像中面积最大的色块"
+// CalendarLiveTooltip says "色条代表艺人主题色"
 // in the language of msgs.
 func (msgs Messages) CalendarLiveTooltip() string {
 	return Catalog.Format(msgs.locale, "calendar_live_tooltip", nil)
 }
 
-// CalendarLiveLegend says "Live（艺人主题色）"
-// in the language the app shows.
-func CalendarLiveLegend() string { return In(i18n.Locale()).CalendarLiveLegend() }
-
-// CalendarLiveLegend says "Live（艺人主题色）"
-// in the language of msgs.
-func (msgs Messages) CalendarLiveLegend() string {
-	return Catalog.Format(msgs.locale, "calendar_live_legend", nil)
-}
-
-// CalendarStatsTooltip says "当前视图范围内的公开事件统计 · Asia/Tokyo 时间"
+// CalendarStatsTooltip says "当前视图内的公开日程（日本时间）"
 // in the language the app shows.
 func CalendarStatsTooltip() string { return In(i18n.Locale()).CalendarStatsTooltip() }
 
-// CalendarStatsTooltip says "当前视图范围内的公开事件统计 · Asia/Tokyo 时间"
+// CalendarStatsTooltip says "当前视图内的公开日程（日本时间）"
 // in the language of msgs.
 func (msgs Messages) CalendarStatsTooltip() string {
 	return Catalog.Format(msgs.locale, "calendar_stats_tooltip", nil)
-}
-
-// CalendarStatTickets says "票务"
-// in the language the app shows.
-func CalendarStatTickets() string { return In(i18n.Locale()).CalendarStatTickets() }
-
-// CalendarStatTickets says "票务"
-// in the language of msgs.
-func (msgs Messages) CalendarStatTickets() string {
-	return Catalog.Format(msgs.locale, "calendar_stat_tickets", nil)
 }
 
 // CalendarFiltered says "已筛选"
@@ -885,16 +1826,6 @@ func CalendarFiltered() string { return In(i18n.Locale()).CalendarFiltered() }
 // in the language of msgs.
 func (msgs Messages) CalendarFiltered() string {
 	return Catalog.Format(msgs.locale, "calendar_filtered", nil)
-}
-
-// CalendarLivesCount says "{n, plural, other {# 场}}"
-// in the language the app shows.
-func CalendarLivesCount(n int) string { return In(i18n.Locale()).CalendarLivesCount(n) }
-
-// CalendarLivesCount says "{n, plural, other {# 场}}"
-// in the language of msgs.
-func (msgs Messages) CalendarLivesCount(n int) string {
-	return Catalog.Format(msgs.locale, "calendar_lives_count", map[string]any{"n": n})
 }
 
 // CalendarMoreShows says "还有 {n, plural, other {# 场}}"
@@ -977,23 +1908,23 @@ func (msgs Messages) CalendarAllDay() string {
 	return Catalog.Format(msgs.locale, "calendar_all_day", nil)
 }
 
-// CalendarEmptyTitle says "这段时间没有公开事件"
+// CalendarEmptyTitle says "这段时间暂无日程"
 // in the language the app shows.
 func CalendarEmptyTitle() string { return In(i18n.Locale()).CalendarEmptyTitle() }
 
-// CalendarEmptyTitle says "这段时间没有公开事件"
+// CalendarEmptyTitle says "这段时间暂无日程"
 // in the language of msgs.
 func (msgs Messages) CalendarEmptyTitle() string {
 	return Catalog.Format(msgs.locale, "calendar_empty_title", nil)
 }
 
-// CalendarEmptyBody says "{from} – {to} 之间暂无 Live 或票务节点。可以切换月份，或在「数据源」开启更多数据源。"
+// CalendarEmptyBody says "{from} 至 {to} 暂无演出或票务信息。试试切换月份，或在「数据源」中启用更多来源。"
 // in the language the app shows.
 func CalendarEmptyBody(from string, to string) string {
 	return In(i18n.Locale()).CalendarEmptyBody(from, to)
 }
 
-// CalendarEmptyBody says "{from} – {to} 之间暂无 Live 或票务节点。可以切换月份，或在「数据源」开启更多数据源。"
+// CalendarEmptyBody says "{from} 至 {to} 暂无演出或票务信息。试试切换月份，或在「数据源」中启用更多来源。"
 // in the language of msgs.
 func (msgs Messages) CalendarEmptyBody(from string, to string) string {
 	return Catalog.Format(msgs.locale, "calendar_empty_body", map[string]any{"from": from, "to": to})
@@ -1043,11 +1974,11 @@ func (msgs Messages) CalendarNoResultsBody() string {
 	return Catalog.Format(msgs.locale, "calendar_no_results_body", nil)
 }
 
-// CalendarTodaySuffix says " · 今天"
+// CalendarTodaySuffix says "  今天"
 // in the language the app shows.
 func CalendarTodaySuffix() string { return In(i18n.Locale()).CalendarTodaySuffix() }
 
-// CalendarTodaySuffix says " · 今天"
+// CalendarTodaySuffix says "  今天"
 // in the language of msgs.
 func (msgs Messages) CalendarTodaySuffix() string {
 	return Catalog.Format(msgs.locale, "calendar_today_suffix", nil)
@@ -1073,11 +2004,11 @@ func (msgs Messages) CalendarCountdownDays(n int) string {
 	return Catalog.Format(msgs.locale, "calendar_countdown_days", map[string]any{"n": n})
 }
 
-// CalendarCountdownHours says "{n, plural, other {还有 # 小时}}"
+// CalendarCountdownHours says "{n, plural, =0 {不到 1 小时} other {还有 # 小时}}"
 // in the language the app shows.
 func CalendarCountdownHours(n int) string { return In(i18n.Locale()).CalendarCountdownHours(n) }
 
-// CalendarCountdownHours says "{n, plural, other {还有 # 小时}}"
+// CalendarCountdownHours says "{n, plural, =0 {不到 1 小时} other {还有 # 小时}}"
 // in the language of msgs.
 func (msgs Messages) CalendarCountdownHours(n int) string {
 	return Catalog.Format(msgs.locale, "calendar_countdown_hours", map[string]any{"n": n})
@@ -1093,84 +2024,44 @@ func (msgs Messages) CalendarPast() string {
 	return Catalog.Format(msgs.locale, "calendar_past", nil)
 }
 
-// EventTypeFestival says "Fes / 对拼 / 活动出演"
+// CalendarHeadingSearchTitle says "搜索结果"
 // in the language the app shows.
-func EventTypeFestival() string { return In(i18n.Locale()).EventTypeFestival() }
+func CalendarHeadingSearchTitle() string { return In(i18n.Locale()).CalendarHeadingSearchTitle() }
 
-// EventTypeFestival says "Fes / 对拼 / 活动出演"
+// CalendarHeadingSearchTitle says "搜索结果"
 // in the language of msgs.
-func (msgs Messages) EventTypeFestival() string {
-	return Catalog.Format(msgs.locale, "event_type_festival", nil)
+func (msgs Messages) CalendarHeadingSearchTitle() string {
+	return Catalog.Format(msgs.locale, "calendar_heading_search_title", nil)
 }
 
-// EventTypeEvent says "活动"
+// CalendarHeadingSearchCount says "{n, plural, other {# 条}}"
 // in the language the app shows.
-func EventTypeEvent() string { return In(i18n.Locale()).EventTypeEvent() }
+func CalendarHeadingSearchCount(n int) string { return In(i18n.Locale()).CalendarHeadingSearchCount(n) }
 
-// EventTypeEvent says "活动"
+// CalendarHeadingSearchCount says "{n, plural, other {# 条}}"
 // in the language of msgs.
-func (msgs Messages) EventTypeEvent() string {
-	return Catalog.Format(msgs.locale, "event_type_event", nil)
+func (msgs Messages) CalendarHeadingSearchCount(n int) string {
+	return Catalog.Format(msgs.locale, "calendar_heading_search_count", map[string]any{"n": n})
 }
 
-// EventTypeSolo says "单独公演 / 巡演"
+// CalendarHeadingClear says "清除"
 // in the language the app shows.
-func EventTypeSolo() string { return In(i18n.Locale()).EventTypeSolo() }
+func CalendarHeadingClear() string { return In(i18n.Locale()).CalendarHeadingClear() }
 
-// EventTypeSolo says "单独公演 / 巡演"
+// CalendarHeadingClear says "清除"
 // in the language of msgs.
-func (msgs Messages) EventTypeSolo() string {
-	return Catalog.Format(msgs.locale, "event_type_solo", nil)
+func (msgs Messages) CalendarHeadingClear() string {
+	return Catalog.Format(msgs.locale, "calendar_heading_clear", nil)
 }
 
-// LegendLive says "Live"
+// CalendarHeadingFiltering says "筛选中"
 // in the language the app shows.
-func LegendLive() string { return In(i18n.Locale()).LegendLive() }
+func CalendarHeadingFiltering() string { return In(i18n.Locale()).CalendarHeadingFiltering() }
 
-// LegendLive says "Live"
+// CalendarHeadingFiltering says "筛选中"
 // in the language of msgs.
-func (msgs Messages) LegendLive() string {
-	return Catalog.Format(msgs.locale, "legend_live", nil)
-}
-
-// LegendLottery says "抽选受付"
-// in the language the app shows.
-func LegendLottery() string { return In(i18n.Locale()).LegendLottery() }
-
-// LegendLottery says "抽选受付"
-// in the language of msgs.
-func (msgs Messages) LegendLottery() string {
-	return Catalog.Format(msgs.locale, "legend_lottery", nil)
-}
-
-// LegendResult says "结果公布"
-// in the language the app shows.
-func LegendResult() string { return In(i18n.Locale()).LegendResult() }
-
-// LegendResult says "结果公布"
-// in the language of msgs.
-func (msgs Messages) LegendResult() string {
-	return Catalog.Format(msgs.locale, "legend_result", nil)
-}
-
-// LegendSale says "发售"
-// in the language the app shows.
-func LegendSale() string { return In(i18n.Locale()).LegendSale() }
-
-// LegendSale says "发售"
-// in the language of msgs.
-func (msgs Messages) LegendSale() string {
-	return Catalog.Format(msgs.locale, "legend_sale", nil)
-}
-
-// LegendPostponed says "延期/中止"
-// in the language the app shows.
-func LegendPostponed() string { return In(i18n.Locale()).LegendPostponed() }
-
-// LegendPostponed says "延期/中止"
-// in the language of msgs.
-func (msgs Messages) LegendPostponed() string {
-	return Catalog.Format(msgs.locale, "legend_postponed", nil)
+func (msgs Messages) CalendarHeadingFiltering() string {
+	return Catalog.Format(msgs.locale, "calendar_heading_filtering", nil)
 }
 
 // InspectorBackDay says "返回当天列表"
@@ -1213,21 +2104,21 @@ func (msgs Messages) InspectorTitle() string {
 	return Catalog.Format(msgs.locale, "inspector_title", nil)
 }
 
-// InspectorEmptyTitle says "当天没有公开事件"
+// InspectorEmptyTitle says "当天暂无日程"
 // in the language the app shows.
 func InspectorEmptyTitle() string { return In(i18n.Locale()).InspectorEmptyTitle() }
 
-// InspectorEmptyTitle says "当天没有公开事件"
+// InspectorEmptyTitle says "当天暂无日程"
 // in the language of msgs.
 func (msgs Messages) InspectorEmptyTitle() string {
 	return Catalog.Format(msgs.locale, "inspector_empty_title", nil)
 }
 
-// InspectorEmptyBody says "选中日历中的日期或事件，查看 Live 场次、抽选受付与官方公告。"
+// InspectorEmptyBody says "选择日期或演出查看详情。"
 // in the language the app shows.
 func InspectorEmptyBody() string { return In(i18n.Locale()).InspectorEmptyBody() }
 
-// InspectorEmptyBody says "选中日历中的日期或事件，查看 Live 场次、抽选受付与官方公告。"
+// InspectorEmptyBody says "选择日期或演出查看详情。"
 // in the language of msgs.
 func (msgs Messages) InspectorEmptyBody() string {
 	return Catalog.Format(msgs.locale, "inspector_empty_body", nil)
@@ -1243,11 +2134,11 @@ func (msgs Messages) InspectorArtistLabel(name string) string {
 	return Catalog.Format(msgs.locale, "inspector_artist_label", map[string]any{"name": name})
 }
 
-// InspectorArtistAll says "查看该艺人的全部巡演"
+// InspectorArtistAll says "全部巡演"
 // in the language the app shows.
 func InspectorArtistAll() string { return In(i18n.Locale()).InspectorArtistAll() }
 
-// InspectorArtistAll says "查看该艺人的全部巡演"
+// InspectorArtistAll says "全部巡演"
 // in the language of msgs.
 func (msgs Messages) InspectorArtistAll() string {
 	return Catalog.Format(msgs.locale, "inspector_artist_all", nil)
@@ -1273,26 +2164,16 @@ func (msgs Messages) InspectorFieldTimes() string {
 	return Catalog.Format(msgs.locale, "inspector_field_times", nil)
 }
 
-// InspectorTimes says "{open} 开场 / {start} 开演"
+// InspectorTimes says "{open} / {start}"
 // in the language the app shows.
 func InspectorTimes(open string, start string) string {
 	return In(i18n.Locale()).InspectorTimes(open, start)
 }
 
-// InspectorTimes says "{open} 开场 / {start} 开演"
+// InspectorTimes says "{open} / {start}"
 // in the language of msgs.
 func (msgs Messages) InspectorTimes(open string, start string) string {
 	return Catalog.Format(msgs.locale, "inspector_times", map[string]any{"open": open, "start": start})
-}
-
-// InspectorFieldVenue says "场地"
-// in the language the app shows.
-func InspectorFieldVenue() string { return In(i18n.Locale()).InspectorFieldVenue() }
-
-// InspectorFieldVenue says "场地"
-// in the language of msgs.
-func (msgs Messages) InspectorFieldVenue() string {
-	return Catalog.Format(msgs.locale, "inspector_field_venue", nil)
 }
 
 // InspectorFieldTypeStatus says "类型 / 状态"
@@ -1335,16 +2216,6 @@ func (msgs Messages) InspectorRounds(n int) string {
 	return Catalog.Format(msgs.locale, "inspector_rounds", map[string]any{"n": n})
 }
 
-// InspectorNoRounds says "公告中还没有票务信息"
-// in the language the app shows.
-func InspectorNoRounds() string { return In(i18n.Locale()).InspectorNoRounds() }
-
-// InspectorNoRounds says "公告中还没有票务信息"
-// in the language of msgs.
-func (msgs Messages) InspectorNoRounds() string {
-	return Catalog.Format(msgs.locale, "inspector_no_rounds", nil)
-}
-
 // InspectorTicketPage says "购票页面"
 // in the language the app shows.
 func InspectorTicketPage() string { return In(i18n.Locale()).InspectorTicketPage() }
@@ -1365,18 +2236,6 @@ func (msgs Messages) InspectorRoundLabel(name string) string {
 	return Catalog.Format(msgs.locale, "inspector_round_label", map[string]any{"name": name})
 }
 
-// InspectorRoundWindow says "受付 {from} ~ {to}"
-// in the language the app shows.
-func InspectorRoundWindow(from string, to string) string {
-	return In(i18n.Locale()).InspectorRoundWindow(from, to)
-}
-
-// InspectorRoundWindow says "受付 {from} ~ {to}"
-// in the language of msgs.
-func (msgs Messages) InspectorRoundWindow(from string, to string) string {
-	return Catalog.Format(msgs.locale, "inspector_round_window", map[string]any{"from": from, "to": to})
-}
-
 // InspectorDeadline says "截止"
 // in the language the app shows.
 func InspectorDeadline() string { return In(i18n.Locale()).InspectorDeadline() }
@@ -1387,91 +2246,31 @@ func (msgs Messages) InspectorDeadline() string {
 	return Catalog.Format(msgs.locale, "inspector_deadline", nil)
 }
 
-// InspectorResultAt says "结果公布 {time}"
-// in the language the app shows.
-func InspectorResultAt(time_ string) string { return In(i18n.Locale()).InspectorResultAt(time_) }
-
-// InspectorResultAt says "结果公布 {time}"
-// in the language of msgs.
-func (msgs Messages) InspectorResultAt(time_ string) string {
-	return Catalog.Format(msgs.locale, "inspector_result_at", map[string]any{"time": time_})
-}
-
-// InspectorLotterySuffix says " · 抽选"
+// InspectorLotterySuffix says "  抽选"
 // in the language the app shows.
 func InspectorLotterySuffix() string { return In(i18n.Locale()).InspectorLotterySuffix() }
 
-// InspectorLotterySuffix says " · 抽选"
+// InspectorLotterySuffix says "  抽选"
 // in the language of msgs.
 func (msgs Messages) InspectorLotterySuffix() string {
 	return Catalog.Format(msgs.locale, "inspector_lottery_suffix", nil)
 }
 
-// InspectorFirstcomeSuffix says " · 先着"
+// InspectorFirstcomeSuffix says "  先到先得"
 // in the language the app shows.
 func InspectorFirstcomeSuffix() string { return In(i18n.Locale()).InspectorFirstcomeSuffix() }
 
-// InspectorFirstcomeSuffix says " · 先着"
+// InspectorFirstcomeSuffix says "  先到先得"
 // in the language of msgs.
 func (msgs Messages) InspectorFirstcomeSuffix() string {
 	return Catalog.Format(msgs.locale, "inspector_firstcome_suffix", nil)
 }
 
-// InspectorFieldArtist says "艺人"
-// in the language the app shows.
-func InspectorFieldArtist() string { return In(i18n.Locale()).InspectorFieldArtist() }
-
-// InspectorFieldArtist says "艺人"
-// in the language of msgs.
-func (msgs Messages) InspectorFieldArtist() string {
-	return Catalog.Format(msgs.locale, "inspector_field_artist", nil)
-}
-
-// InspectorFieldMethod says "方式"
-// in the language the app shows.
-func InspectorFieldMethod() string { return In(i18n.Locale()).InspectorFieldMethod() }
-
-// InspectorFieldMethod says "方式"
-// in the language of msgs.
-func (msgs Messages) InspectorFieldMethod() string {
-	return Catalog.Format(msgs.locale, "inspector_field_method", nil)
-}
-
-// InspectorOpens says "受付开始"
-// in the language the app shows.
-func InspectorOpens() string { return In(i18n.Locale()).InspectorOpens() }
-
-// InspectorOpens says "受付开始"
-// in the language of msgs.
-func (msgs Messages) InspectorOpens() string {
-	return Catalog.Format(msgs.locale, "inspector_opens", nil)
-}
-
-// InspectorCloses says "受付截止"
-// in the language the app shows.
-func InspectorCloses() string { return In(i18n.Locale()).InspectorCloses() }
-
-// InspectorCloses says "受付截止"
-// in the language of msgs.
-func (msgs Messages) InspectorCloses() string {
-	return Catalog.Format(msgs.locale, "inspector_closes", nil)
-}
-
-// InspectorResults says "结果公布"
-// in the language the app shows.
-func InspectorResults() string { return In(i18n.Locale()).InspectorResults() }
-
-// InspectorResults says "结果公布"
-// in the language of msgs.
-func (msgs Messages) InspectorResults() string {
-	return Catalog.Format(msgs.locale, "inspector_results", nil)
-}
-
-// InspectorPurchasePage says "购票 / 受付页面"
+// InspectorPurchasePage says "购票或申请"
 // in the language the app shows.
 func InspectorPurchasePage() string { return In(i18n.Locale()).InspectorPurchasePage() }
 
-// InspectorPurchasePage says "购票 / 受付页面"
+// InspectorPurchasePage says "购票或申请"
 // in the language of msgs.
 func (msgs Messages) InspectorPurchasePage() string {
 	return Catalog.Format(msgs.locale, "inspector_purchase_page", nil)
@@ -1537,16 +2336,6 @@ func (msgs Messages) InspectorCopyLink(label string) string {
 	return Catalog.Format(msgs.locale, "inspector_copy_link", map[string]any{"label": label})
 }
 
-// InspectorCopied says "已复制链接"
-// in the language the app shows.
-func InspectorCopied() string { return In(i18n.Locale()).InspectorCopied() }
-
-// InspectorCopied says "已复制链接"
-// in the language of msgs.
-func (msgs Messages) InspectorCopied() string {
-	return Catalog.Format(msgs.locale, "inspector_copied", nil)
-}
-
 // InspectorChanges says "变更记录（{n}）"
 // in the language the app shows.
 func InspectorChanges(n int) string { return In(i18n.Locale()).InspectorChanges(n) }
@@ -1567,11 +2356,11 @@ func (msgs Messages) InspectorAnnouncedAt(time_ string) string {
 	return Catalog.Format(msgs.locale, "inspector_announced_at", map[string]any{"time": time_})
 }
 
-// InspectorParseText says "解析用文本"
+// InspectorParseText says "解析文本"
 // in the language the app shows.
 func InspectorParseText() string { return In(i18n.Locale()).InspectorParseText() }
 
-// InspectorParseText says "解析用文本"
+// InspectorParseText says "解析文本"
 // in the language of msgs.
 func (msgs Messages) InspectorParseText() string {
 	return Catalog.Format(msgs.locale, "inspector_parse_text", nil)
@@ -1599,13 +2388,13 @@ func (msgs Messages) InspectorPublished(time_ string) string {
 	return Catalog.Format(msgs.locale, "inspector_published", map[string]any{"time": time_})
 }
 
-// InspectorFetched says "抓取 {time} · 第 {rev} 版"
+// InspectorFetched says "抓取 {time}  第 {rev} 版"
 // in the language the app shows.
 func InspectorFetched(time_ string, rev int) string {
 	return In(i18n.Locale()).InspectorFetched(time_, rev)
 }
 
-// InspectorFetched says "抓取 {time} · 第 {rev} 版"
+// InspectorFetched says "抓取 {time}  第 {rev} 版"
 // in the language of msgs.
 func (msgs Messages) InspectorFetched(time_ string, rev int) string {
 	return Catalog.Format(msgs.locale, "inspector_fetched", map[string]any{"time": time_, "rev": rev})
@@ -1641,91 +2430,265 @@ func (msgs Messages) InspectorCopySource() string {
 	return Catalog.Format(msgs.locale, "inspector_copy_source", nil)
 }
 
-// InspectorSourceCopied says "已复制原文链接"
+// NoteClockConflict says "公告中的{field}不一致（{times}），请核对原文"
 // in the language the app shows.
-func InspectorSourceCopied() string { return In(i18n.Locale()).InspectorSourceCopied() }
-
-// InspectorSourceCopied says "已复制原文链接"
-// in the language of msgs.
-func (msgs Messages) InspectorSourceCopied() string {
-	return Catalog.Format(msgs.locale, "inspector_source_copied", nil)
+func NoteClockConflict(field string, times string) string {
+	return In(i18n.Locale()).NoteClockConflict(field, times)
 }
 
-// MapScopeToday says "今天起"
-// in the language the app shows.
-func MapScopeToday() string { return In(i18n.Locale()).MapScopeToday() }
-
-// MapScopeToday says "今天起"
+// NoteClockConflict says "公告中的{field}不一致（{times}），请核对原文"
 // in the language of msgs.
-func (msgs Messages) MapScopeToday() string {
-	return Catalog.Format(msgs.locale, "map_scope_today", nil)
+func (msgs Messages) NoteClockConflict(field string, times string) string {
+	return Catalog.Format(msgs.locale, "note_clock_conflict", map[string]any{"field": field, "times": times})
 }
 
-// MapScopeAll says "全部"
+// InspectorResizerLabel says "调整详情面板宽度"
 // in the language the app shows.
-func MapScopeAll() string { return In(i18n.Locale()).MapScopeAll() }
+func InspectorResizerLabel() string { return In(i18n.Locale()).InspectorResizerLabel() }
 
-// MapScopeAll says "全部"
+// InspectorResizerLabel says "调整详情面板宽度"
 // in the language of msgs.
-func (msgs Messages) MapScopeAll() string {
-	return Catalog.Format(msgs.locale, "map_scope_all", nil)
+func (msgs Messages) InspectorResizerLabel() string {
+	return Catalog.Format(msgs.locale, "inspector_resizer_label", nil)
 }
 
-// MapScopePast says "已结束"
+// InspectorResizerTooltip says "拖动调整详情面板宽度，聚焦后也可按 ←/→"
 // in the language the app shows.
-func MapScopePast() string { return In(i18n.Locale()).MapScopePast() }
+func InspectorResizerTooltip() string { return In(i18n.Locale()).InspectorResizerTooltip() }
 
-// MapScopePast says "已结束"
+// InspectorResizerTooltip says "拖动调整详情面板宽度，聚焦后也可按 ←/→"
 // in the language of msgs.
-func (msgs Messages) MapScopePast() string {
-	return Catalog.Format(msgs.locale, "map_scope_past", nil)
+func (msgs Messages) InspectorResizerTooltip() string {
+	return Catalog.Format(msgs.locale, "inspector_resizer_tooltip", nil)
 }
 
-// MapTitle says "地图"
+// NoteProseDates says "公告没有结构化的日程段落，日期取自正文，需确认"
 // in the language the app shows.
-func MapTitle() string { return In(i18n.Locale()).MapTitle() }
+func NoteProseDates() string { return In(i18n.Locale()).NoteProseDates() }
 
-// MapTitle says "地图"
+// NoteProseDates says "公告没有结构化的日程段落，日期取自正文，需确认"
 // in the language of msgs.
-func (msgs Messages) MapTitle() string {
-	return Catalog.Format(msgs.locale, "map_title", nil)
+func (msgs Messages) NoteProseDates() string {
+	return Catalog.Format(msgs.locale, "note_prose_dates", nil)
 }
 
-// MapStatsTooltip says "当前地图日期范围内的公开 Live 统计"
+// NoteNoVenue says "场地未公布"
+// in the language the app shows.
+func NoteNoVenue() string { return In(i18n.Locale()).NoteNoVenue() }
+
+// NoteNoVenue says "场地未公布"
+// in the language of msgs.
+func (msgs Messages) NoteNoVenue() string {
+	return Catalog.Format(msgs.locale, "note_no_venue", nil)
+}
+
+// NoteWeekdayMismatch says "星期与日期不一致，需确认"
+// in the language the app shows.
+func NoteWeekdayMismatch() string { return In(i18n.Locale()).NoteWeekdayMismatch() }
+
+// NoteWeekdayMismatch says "星期与日期不一致，需确认"
+// in the language of msgs.
+func (msgs Messages) NoteWeekdayMismatch() string {
+	return Catalog.Format(msgs.locale, "note_weekday_mismatch", nil)
+}
+
+// NoteArtistGuessed says "艺人名由标题推断，需确认"
+// in the language the app shows.
+func NoteArtistGuessed() string { return In(i18n.Locale()).NoteArtistGuessed() }
+
+// NoteArtistGuessed says "艺人名由标题推断，需确认"
+// in the language of msgs.
+func (msgs Messages) NoteArtistGuessed() string {
+	return Catalog.Format(msgs.locale, "note_artist_guessed", nil)
+}
+
+// NoteArtistUnknown says "未识别到艺人"
+// in the language the app shows.
+func NoteArtistUnknown() string { return In(i18n.Locale()).NoteArtistUnknown() }
+
+// NoteArtistUnknown says "未识别到艺人"
+// in the language of msgs.
+func (msgs Messages) NoteArtistUnknown() string {
+	return Catalog.Format(msgs.locale, "note_artist_unknown", nil)
+}
+
+// NoteVenueIncomplete says "场地信息不完整，按艺人与日期合并，需确认"
+// in the language the app shows.
+func NoteVenueIncomplete() string { return In(i18n.Locale()).NoteVenueIncomplete() }
+
+// NoteVenueIncomplete says "场地信息不完整，按艺人与日期合并，需确认"
+// in the language of msgs.
+func (msgs Messages) NoteVenueIncomplete() string {
+	return Catalog.Format(msgs.locale, "note_venue_incomplete", nil)
+}
+
+// NotePossibleSame says "可能与「{title}」({venue}) 为同一场演出"
+// in the language the app shows.
+func NotePossibleSame(title string, venue string) string {
+	return In(i18n.Locale()).NotePossibleSame(title, venue)
+}
+
+// NotePossibleSame says "可能与「{title}」({venue}) 为同一场演出"
+// in the language of msgs.
+func (msgs Messages) NotePossibleSame(title string, venue string) string {
+	return Catalog.Format(msgs.locale, "note_possible_same", map[string]any{"title": title, "venue": venue})
+}
+
+// NoteUnlinkedRound says "未关联到具体场次"
+// in the language the app shows.
+func NoteUnlinkedRound() string { return In(i18n.Locale()).NoteUnlinkedRound() }
+
+// NoteUnlinkedRound says "未关联到具体场次"
+// in the language of msgs.
+func (msgs Messages) NoteUnlinkedRound() string {
+	return Catalog.Format(msgs.locale, "note_unlinked_round", nil)
+}
+
+// ChangeFieldOpenTime says "开场时间"
+// in the language the app shows.
+func ChangeFieldOpenTime() string { return In(i18n.Locale()).ChangeFieldOpenTime() }
+
+// ChangeFieldOpenTime says "开场时间"
+// in the language of msgs.
+func (msgs Messages) ChangeFieldOpenTime() string {
+	return Catalog.Format(msgs.locale, "change_field_open_time", nil)
+}
+
+// ChangeFieldStartTime says "开演时间"
+// in the language the app shows.
+func ChangeFieldStartTime() string { return In(i18n.Locale()).ChangeFieldStartTime() }
+
+// ChangeFieldStartTime says "开演时间"
+// in the language of msgs.
+func (msgs Messages) ChangeFieldStartTime() string {
+	return Catalog.Format(msgs.locale, "change_field_start_time", nil)
+}
+
+// ChangeFieldStatus says "状态"
+// in the language the app shows.
+func ChangeFieldStatus() string { return In(i18n.Locale()).ChangeFieldStatus() }
+
+// ChangeFieldStatus says "状态"
+// in the language of msgs.
+func (msgs Messages) ChangeFieldStatus() string {
+	return Catalog.Format(msgs.locale, "change_field_status", nil)
+}
+
+// ChangeFieldTicketUrl says "购票链接"
+// in the language the app shows.
+func ChangeFieldTicketUrl() string { return In(i18n.Locale()).ChangeFieldTicketUrl() }
+
+// ChangeFieldTicketUrl says "购票链接"
+// in the language of msgs.
+func (msgs Messages) ChangeFieldTicketUrl() string {
+	return Catalog.Format(msgs.locale, "change_field_ticket_url", nil)
+}
+
+// InspectorCopyRaw says "复制原文"
+// in the language the app shows.
+func InspectorCopyRaw() string { return In(i18n.Locale()).InspectorCopyRaw() }
+
+// InspectorCopyRaw says "复制原文"
+// in the language of msgs.
+func (msgs Messages) InspectorCopyRaw() string {
+	return Catalog.Format(msgs.locale, "inspector_copy_raw", nil)
+}
+
+// InspectorCopiedShort says "已复制"
+// in the language the app shows.
+func InspectorCopiedShort() string { return In(i18n.Locale()).InspectorCopiedShort() }
+
+// InspectorCopiedShort says "已复制"
+// in the language of msgs.
+func (msgs Messages) InspectorCopiedShort() string {
+	return Catalog.Format(msgs.locale, "inspector_copied_short", nil)
+}
+
+// InspectorUpdatedJustNow says "刚刚更新"
+// in the language the app shows.
+func InspectorUpdatedJustNow() string { return In(i18n.Locale()).InspectorUpdatedJustNow() }
+
+// InspectorUpdatedJustNow says "刚刚更新"
+// in the language of msgs.
+func (msgs Messages) InspectorUpdatedJustNow() string {
+	return Catalog.Format(msgs.locale, "inspector_updated_just_now", nil)
+}
+
+// InspectorUpdatedMinutes says "{n, plural, other {# 分钟前更新}}"
+// in the language the app shows.
+func InspectorUpdatedMinutes(n int) string { return In(i18n.Locale()).InspectorUpdatedMinutes(n) }
+
+// InspectorUpdatedMinutes says "{n, plural, other {# 分钟前更新}}"
+// in the language of msgs.
+func (msgs Messages) InspectorUpdatedMinutes(n int) string {
+	return Catalog.Format(msgs.locale, "inspector_updated_minutes", map[string]any{"n": n})
+}
+
+// InspectorUpdatedHours says "{n, plural, other {# 小时前更新}}"
+// in the language the app shows.
+func InspectorUpdatedHours(n int) string { return In(i18n.Locale()).InspectorUpdatedHours(n) }
+
+// InspectorUpdatedHours says "{n, plural, other {# 小时前更新}}"
+// in the language of msgs.
+func (msgs Messages) InspectorUpdatedHours(n int) string {
+	return Catalog.Format(msgs.locale, "inspector_updated_hours", map[string]any{"n": n})
+}
+
+// InspectorUpdatedDays says "{n, plural, other {# 天前更新}}"
+// in the language the app shows.
+func InspectorUpdatedDays(n int) string { return In(i18n.Locale()).InspectorUpdatedDays(n) }
+
+// InspectorUpdatedDays says "{n, plural, other {# 天前更新}}"
+// in the language of msgs.
+func (msgs Messages) InspectorUpdatedDays(n int) string {
+	return Catalog.Format(msgs.locale, "inspector_updated_days", map[string]any{"n": n})
+}
+
+// InspectorDayLives says "{n, plural, other {# 场 Live}}"
+// in the language the app shows.
+func InspectorDayLives(n int) string { return In(i18n.Locale()).InspectorDayLives(n) }
+
+// InspectorDayLives says "{n, plural, other {# 场 Live}}"
+// in the language of msgs.
+func (msgs Messages) InspectorDayLives(n int) string {
+	return Catalog.Format(msgs.locale, "inspector_day_lives", map[string]any{"n": n})
+}
+
+// InspectorDayTickets says "{n, plural, other {# 项票务}}"
+// in the language the app shows.
+func InspectorDayTickets(n int) string { return In(i18n.Locale()).InspectorDayTickets(n) }
+
+// InspectorDayTickets says "{n, plural, other {# 项票务}}"
+// in the language of msgs.
+func (msgs Messages) InspectorDayTickets(n int) string {
+	return Catalog.Format(msgs.locale, "inspector_day_tickets", map[string]any{"n": n})
+}
+
+// MapStatsTooltip says "所选时段内的演出统计"
 // in the language the app shows.
 func MapStatsTooltip() string { return In(i18n.Locale()).MapStatsTooltip() }
 
-// MapStatsTooltip says "当前地图日期范围内的公开 Live 统计"
+// MapStatsTooltip says "所选时段内的演出统计"
 // in the language of msgs.
 func (msgs Messages) MapStatsTooltip() string {
 	return Catalog.Format(msgs.locale, "map_stats_tooltip", nil)
 }
 
-// MapPrefectures says "都道府县"
-// in the language the app shows.
-func MapPrefectures() string { return In(i18n.Locale()).MapPrefectures() }
-
-// MapPrefectures says "都道府县"
-// in the language of msgs.
-func (msgs Messages) MapPrefectures() string {
-	return Catalog.Format(msgs.locale, "map_prefectures", nil)
-}
-
-// MapDateRange says "地图日期范围"
+// MapDateRange says "日期范围"
 // in the language the app shows.
 func MapDateRange() string { return In(i18n.Locale()).MapDateRange() }
 
-// MapDateRange says "地图日期范围"
+// MapDateRange says "日期范围"
 // in the language of msgs.
 func (msgs Messages) MapDateRange() string {
 	return Catalog.Format(msgs.locale, "map_date_range", nil)
 }
 
-// MapControlTooltip says "日本地图：拖动移动，滚轮缩放，←/→ 切换都道府县，+/− 缩放，0 复位"
+// MapControlTooltip says "拖动平移，滚轮或 +/− 缩放，←/→ 切换都道府县，0 复位"
 // in the language the app shows.
 func MapControlTooltip() string { return In(i18n.Locale()).MapControlTooltip() }
 
-// MapControlTooltip says "日本地图：拖动移动，滚轮缩放，←/→ 切换都道府县，+/− 缩放，0 复位"
+// MapControlTooltip says "拖动平移，滚轮或 +/− 缩放，←/→ 切换都道府县，0 复位"
 // in the language of msgs.
 func (msgs Messages) MapControlTooltip() string {
 	return Catalog.Format(msgs.locale, "map_control_tooltip", nil)
@@ -1741,21 +2704,21 @@ func (msgs Messages) MapInset() string {
 	return Catalog.Format(msgs.locale, "map_inset", nil)
 }
 
-// MapPrefShows says " · {n, plural, other {# 场}}"
+// MapPrefShows says "  {n, plural, other {# 场}}"
 // in the language the app shows.
 func MapPrefShows(n int) string { return In(i18n.Locale()).MapPrefShows(n) }
 
-// MapPrefShows says " · {n, plural, other {# 场}}"
+// MapPrefShows says "  {n, plural, other {# 场}}"
 // in the language of msgs.
 func (msgs Messages) MapPrefShows(n int) string {
 	return Catalog.Format(msgs.locale, "map_pref_shows", map[string]any{"n": n})
 }
 
-// MapNoLive says " · 暂无 Live"
+// MapNoLive says "  暂无 Live"
 // in the language the app shows.
 func MapNoLive() string { return In(i18n.Locale()).MapNoLive() }
 
-// MapNoLive says " · 暂无 Live"
+// MapNoLive says "  暂无 Live"
 // in the language of msgs.
 func (msgs Messages) MapNoLive() string {
 	return Catalog.Format(msgs.locale, "map_no_live", nil)
@@ -1861,13 +2824,13 @@ func (msgs Messages) MapNational() string {
 	return Catalog.Format(msgs.locale, "map_national", nil)
 }
 
-// MapNationalSummary says "{scope} · {n, plural, other {# 场 Live}} · {p, plural, other {# 个都道府县}}"
+// MapNationalSummary says "{scope}  {n, plural, other {# 场 Live}}  {p, plural, other {# 个都道府县}}"
 // in the language the app shows.
 func MapNationalSummary(scope string, n int, p int) string {
 	return In(i18n.Locale()).MapNationalSummary(scope, n, p)
 }
 
-// MapNationalSummary says "{scope} · {n, plural, other {# 场 Live}} · {p, plural, other {# 个都道府县}}"
+// MapNationalSummary says "{scope}  {n, plural, other {# 场 Live}}  {p, plural, other {# 个都道府县}}"
 // in the language of msgs.
 func (msgs Messages) MapNationalSummary(scope string, n int, p int) string {
 	return Catalog.Format(msgs.locale, "map_national_summary", map[string]any{"scope": scope, "n": n, "p": p})
@@ -1923,24 +2886,54 @@ func (msgs Messages) MapUnknownBody() string {
 	return Catalog.Format(msgs.locale, "map_unknown_body", nil)
 }
 
-// MapJapan says "日本"
-// in the language the app shows.
-func MapJapan() string { return In(i18n.Locale()).MapJapan() }
-
-// MapJapan says "日本"
-// in the language of msgs.
-func (msgs Messages) MapJapan() string {
-	return Catalog.Format(msgs.locale, "map_japan", nil)
-}
-
-// MapPrefSummary says " · {scope} · {n, plural, other {# 场 Live}}"
+// MapPrefSummary says "{scope}  {n, plural, other {# 场 Live}}"
 // in the language the app shows.
 func MapPrefSummary(scope string, n int) string { return In(i18n.Locale()).MapPrefSummary(scope, n) }
 
-// MapPrefSummary says " · {scope} · {n, plural, other {# 场 Live}}"
+// MapPrefSummary says "{scope}  {n, plural, other {# 场 Live}}"
 // in the language of msgs.
 func (msgs Messages) MapPrefSummary(scope string, n int) string {
 	return Catalog.Format(msgs.locale, "map_pref_summary", map[string]any{"scope": scope, "n": n})
+}
+
+// MapViewByDate says "按日期"
+// in the language the app shows.
+func MapViewByDate() string { return In(i18n.Locale()).MapViewByDate() }
+
+// MapViewByDate says "按日期"
+// in the language of msgs.
+func (msgs Messages) MapViewByDate() string {
+	return Catalog.Format(msgs.locale, "map_view_by_date", nil)
+}
+
+// MapViewByVenue says "按场馆"
+// in the language the app shows.
+func MapViewByVenue() string { return In(i18n.Locale()).MapViewByVenue() }
+
+// MapViewByVenue says "按场馆"
+// in the language of msgs.
+func (msgs Messages) MapViewByVenue() string {
+	return Catalog.Format(msgs.locale, "map_view_by_venue", nil)
+}
+
+// MapPrefViewMode says "场次分组方式"
+// in the language the app shows.
+func MapPrefViewMode() string { return In(i18n.Locale()).MapPrefViewMode() }
+
+// MapPrefViewMode says "场次分组方式"
+// in the language of msgs.
+func (msgs Messages) MapPrefViewMode() string {
+	return Catalog.Format(msgs.locale, "map_pref_view_mode", nil)
+}
+
+// MapTopRegions says "热门地区"
+// in the language the app shows.
+func MapTopRegions() string { return In(i18n.Locale()).MapTopRegions() }
+
+// MapTopRegions says "热门地区"
+// in the language of msgs.
+func (msgs Messages) MapTopRegions() string {
+	return Catalog.Format(msgs.locale, "map_top_regions", nil)
 }
 
 // MapVenues says "{n, plural, other {# 个场馆}}"
@@ -2173,1350 +3166,24 @@ func (msgs Messages) CityFukuoka() string {
 	return Catalog.Format(msgs.locale, "city_fukuoka", nil)
 }
 
-// ArtistsTitle says "艺人"
+// MapHeadingTitle says "演出地图"
 // in the language the app shows.
-func ArtistsTitle() string { return In(i18n.Locale()).ArtistsTitle() }
+func MapHeadingTitle() string { return In(i18n.Locale()).MapHeadingTitle() }
 
-// ArtistsTitle says "艺人"
+// MapHeadingTitle says "演出地图"
 // in the language of msgs.
-func (msgs Messages) ArtistsTitle() string {
-	return Catalog.Format(msgs.locale, "artists_title", nil)
+func (msgs Messages) MapHeadingTitle() string {
+	return Catalog.Format(msgs.locale, "map_heading_title", nil)
 }
 
-// ArtistsEmptyTitle says "还没有艺人"
+// MapHeadingPrefs says "{n, plural, other {# 个都道府县}}"
 // in the language the app shows.
-func ArtistsEmptyTitle() string { return In(i18n.Locale()).ArtistsEmptyTitle() }
+func MapHeadingPrefs(n int) string { return In(i18n.Locale()).MapHeadingPrefs(n) }
 
-// ArtistsEmptyTitle says "还没有艺人"
+// MapHeadingPrefs says "{n, plural, other {# 个都道府县}}"
 // in the language of msgs.
-func (msgs Messages) ArtistsEmptyTitle() string {
-	return Catalog.Format(msgs.locale, "artists_empty_title", nil)
-}
-
-// ArtistsEmptyBody says "同步数据源后，这里会按艺人与巡演整理 Live …"
-// in the language the app shows.
-func ArtistsEmptyBody() string { return In(i18n.Locale()).ArtistsEmptyBody() }
-
-// ArtistsEmptyBody says "同步数据源后，这里会按艺人与巡演整理 Live …"
-// in the language of msgs.
-func (msgs Messages) ArtistsEmptyBody() string {
-	return Catalog.Format(msgs.locale, "artists_empty_body", nil)
-}
-
-// ArtistsListLabel says "艺人列表"
-// in the language the app shows.
-func ArtistsListLabel() string { return In(i18n.Locale()).ArtistsListLabel() }
-
-// ArtistsListLabel says "艺人列表"
-// in the language of msgs.
-func (msgs Messages) ArtistsListLabel() string {
-	return Catalog.Format(msgs.locale, "artists_list_label", nil)
-}
-
-// ArtistNoUpcoming says "暂无即将到来的公演"
-// in the language the app shows.
-func ArtistNoUpcoming() string { return In(i18n.Locale()).ArtistNoUpcoming() }
-
-// ArtistNoUpcoming says "暂无即将到来的公演"
-// in the language of msgs.
-func (msgs Messages) ArtistNoUpcoming() string {
-	return Catalog.Format(msgs.locale, "artist_no_upcoming", nil)
-}
-
-// ArtistNext says "下一场 {date}"
-// in the language the app shows.
-func ArtistNext(date string) string { return In(i18n.Locale()).ArtistNext(date) }
-
-// ArtistNext says "下一场 {date}"
-// in the language of msgs.
-func (msgs Messages) ArtistNext(date string) string {
-	return Catalog.Format(msgs.locale, "artist_next", map[string]any{"date": date})
-}
-
-// ArtistLine says "{shows, plural, other {# 场}} · {next}"
-// in the language the app shows.
-func ArtistLine(shows int, next string) string { return In(i18n.Locale()).ArtistLine(shows, next) }
-
-// ArtistLine says "{shows, plural, other {# 场}} · {next}"
-// in the language of msgs.
-func (msgs Messages) ArtistLine(shows int, next string) string {
-	return Catalog.Format(msgs.locale, "artist_line", map[string]any{"shows": shows, "next": next})
-}
-
-// ArtistPending says "关注中 · 尚未找到公开的公演"
-// in the language the app shows.
-func ArtistPending() string { return In(i18n.Locale()).ArtistPending() }
-
-// ArtistPending says "关注中 · 尚未找到公开的公演"
-// in the language of msgs.
-func (msgs Messages) ArtistPending() string {
-	return Catalog.Format(msgs.locale, "artist_pending", nil)
-}
-
-// ArtistDetailLabel says "艺人详情"
-// in the language the app shows.
-func ArtistDetailLabel() string { return In(i18n.Locale()).ArtistDetailLabel() }
-
-// ArtistDetailLabel says "艺人详情"
-// in the language of msgs.
-func (msgs Messages) ArtistDetailLabel() string {
-	return Catalog.Format(msgs.locale, "artist_detail_label", nil)
-}
-
-// ArtistAliases says "别名：{names}"
-// in the language the app shows.
-func ArtistAliases(names string) string { return In(i18n.Locale()).ArtistAliases(names) }
-
-// ArtistAliases says "别名：{names}"
-// in the language of msgs.
-func (msgs Messages) ArtistAliases(names string) string {
-	return Catalog.Format(msgs.locale, "artist_aliases", map[string]any{"names": names})
-}
-
-// ArtistSummary says "{shows, plural, other {# 场公演}} · {pending, plural, other {# 个未截止的票务受付}}"
-// in the language the app shows.
-func ArtistSummary(shows int, pending int) string {
-	return In(i18n.Locale()).ArtistSummary(shows, pending)
-}
-
-// ArtistSummary says "{shows, plural, other {# 场公演}} · {pending, plural, other {# 个未截止的票务受付}}"
-// in the language of msgs.
-func (msgs Messages) ArtistSummary(shows int, pending int) string {
-	return Catalog.Format(msgs.locale, "artist_summary", map[string]any{"shows": shows, "pending": pending})
-}
-
-// ArtistEmptyBody says "…"
-// in the language the app shows.
-func ArtistEmptyBody() string { return In(i18n.Locale()).ArtistEmptyBody() }
-
-// ArtistEmptyBody says "…"
-// in the language of msgs.
-func (msgs Messages) ArtistEmptyBody() string {
-	return Catalog.Format(msgs.locale, "artist_empty_body", nil)
-}
-
-// ArtistToggle says "展开或折叠 {name}"
-// in the language the app shows.
-func ArtistToggle(name string) string { return In(i18n.Locale()).ArtistToggle(name) }
-
-// ArtistToggle says "展开或折叠 {name}"
-// in the language of msgs.
-func (msgs Messages) ArtistToggle(name string) string {
-	return Catalog.Format(msgs.locale, "artist_toggle", map[string]any{"name": name})
-}
-
-// ShowsCount says "{n, plural, other {# 场}}"
-// in the language the app shows.
-func ShowsCount(n int) string { return In(i18n.Locale()).ShowsCount(n) }
-
-// ShowsCount says "{n, plural, other {# 场}}"
-// in the language of msgs.
-func (msgs Messages) ShowsCount(n int) string {
-	return Catalog.Format(msgs.locale, "shows_count", map[string]any{"n": n})
-}
-
-// ArtistTickets says "票务"
-// in the language the app shows.
-func ArtistTickets() string { return In(i18n.Locale()).ArtistTickets() }
-
-// ArtistTickets says "票务"
-// in the language of msgs.
-func (msgs Messages) ArtistTickets() string {
-	return Catalog.Format(msgs.locale, "artist_tickets", nil)
-}
-
-// ArtistOpens says "开始 {time}"
-// in the language the app shows.
-func ArtistOpens(time_ string) string { return In(i18n.Locale()).ArtistOpens(time_) }
-
-// ArtistOpens says "开始 {time}"
-// in the language of msgs.
-func (msgs Messages) ArtistOpens(time_ string) string {
-	return Catalog.Format(msgs.locale, "artist_opens", map[string]any{"time": time_})
-}
-
-// ArtistCloses says "截止 {time}"
-// in the language the app shows.
-func ArtistCloses(time_ string) string { return In(i18n.Locale()).ArtistCloses(time_) }
-
-// ArtistCloses says "截止 {time}"
-// in the language of msgs.
-func (msgs Messages) ArtistCloses(time_ string) string {
-	return Catalog.Format(msgs.locale, "artist_closes", map[string]any{"time": time_})
-}
-
-// ArtistHiddenEnded says "已隐藏 {n, plural, other {# 个已结束的巡演}}；点右上角的眼睛可以重新显示。"
-// in the language the app shows.
-func ArtistHiddenEnded(n int) string { return In(i18n.Locale()).ArtistHiddenEnded(n) }
-
-// ArtistHiddenEnded says "已隐藏 {n, plural, other {# 个已结束的巡演}}；点右上角的眼睛可以重新显示。"
-// in the language of msgs.
-func (msgs Messages) ArtistHiddenEnded(n int) string {
-	return Catalog.Format(msgs.locale, "artist_hidden_ended", map[string]any{"n": n})
-}
-
-// ArtistClickShow says "点击场次可在日历中查看详情。"
-// in the language the app shows.
-func ArtistClickShow() string { return In(i18n.Locale()).ArtistClickShow() }
-
-// ArtistClickShow says "点击场次可在日历中查看详情。"
-// in the language of msgs.
-func (msgs Messages) ArtistClickShow() string {
-	return Catalog.Format(msgs.locale, "artist_click_show", nil)
-}
-
-// ArtistHideEnded says "隐藏已结束的巡演"
-// in the language the app shows.
-func ArtistHideEnded() string { return In(i18n.Locale()).ArtistHideEnded() }
-
-// ArtistHideEnded says "隐藏已结束的巡演"
-// in the language of msgs.
-func (msgs Messages) ArtistHideEnded() string {
-	return Catalog.Format(msgs.locale, "artist_hide_ended", nil)
-}
-
-// ArtistShowEnded says "显示已结束的巡演"
-// in the language the app shows.
-func ArtistShowEnded() string { return In(i18n.Locale()).ArtistShowEnded() }
-
-// ArtistShowEnded says "显示已结束的巡演"
-// in the language of msgs.
-func (msgs Messages) ArtistShowEnded() string {
-	return Catalog.Format(msgs.locale, "artist_show_ended", nil)
-}
-
-// ArtistAllTours says "全部巡演"
-// in the language the app shows.
-func ArtistAllTours() string { return In(i18n.Locale()).ArtistAllTours() }
-
-// ArtistAllTours says "全部巡演"
-// in the language of msgs.
-func (msgs Messages) ArtistAllTours() string {
-	return Catalog.Format(msgs.locale, "artist_all_tours", nil)
-}
-
-// ArtistTourFilter says "巡演主题：{label}"
-// in the language the app shows.
-func ArtistTourFilter(label string) string { return In(i18n.Locale()).ArtistTourFilter(label) }
-
-// ArtistTourFilter says "巡演主题：{label}"
-// in the language of msgs.
-func (msgs Messages) ArtistTourFilter(label string) string {
-	return Catalog.Format(msgs.locale, "artist_tour_filter", map[string]any{"label": label})
-}
-
-// ArtistTourFilterTooltip says "按巡演主题筛选"
-// in the language the app shows.
-func ArtistTourFilterTooltip() string { return In(i18n.Locale()).ArtistTourFilterTooltip() }
-
-// ArtistTourFilterTooltip says "按巡演主题筛选"
-// in the language of msgs.
-func (msgs Messages) ArtistTourFilterTooltip() string {
-	return Catalog.Format(msgs.locale, "artist_tour_filter_tooltip", nil)
-}
-
-// ArtistTourTitle says "巡演主题"
-// in the language the app shows.
-func ArtistTourTitle() string { return In(i18n.Locale()).ArtistTourTitle() }
-
-// ArtistTourTitle says "巡演主题"
-// in the language of msgs.
-func (msgs Messages) ArtistTourTitle() string {
-	return Catalog.Format(msgs.locale, "artist_tour_title", nil)
-}
-
-// ArtistOnly says "只看{label}"
-// in the language the app shows.
-func ArtistOnly(label string) string { return In(i18n.Locale()).ArtistOnly(label) }
-
-// ArtistOnly says "只看{label}"
-// in the language of msgs.
-func (msgs Messages) ArtistOnly(label string) string {
-	return Catalog.Format(msgs.locale, "artist_only", map[string]any{"label": label})
-}
-
-// ArtistSolo says "单场公演 / 活动出演"
-// in the language the app shows.
-func ArtistSolo() string { return In(i18n.Locale()).ArtistSolo() }
-
-// ArtistSolo says "单场公演 / 活动出演"
-// in the language of msgs.
-func (msgs Messages) ArtistSolo() string {
-	return Catalog.Format(msgs.locale, "artist_solo", nil)
-}
-
-// ArtistAvatarRole says "{name} 的头像"
-// in the language the app shows.
-func ArtistAvatarRole(name string) string { return In(i18n.Locale()).ArtistAvatarRole(name) }
-
-// ArtistAvatarRole says "{name} 的头像"
-// in the language of msgs.
-func (msgs Messages) ArtistAvatarRole(name string) string {
-	return Catalog.Format(msgs.locale, "artist_avatar_role", map[string]any{"name": name})
-}
-
-// ArtistPin says "置顶 {name}"
-// in the language the app shows.
-func ArtistPin(name string) string { return In(i18n.Locale()).ArtistPin(name) }
-
-// ArtistPin says "置顶 {name}"
-// in the language of msgs.
-func (msgs Messages) ArtistPin(name string) string {
-	return Catalog.Format(msgs.locale, "artist_pin", map[string]any{"name": name})
-}
-
-// ArtistUnpin says "取消置顶 {name}"
-// in the language the app shows.
-func ArtistUnpin(name string) string { return In(i18n.Locale()).ArtistUnpin(name) }
-
-// ArtistUnpin says "取消置顶 {name}"
-// in the language of msgs.
-func (msgs Messages) ArtistUnpin(name string) string {
-	return Catalog.Format(msgs.locale, "artist_unpin", map[string]any{"name": name})
-}
-
-// ArtistPinSaveFailed says "置顶状态未能保存：{err}"
-// in the language the app shows.
-func ArtistPinSaveFailed(err string) string { return In(i18n.Locale()).ArtistPinSaveFailed(err) }
-
-// ArtistPinSaveFailed says "置顶状态未能保存：{err}"
-// in the language of msgs.
-func (msgs Messages) ArtistPinSaveFailed(err string) string {
-	return Catalog.Format(msgs.locale, "artist_pin_save_failed", map[string]any{"err": err})
-}
-
-// SourcesTitle says "数据源"
-// in the language the app shows.
-func SourcesTitle() string { return In(i18n.Locale()).SourcesTitle() }
-
-// SourcesTitle says "数据源"
-// in the language of msgs.
-func (msgs Messages) SourcesTitle() string {
-	return Catalog.Format(msgs.locale, "sources_title", nil)
-}
-
-// SourcesSyncAll says "立即同步全部"
-// in the language the app shows.
-func SourcesSyncAll() string { return In(i18n.Locale()).SourcesSyncAll() }
-
-// SourcesSyncAll says "立即同步全部"
-// in the language of msgs.
-func (msgs Messages) SourcesSyncAll() string {
-	return Catalog.Format(msgs.locale, "sources_sync_all", nil)
-}
-
-// SourcesAdd says "新增数据源"
-// in the language the app shows.
-func SourcesAdd() string { return In(i18n.Locale()).SourcesAdd() }
-
-// SourcesAdd says "新增数据源"
-// in the language of msgs.
-func (msgs Messages) SourcesAdd() string {
-	return Catalog.Format(msgs.locale, "sources_add", nil)
-}
-
-// SourcesConfigFile says "配置文件：{path}"
-// in the language the app shows.
-func SourcesConfigFile(path string) string { return In(i18n.Locale()).SourcesConfigFile(path) }
-
-// SourcesConfigFile says "配置文件：{path}"
-// in the language of msgs.
-func (msgs Messages) SourcesConfigFile(path string) string {
-	return Catalog.Format(msgs.locale, "sources_config_file", map[string]any{"path": path})
-}
-
-// SourcesOther says "其他来源"
-// in the language the app shows.
-func SourcesOther() string { return In(i18n.Locale()).SourcesOther() }
-
-// SourcesOther says "其他来源"
-// in the language of msgs.
-func (msgs Messages) SourcesOther() string {
-	return Catalog.Format(msgs.locale, "sources_other", nil)
-}
-
-// SourcesCount says "{n, plural, other {# 个数据源}}"
-// in the language the app shows.
-func SourcesCount(n int) string { return In(i18n.Locale()).SourcesCount(n) }
-
-// SourcesCount says "{n, plural, other {# 个数据源}}"
-// in the language of msgs.
-func (msgs Messages) SourcesCount(n int) string {
-	return Catalog.Format(msgs.locale, "sources_count", map[string]any{"n": n})
-}
-
-// SourcesOk says " · {n, plural, other {# 正常}}"
-// in the language the app shows.
-func SourcesOk(n int) string { return In(i18n.Locale()).SourcesOk(n) }
-
-// SourcesOk says " · {n, plural, other {# 正常}}"
-// in the language of msgs.
-func (msgs Messages) SourcesOk(n int) string {
-	return Catalog.Format(msgs.locale, "sources_ok", map[string]any{"n": n})
-}
-
-// SourcesFailedSummary says " · {n, plural, other {# 失败}}"
-// in the language the app shows.
-func SourcesFailedSummary(n int) string { return In(i18n.Locale()).SourcesFailedSummary(n) }
-
-// SourcesFailedSummary says " · {n, plural, other {# 失败}}"
-// in the language of msgs.
-func (msgs Messages) SourcesFailedSummary(n int) string {
-	return Catalog.Format(msgs.locale, "sources_failed_summary", map[string]any{"n": n})
-}
-
-// SourcesOffSummary says " · {n, plural, other {# 已关闭}}"
-// in the language the app shows.
-func SourcesOffSummary(n int) string { return In(i18n.Locale()).SourcesOffSummary(n) }
-
-// SourcesOffSummary says " · {n, plural, other {# 已关闭}}"
-// in the language of msgs.
-func (msgs Messages) SourcesOffSummary(n int) string {
-	return Catalog.Format(msgs.locale, "sources_off_summary", map[string]any{"n": n})
-}
-
-// SourcesFailedBadge says "{n, plural, other {# 个来源失败}}"
-// in the language the app shows.
-func SourcesFailedBadge(n int) string { return In(i18n.Locale()).SourcesFailedBadge(n) }
-
-// SourcesFailedBadge says "{n, plural, other {# 个来源失败}}"
-// in the language of msgs.
-func (msgs Messages) SourcesFailedBadge(n int) string {
-	return Catalog.Format(msgs.locale, "sources_failed_badge", map[string]any{"n": n})
-}
-
-// SourcesEnable says "启用 {name}"
-// in the language the app shows.
-func SourcesEnable(name string) string { return In(i18n.Locale()).SourcesEnable(name) }
-
-// SourcesEnable says "启用 {name}"
-// in the language of msgs.
-func (msgs Messages) SourcesEnable(name string) string {
-	return Catalog.Format(msgs.locale, "sources_enable", map[string]any{"name": name})
-}
-
-// SourcesNotSynced says "尚未同步"
-// in the language the app shows.
-func SourcesNotSynced() string { return In(i18n.Locale()).SourcesNotSynced() }
-
-// SourcesNotSynced says "尚未同步"
-// in the language of msgs.
-func (msgs Messages) SourcesNotSynced() string {
-	return Catalog.Format(msgs.locale, "sources_not_synced", nil)
-}
-
-// SourcesLastSync says "上次同步 {time}"
-// in the language the app shows.
-func SourcesLastSync(time_ string) string { return In(i18n.Locale()).SourcesLastSync(time_) }
-
-// SourcesLastSync says "上次同步 {time}"
-// in the language of msgs.
-func (msgs Messages) SourcesLastSync(time_ string) string {
-	return Catalog.Format(msgs.locale, "sources_last_sync", map[string]any{"time": time_})
-}
-
-// SourcesNewItems says "新增 {n, plural, other {# 条}}"
-// in the language the app shows.
-func SourcesNewItems(n int) string { return In(i18n.Locale()).SourcesNewItems(n) }
-
-// SourcesNewItems says "新增 {n, plural, other {# 条}}"
-// in the language of msgs.
-func (msgs Messages) SourcesNewItems(n int) string {
-	return Catalog.Format(msgs.locale, "sources_new_items", map[string]any{"n": n})
-}
-
-// SourcesUpdatedItems says "更新 {n, plural, other {# 条}}"
-// in the language the app shows.
-func SourcesUpdatedItems(n int) string { return In(i18n.Locale()).SourcesUpdatedItems(n) }
-
-// SourcesUpdatedItems says "更新 {n, plural, other {# 条}}"
-// in the language of msgs.
-func (msgs Messages) SourcesUpdatedItems(n int) string {
-	return Catalog.Format(msgs.locale, "sources_updated_items", map[string]any{"n": n})
-}
-
-// SourcesManual says "仅手动同步"
-// in the language the app shows.
-func SourcesManual() string { return In(i18n.Locale()).SourcesManual() }
-
-// SourcesManual says "仅手动同步"
-// in the language of msgs.
-func (msgs Messages) SourcesManual() string {
-	return Catalog.Format(msgs.locale, "sources_manual", nil)
-}
-
-// SourcesEveryAuto says "每 {interval}自动同步"
-// in the language the app shows.
-func SourcesEveryAuto(interval string) string { return In(i18n.Locale()).SourcesEveryAuto(interval) }
-
-// SourcesEveryAuto says "每 {interval}自动同步"
-// in the language of msgs.
-func (msgs Messages) SourcesEveryAuto(interval string) string {
-	return Catalog.Format(msgs.locale, "sources_every_auto", map[string]any{"interval": interval})
-}
-
-// SourcesMoreWarnings says "另有 {n, plural, other {# 条提示}}"
-// in the language the app shows.
-func SourcesMoreWarnings(n int) string { return In(i18n.Locale()).SourcesMoreWarnings(n) }
-
-// SourcesMoreWarnings says "另有 {n, plural, other {# 条提示}}"
-// in the language of msgs.
-func (msgs Messages) SourcesMoreWarnings(n int) string {
-	return Catalog.Format(msgs.locale, "sources_more_warnings", map[string]any{"n": n})
-}
-
-// SourcesSync says "同步 {name}"
-// in the language the app shows.
-func SourcesSync(name string) string { return In(i18n.Locale()).SourcesSync(name) }
-
-// SourcesSync says "同步 {name}"
-// in the language of msgs.
-func (msgs Messages) SourcesSync(name string) string {
-	return Catalog.Format(msgs.locale, "sources_sync", map[string]any{"name": name})
-}
-
-// SourcesDelete says "删除 {name}"
-// in the language the app shows.
-func SourcesDelete(name string) string { return In(i18n.Locale()).SourcesDelete(name) }
-
-// SourcesDelete says "删除 {name}"
-// in the language of msgs.
-func (msgs Messages) SourcesDelete(name string) string {
-	return Catalog.Format(msgs.locale, "sources_delete", map[string]any{"name": name})
-}
-
-// SourcesDeleteTitle says "删除数据源「{name}」？"
-// in the language the app shows.
-func SourcesDeleteTitle(name string) string { return In(i18n.Locale()).SourcesDeleteTitle(name) }
-
-// SourcesDeleteTitle says "删除数据源「{name}」？"
-// in the language of msgs.
-func (msgs Messages) SourcesDeleteTitle(name string) string {
-	return Catalog.Format(msgs.locale, "sources_delete_title", map[string]any{"name": name})
-}
-
-// SourcesDeleteBody says "将从配置文件中移除该数据源，并清除它抓取的公告。此操作无法撤销。"
-// in the language the app shows.
-func SourcesDeleteBody() string { return In(i18n.Locale()).SourcesDeleteBody() }
-
-// SourcesDeleteBody says "将从配置文件中移除该数据源，并清除它抓取的公告。此操作无法撤销。"
-// in the language of msgs.
-func (msgs Messages) SourcesDeleteBody() string {
-	return Catalog.Format(msgs.locale, "sources_delete_body", nil)
-}
-
-// SourcesDeleted says "已删除「{name}」"
-// in the language the app shows.
-func SourcesDeleted(name string) string { return In(i18n.Locale()).SourcesDeleted(name) }
-
-// SourcesDeleted says "已删除「{name}」"
-// in the language of msgs.
-func (msgs Messages) SourcesDeleted(name string) string {
-	return Catalog.Format(msgs.locale, "sources_deleted", map[string]any{"name": name})
-}
-
-// SourcesDeletedVolatile says "已删除「{name}」（仅本次运行有效）"
-// in the language the app shows.
-func SourcesDeletedVolatile(name string) string {
-	return In(i18n.Locale()).SourcesDeletedVolatile(name)
-}
-
-// SourcesDeletedVolatile says "已删除「{name}」（仅本次运行有效）"
-// in the language of msgs.
-func (msgs Messages) SourcesDeletedVolatile(name string) string {
-	return Catalog.Format(msgs.locale, "sources_deleted_volatile", map[string]any{"name": name})
-}
-
-// SourcesDeletedError says "已删除「{name}」，但写入配置失败：{err}"
-// in the language the app shows.
-func SourcesDeletedError(name string, err string) string {
-	return In(i18n.Locale()).SourcesDeletedError(name, err)
-}
-
-// SourcesDeletedError says "已删除「{name}」，但写入配置失败：{err}"
-// in the language of msgs.
-func (msgs Messages) SourcesDeletedError(name string, err string) string {
-	return Catalog.Format(msgs.locale, "sources_deleted_error", map[string]any{"name": name, "err": err})
-}
-
-// SourcesLogTitle says "同步记录"
-// in the language the app shows.
-func SourcesLogTitle() string { return In(i18n.Locale()).SourcesLogTitle() }
-
-// SourcesLogTitle says "同步记录"
-// in the language of msgs.
-func (msgs Messages) SourcesLogTitle() string {
-	return Catalog.Format(msgs.locale, "sources_log_title", nil)
-}
-
-// SourcesLogRecent says "最近 50 次"
-// in the language the app shows.
-func SourcesLogRecent() string { return In(i18n.Locale()).SourcesLogRecent() }
-
-// SourcesLogRecent says "最近 50 次"
-// in the language of msgs.
-func (msgs Messages) SourcesLogRecent() string {
-	return Catalog.Format(msgs.locale, "sources_log_recent", nil)
-}
-
-// SourcesLogEmpty says "还没有同步记录"
-// in the language the app shows.
-func SourcesLogEmpty() string { return In(i18n.Locale()).SourcesLogEmpty() }
-
-// SourcesLogEmpty says "还没有同步记录"
-// in the language of msgs.
-func (msgs Messages) SourcesLogEmpty() string {
-	return Catalog.Format(msgs.locale, "sources_log_empty", nil)
-}
-
-// SourcesLogFailed says "失败：{err}"
-// in the language the app shows.
-func SourcesLogFailed(err string) string { return In(i18n.Locale()).SourcesLogFailed(err) }
-
-// SourcesLogFailed says "失败：{err}"
-// in the language of msgs.
-func (msgs Messages) SourcesLogFailed(err string) string {
-	return Catalog.Format(msgs.locale, "sources_log_failed", map[string]any{"err": err})
-}
-
-// SourcesLogOk says "成功 · 读取 {fetched} · 新增 {new} · 更新 {updated} · 用时 {sec}s"
-// in the language the app shows.
-func SourcesLogOk(fetched int, new int, updated int, sec string) string {
-	return In(i18n.Locale()).SourcesLogOk(fetched, new, updated, sec)
-}
-
-// SourcesLogOk says "成功 · 读取 {fetched} · 新增 {new} · 更新 {updated} · 用时 {sec}s"
-// in the language of msgs.
-func (msgs Messages) SourcesLogOk(fetched int, new int, updated int, sec string) string {
-	return Catalog.Format(msgs.locale, "sources_log_ok", map[string]any{"fetched": fetched, "new": new, "updated": updated, "sec": sec})
-}
-
-// SourcesLogUnchanged says "成功 · 无变化（304）"
-// in the language the app shows.
-func SourcesLogUnchanged() string { return In(i18n.Locale()).SourcesLogUnchanged() }
-
-// SourcesLogUnchanged says "成功 · 无变化（304）"
-// in the language of msgs.
-func (msgs Messages) SourcesLogUnchanged() string {
-	return Catalog.Format(msgs.locale, "sources_log_unchanged", nil)
-}
-
-// SourcesKindDemo says "演示"
-// in the language the app shows.
-func SourcesKindDemo() string { return In(i18n.Locale()).SourcesKindDemo() }
-
-// SourcesKindDemo says "演示"
-// in the language of msgs.
-func (msgs Messages) SourcesKindDemo() string {
-	return Catalog.Format(msgs.locale, "sources_kind_demo", nil)
-}
-
-// SourcesKindWebsite says "官网页面"
-// in the language the app shows.
-func SourcesKindWebsite() string { return In(i18n.Locale()).SourcesKindWebsite() }
-
-// SourcesKindWebsite says "官网页面"
-// in the language of msgs.
-func (msgs Messages) SourcesKindWebsite() string {
-	return Catalog.Format(msgs.locale, "sources_kind_website", nil)
-}
-
-// SourcesKindApi says "官网数据接口（JSON）"
-// in the language the app shows.
-func SourcesKindApi() string { return In(i18n.Locale()).SourcesKindApi() }
-
-// SourcesKindApi says "官网数据接口（JSON）"
-// in the language of msgs.
-func (msgs Messages) SourcesKindApi() string {
-	return Catalog.Format(msgs.locale, "sources_kind_api", nil)
-}
-
-// SourcesLayerLive says "日程层"
-// in the language the app shows.
-func SourcesLayerLive() string { return In(i18n.Locale()).SourcesLayerLive() }
-
-// SourcesLayerLive says "日程层"
-// in the language of msgs.
-func (msgs Messages) SourcesLayerLive() string {
-	return Catalog.Format(msgs.locale, "sources_layer_live", nil)
-}
-
-// SourcesLayerNews says "公告/票务层"
-// in the language the app shows.
-func SourcesLayerNews() string { return In(i18n.Locale()).SourcesLayerNews() }
-
-// SourcesLayerNews says "公告/票务层"
-// in the language of msgs.
-func (msgs Messages) SourcesLayerNews() string {
-	return Catalog.Format(msgs.locale, "sources_layer_news", nil)
-}
-
-// SourcesIntervalManual says "手动"
-// in the language the app shows.
-func SourcesIntervalManual() string { return In(i18n.Locale()).SourcesIntervalManual() }
-
-// SourcesIntervalManual says "手动"
-// in the language of msgs.
-func (msgs Messages) SourcesIntervalManual() string {
-	return Catalog.Format(msgs.locale, "sources_interval_manual", nil)
-}
-
-// SourcesIntervalEvery says "每 {interval}"
-// in the language the app shows.
-func SourcesIntervalEvery(interval string) string {
-	return In(i18n.Locale()).SourcesIntervalEvery(interval)
-}
-
-// SourcesIntervalEvery says "每 {interval}"
-// in the language of msgs.
-func (msgs Messages) SourcesIntervalEvery(interval string) string {
-	return Catalog.Format(msgs.locale, "sources_interval_every", map[string]any{"interval": interval})
-}
-
-// SourcesIntervalHours says "{n, plural, other {# 小时}}"
-// in the language the app shows.
-func SourcesIntervalHours(n int) string { return In(i18n.Locale()).SourcesIntervalHours(n) }
-
-// SourcesIntervalHours says "{n, plural, other {# 小时}}"
-// in the language of msgs.
-func (msgs Messages) SourcesIntervalHours(n int) string {
-	return Catalog.Format(msgs.locale, "sources_interval_hours", map[string]any{"n": n})
-}
-
-// SourcesIntervalMinutes says "{n, plural, other {# 分钟}}"
-// in the language the app shows.
-func SourcesIntervalMinutes(n int) string { return In(i18n.Locale()).SourcesIntervalMinutes(n) }
-
-// SourcesIntervalMinutes says "{n, plural, other {# 分钟}}"
-// in the language of msgs.
-func (msgs Messages) SourcesIntervalMinutes(n int) string {
-	return Catalog.Format(msgs.locale, "sources_interval_minutes", map[string]any{"n": n})
-}
-
-// SourcesStateOff says "已关闭"
-// in the language the app shows.
-func SourcesStateOff() string { return In(i18n.Locale()).SourcesStateOff() }
-
-// SourcesStateOff says "已关闭"
-// in the language of msgs.
-func (msgs Messages) SourcesStateOff() string {
-	return Catalog.Format(msgs.locale, "sources_state_off", nil)
-}
-
-// SourcesStateFailedRetry says "失败 · 稍后重试"
-// in the language the app shows.
-func SourcesStateFailedRetry() string { return In(i18n.Locale()).SourcesStateFailedRetry() }
-
-// SourcesStateFailedRetry says "失败 · 稍后重试"
-// in the language of msgs.
-func (msgs Messages) SourcesStateFailedRetry() string {
-	return Catalog.Format(msgs.locale, "sources_state_failed_retry", nil)
-}
-
-// SourcesStateFailed says "失败"
-// in the language the app shows.
-func SourcesStateFailed() string { return In(i18n.Locale()).SourcesStateFailed() }
-
-// SourcesStateFailed says "失败"
-// in the language of msgs.
-func (msgs Messages) SourcesStateFailed() string {
-	return Catalog.Format(msgs.locale, "sources_state_failed", nil)
-}
-
-// SourcesStateOkUnchanged says "成功 · 无变化"
-// in the language the app shows.
-func SourcesStateOkUnchanged() string { return In(i18n.Locale()).SourcesStateOkUnchanged() }
-
-// SourcesStateOkUnchanged says "成功 · 无变化"
-// in the language of msgs.
-func (msgs Messages) SourcesStateOkUnchanged() string {
-	return Catalog.Format(msgs.locale, "sources_state_ok_unchanged", nil)
-}
-
-// SourcesStateOk says "成功"
-// in the language the app shows.
-func SourcesStateOk() string { return In(i18n.Locale()).SourcesStateOk() }
-
-// SourcesStateOk says "成功"
-// in the language of msgs.
-func (msgs Messages) SourcesStateOk() string {
-	return Catalog.Format(msgs.locale, "sources_state_ok", nil)
-}
-
-// SourcesStateWaiting says "等待同步"
-// in the language the app shows.
-func SourcesStateWaiting() string { return In(i18n.Locale()).SourcesStateWaiting() }
-
-// SourcesStateWaiting says "等待同步"
-// in the language of msgs.
-func (msgs Messages) SourcesStateWaiting() string {
-	return Catalog.Format(msgs.locale, "sources_state_waiting", nil)
-}
-
-// SourcesDefaultConfig says "内置默认配置"
-// in the language the app shows.
-func SourcesDefaultConfig() string { return In(i18n.Locale()).SourcesDefaultConfig() }
-
-// SourcesDefaultConfig says "内置默认配置"
-// in the language of msgs.
-func (msgs Messages) SourcesDefaultConfig() string {
-	return Catalog.Format(msgs.locale, "sources_default_config", nil)
-}
-
-// SourcesConfigError says "读取 sources.yaml 失败，正在使用内置默认配置：{err}"
-// in the language the app shows.
-func SourcesConfigError(err string) string { return In(i18n.Locale()).SourcesConfigError(err) }
-
-// SourcesConfigError says "读取 sources.yaml 失败，正在使用内置默认配置：{err}"
-// in the language of msgs.
-func (msgs Messages) SourcesConfigError(err string) string {
-	return Catalog.Format(msgs.locale, "sources_config_error", map[string]any{"err": err})
-}
-
-// SettingsTitle says "设置"
-// in the language the app shows.
-func SettingsTitle() string { return In(i18n.Locale()).SettingsTitle() }
-
-// SettingsTitle says "设置"
-// in the language of msgs.
-func (msgs Messages) SettingsTitle() string {
-	return Catalog.Format(msgs.locale, "settings_title", nil)
-}
-
-// SettingsVersion says "版本"
-// in the language the app shows.
-func SettingsVersion() string { return In(i18n.Locale()).SettingsVersion() }
-
-// SettingsVersion says "版本"
-// in the language of msgs.
-func (msgs Messages) SettingsVersion() string {
-	return Catalog.Format(msgs.locale, "settings_version", nil)
-}
-
-// SettingsTimezone says "时区"
-// in the language the app shows.
-func SettingsTimezone() string { return In(i18n.Locale()).SettingsTimezone() }
-
-// SettingsTimezone says "时区"
-// in the language of msgs.
-func (msgs Messages) SettingsTimezone() string {
-	return Catalog.Format(msgs.locale, "settings_timezone", nil)
-}
-
-// SettingsTimezoneValue says "`Asia/Tokyo`（固定）"
-// in the language the app shows.
-func SettingsTimezoneValue() string { return In(i18n.Locale()).SettingsTimezoneValue() }
-
-// SettingsTimezoneValue says "`Asia/Tokyo`（固定）"
-// in the language of msgs.
-func (msgs Messages) SettingsTimezoneValue() string {
-	return Catalog.Format(msgs.locale, "settings_timezone_value", nil)
-}
-
-// SettingsWeekStart says "每周起始"
-// in the language the app shows.
-func SettingsWeekStart() string { return In(i18n.Locale()).SettingsWeekStart() }
-
-// SettingsWeekStart says "每周起始"
-// in the language of msgs.
-func (msgs Messages) SettingsWeekStart() string {
-	return Catalog.Format(msgs.locale, "settings_week_start", nil)
-}
-
-// SettingsAppIcon says "App 图标"
-// in the language the app shows.
-func SettingsAppIcon() string { return In(i18n.Locale()).SettingsAppIcon() }
-
-// SettingsAppIcon says "App 图标"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIcon() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon", nil)
-}
-
-// SettingsAppIconDefault says "默认"
-// in the language the app shows.
-func SettingsAppIconDefault() string { return In(i18n.Locale()).SettingsAppIconDefault() }
-
-// SettingsAppIconDefault says "默认"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIconDefault() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon_default", nil)
-}
-
-// SettingsAppIconSpotlightCalendar says "聚光日历"
-// in the language the app shows.
-func SettingsAppIconSpotlightCalendar() string {
-	return In(i18n.Locale()).SettingsAppIconSpotlightCalendar()
-}
-
-// SettingsAppIconSpotlightCalendar says "聚光日历"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIconSpotlightCalendar() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon_spotlight_calendar", nil)
-}
-
-// SettingsAppIconTicketSquare says "票根日历"
-// in the language the app shows.
-func SettingsAppIconTicketSquare() string { return In(i18n.Locale()).SettingsAppIconTicketSquare() }
-
-// SettingsAppIconTicketSquare says "票根日历"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIconTicketSquare() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon_ticket_square", nil)
-}
-
-// SettingsAppIconSpotlightLive10 says "LIVE 10"
-// in the language the app shows.
-func SettingsAppIconSpotlightLive10() string {
-	return In(i18n.Locale()).SettingsAppIconSpotlightLive10()
-}
-
-// SettingsAppIconSpotlightLive10 says "LIVE 10"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIconSpotlightLive10() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon_spotlight_live10", nil)
-}
-
-// SettingsAppIconFailed says "仅本次运行生效：未能写入系统图标"
-// in the language the app shows.
-func SettingsAppIconFailed() string { return In(i18n.Locale()).SettingsAppIconFailed() }
-
-// SettingsAppIconFailed says "仅本次运行生效：未能写入系统图标"
-// in the language of msgs.
-func (msgs Messages) SettingsAppIconFailed() string {
-	return Catalog.Format(msgs.locale, "settings_app_icon_failed", nil)
-}
-
-// SettingsMonday says "周一"
-// in the language the app shows.
-func SettingsMonday() string { return In(i18n.Locale()).SettingsMonday() }
-
-// SettingsMonday says "周一"
-// in the language of msgs.
-func (msgs Messages) SettingsMonday() string {
-	return Catalog.Format(msgs.locale, "settings_monday", nil)
-}
-
-// SettingsSunday says "周日"
-// in the language the app shows.
-func SettingsSunday() string { return In(i18n.Locale()).SettingsSunday() }
-
-// SettingsSunday says "周日"
-// in the language of msgs.
-func (msgs Messages) SettingsSunday() string {
-	return Catalog.Format(msgs.locale, "settings_sunday", nil)
-}
-
-// SettingsConfigFile says "配置文件"
-// in the language the app shows.
-func SettingsConfigFile() string { return In(i18n.Locale()).SettingsConfigFile() }
-
-// SettingsConfigFile says "配置文件"
-// in the language of msgs.
-func (msgs Messages) SettingsConfigFile() string {
-	return Catalog.Format(msgs.locale, "settings_config_file", nil)
-}
-
-// SettingsMapData says "地图数据"
-// in the language the app shows.
-func SettingsMapData() string { return In(i18n.Locale()).SettingsMapData() }
-
-// SettingsMapData says "地图数据"
-// in the language of msgs.
-func (msgs Messages) SettingsMapData() string {
-	return Catalog.Format(msgs.locale, "settings_map_data", nil)
-}
-
-// SettingsDataStorage says "数据存储"
-// in the language the app shows.
-func SettingsDataStorage() string { return In(i18n.Locale()).SettingsDataStorage() }
-
-// SettingsDataStorage says "数据存储"
-// in the language of msgs.
-func (msgs Messages) SettingsDataStorage() string {
-	return Catalog.Format(msgs.locale, "settings_data_storage", nil)
-}
-
-// SettingsDataStorageValue says "公告存于 `cache.json`，启动先显示上次结果，再后台同步"
-// in the language the app shows.
-func SettingsDataStorageValue() string { return In(i18n.Locale()).SettingsDataStorageValue() }
-
-// SettingsDataStorageValue says "公告存于 `cache.json`，启动先显示上次结果，再后台同步"
-// in the language of msgs.
-func (msgs Messages) SettingsDataStorageValue() string {
-	return Catalog.Format(msgs.locale, "settings_data_storage_value", nil)
-}
-
-// SettingsAvatarCache says "头像缓存"
-// in the language the app shows.
-func SettingsAvatarCache() string { return In(i18n.Locale()).SettingsAvatarCache() }
-
-// SettingsAvatarCache says "头像缓存"
-// in the language of msgs.
-func (msgs Messages) SettingsAvatarCache() string {
-	return Catalog.Format(msgs.locale, "settings_avatar_cache", nil)
-}
-
-// SettingsAvatarCacheValue says "头像与主题色存于 `avatars.json`，只替换有变化的图片"
-// in the language the app shows.
-func SettingsAvatarCacheValue() string { return In(i18n.Locale()).SettingsAvatarCacheValue() }
-
-// SettingsAvatarCacheValue says "头像与主题色存于 `avatars.json`，只替换有变化的图片"
-// in the language of msgs.
-func (msgs Messages) SettingsAvatarCacheValue() string {
-	return Catalog.Format(msgs.locale, "settings_avatar_cache_value", nil)
-}
-
-// SettingsMenuBarLabel says "菜单栏"
-// in the language the app shows.
-func SettingsMenuBarLabel() string { return In(i18n.Locale()).SettingsMenuBarLabel() }
-
-// SettingsMenuBarLabel says "菜单栏"
-// in the language of msgs.
-func (msgs Messages) SettingsMenuBarLabel() string {
-	return Catalog.Format(msgs.locale, "settings_menu_bar_label", nil)
-}
-
-// SettingsTrayLabel says "系统托盘"
-// in the language the app shows.
-func SettingsTrayLabel() string { return In(i18n.Locale()).SettingsTrayLabel() }
-
-// SettingsTrayLabel says "系统托盘"
-// in the language of msgs.
-func (msgs Messages) SettingsTrayLabel() string {
-	return Catalog.Format(msgs.locale, "settings_tray_label", nil)
-}
-
-// SettingsMenuBarValue says "关闭窗口后留在菜单栏继续同步，`⌘Q` 退出"
-// in the language the app shows.
-func SettingsMenuBarValue() string { return In(i18n.Locale()).SettingsMenuBarValue() }
-
-// SettingsMenuBarValue says "关闭窗口后留在菜单栏继续同步，`⌘Q` 退出"
-// in the language of msgs.
-func (msgs Messages) SettingsMenuBarValue() string {
-	return Catalog.Format(msgs.locale, "settings_menu_bar_value", nil)
-}
-
-// SettingsTrayValue says "关闭窗口后留在系统托盘继续同步，从托盘菜单退出"
-// in the language the app shows.
-func SettingsTrayValue() string { return In(i18n.Locale()).SettingsTrayValue() }
-
-// SettingsTrayValue says "关闭窗口后留在系统托盘继续同步，从托盘菜单退出"
-// in the language of msgs.
-func (msgs Messages) SettingsTrayValue() string {
-	return Catalog.Format(msgs.locale, "settings_tray_value", nil)
-}
-
-// SettingsDeadlines says "截止提醒"
-// in the language the app shows.
-func SettingsDeadlines() string { return In(i18n.Locale()).SettingsDeadlines() }
-
-// SettingsDeadlines says "截止提醒"
-// in the language of msgs.
-func (msgs Messages) SettingsDeadlines() string {
-	return Catalog.Format(msgs.locale, "settings_deadlines", nil)
-}
-
-// SettingsDeadlinesValue says "抽选截止前 3 天发系统通知，每个截止只提醒一次"
-// in the language the app shows.
-func SettingsDeadlinesValue() string { return In(i18n.Locale()).SettingsDeadlinesValue() }
-
-// SettingsDeadlinesValue says "抽选截止前 3 天发系统通知，每个截止只提醒一次"
-// in the language of msgs.
-func (msgs Messages) SettingsDeadlinesValue() string {
-	return Catalog.Format(msgs.locale, "settings_deadlines_value", nil)
-}
-
-// SettingsDeadlinesUnavailable says "本次运行不可用（未授权或不是打包后的 App）"
-// in the language the app shows.
-func SettingsDeadlinesUnavailable() string { return In(i18n.Locale()).SettingsDeadlinesUnavailable() }
-
-// SettingsDeadlinesUnavailable says "本次运行不可用（未授权或不是打包后的 App）"
-// in the language of msgs.
-func (msgs Messages) SettingsDeadlinesUnavailable() string {
-	return Catalog.Format(msgs.locale, "settings_deadlines_unavailable", nil)
-}
-
-// SettingsDefaultAvatar says "默认头像"
-// in the language the app shows.
-func SettingsDefaultAvatar() string { return In(i18n.Locale()).SettingsDefaultAvatar() }
-
-// SettingsDefaultAvatar says "默认头像"
-// in the language of msgs.
-func (msgs Messages) SettingsDefaultAvatar() string {
-	return Catalog.Format(msgs.locale, "settings_default_avatar", nil)
-}
-
-// SettingsDefaultAvatarValue says "无头像时，按艺人主题色绘制默认插画"
-// in the language the app shows.
-func SettingsDefaultAvatarValue() string { return In(i18n.Locale()).SettingsDefaultAvatarValue() }
-
-// SettingsDefaultAvatarValue says "无头像时，按艺人主题色绘制默认插画"
-// in the language of msgs.
-func (msgs Messages) SettingsDefaultAvatarValue() string {
-	return Catalog.Format(msgs.locale, "settings_default_avatar_value", nil)
-}
-
-// SettingsDemo says "显示演示数据"
-// in the language the app shows.
-func SettingsDemo() string { return In(i18n.Locale()).SettingsDemo() }
-
-// SettingsDemo says "显示演示数据"
-// in the language of msgs.
-func (msgs Messages) SettingsDemo() string {
-	return Catalog.Format(msgs.locale, "settings_demo", nil)
-}
-
-// SettingsDemoNote says "虚构的艺人与公告，用于离线体验"
-// in the language the app shows.
-func SettingsDemoNote() string { return In(i18n.Locale()).SettingsDemoNote() }
-
-// SettingsDemoNote says "虚构的艺人与公告，用于离线体验"
-// in the language of msgs.
-func (msgs Messages) SettingsDemoNote() string {
-	return Catalog.Format(msgs.locale, "settings_demo_note", nil)
-}
-
-// SettingsAvatars says "艺人头像"
-// in the language the app shows.
-func SettingsAvatars() string { return In(i18n.Locale()).SettingsAvatars() }
-
-// SettingsAvatars says "艺人头像"
-// in the language of msgs.
-func (msgs Messages) SettingsAvatars() string {
-	return Catalog.Format(msgs.locale, "settings_avatars", nil)
-}
-
-// SettingsAvatarsValue says "Deezer → QQ 音乐 → iTunes 封面，依次回退"
-// in the language the app shows.
-func SettingsAvatarsValue() string { return In(i18n.Locale()).SettingsAvatarsValue() }
-
-// SettingsAvatarsValue says "Deezer → QQ 音乐 → iTunes 封面，依次回退"
-// in the language of msgs.
-func (msgs Messages) SettingsAvatarsValue() string {
-	return Catalog.Format(msgs.locale, "settings_avatars_value", nil)
-}
-
-// SettingsAvatarsOff says "关闭，只用 `sources.yaml` 的 `avatar_url` / `color`"
-// in the language the app shows.
-func SettingsAvatarsOff() string { return In(i18n.Locale()).SettingsAvatarsOff() }
-
-// SettingsAvatarsOff says "关闭，只用 `sources.yaml` 的 `avatar_url` / `color`"
-// in the language of msgs.
-func (msgs Messages) SettingsAvatarsOff() string {
-	return Catalog.Format(msgs.locale, "settings_avatars_off", nil)
-}
-
-// SettingsThemeColor says "艺人主题色"
-// in the language the app shows.
-func SettingsThemeColor() string { return In(i18n.Locale()).SettingsThemeColor() }
-
-// SettingsThemeColor says "艺人主题色"
-// in the language of msgs.
-func (msgs Messages) SettingsThemeColor() string {
-	return Catalog.Format(msgs.locale, "settings_theme_color", nil)
-}
-
-// SettingsThemeColorValue says "取头像的主色，可用 `sources.yaml` 的 `color` 指定"
-// in the language the app shows.
-func SettingsThemeColorValue() string { return In(i18n.Locale()).SettingsThemeColorValue() }
-
-// SettingsThemeColorValue says "取头像的主色，可用 `sources.yaml` 的 `color` 指定"
-// in the language of msgs.
-func (msgs Messages) SettingsThemeColorValue() string {
-	return Catalog.Format(msgs.locale, "settings_theme_color_value", nil)
-}
-
-// SettingsPins says "艺人置顶"
-// in the language the app shows.
-func SettingsPins() string { return In(i18n.Locale()).SettingsPins() }
-
-// SettingsPins says "艺人置顶"
-// in the language of msgs.
-func (msgs Messages) SettingsPins() string {
-	return Catalog.Format(msgs.locale, "settings_pins", nil)
-}
-
-// SettingsPinsValue says "艺人列表的图钉，存于本地 `pins.json`"
-// in the language the app shows.
-func SettingsPinsValue() string { return In(i18n.Locale()).SettingsPinsValue() }
-
-// SettingsPinsValue says "艺人列表的图钉，存于本地 `pins.json`"
-// in the language of msgs.
-func (msgs Messages) SettingsPinsValue() string {
-	return Catalog.Format(msgs.locale, "settings_pins_value", nil)
-}
-
-// SettingsSidebar says "侧边栏"
-// in the language the app shows.
-func SettingsSidebar() string { return In(i18n.Locale()).SettingsSidebar() }
-
-// SettingsSidebar says "侧边栏"
-// in the language of msgs.
-func (msgs Messages) SettingsSidebar() string {
-	return Catalog.Format(msgs.locale, "settings_sidebar", nil)
-}
-
-// SettingsSidebarValue says "`{sidebar}` 收起侧边栏 · `{inspector}` 详情面板"
-// in the language the app shows.
-func SettingsSidebarValue(sidebar string, inspector string) string {
-	return In(i18n.Locale()).SettingsSidebarValue(sidebar, inspector)
-}
-
-// SettingsSidebarValue says "`{sidebar}` 收起侧边栏 · `{inspector}` 详情面板"
-// in the language of msgs.
-func (msgs Messages) SettingsSidebarValue(sidebar string, inspector string) string {
-	return Catalog.Format(msgs.locale, "settings_sidebar_value", map[string]any{"sidebar": sidebar, "inspector": inspector})
-}
-
-// SettingsAccount says "用户功能"
-// in the language the app shows.
-func SettingsAccount() string { return In(i18n.Locale()).SettingsAccount() }
-
-// SettingsAccount says "用户功能"
-// in the language of msgs.
-func (msgs Messages) SettingsAccount() string {
-	return Catalog.Format(msgs.locale, "settings_account", nil)
-}
-
-// SettingsAccountValue says "后续版本开放，当前无需登录"
-// in the language the app shows.
-func SettingsAccountValue() string { return In(i18n.Locale()).SettingsAccountValue() }
-
-// SettingsAccountValue says "后续版本开放，当前无需登录"
-// in the language of msgs.
-func (msgs Messages) SettingsAccountValue() string {
-	return Catalog.Format(msgs.locale, "settings_account_value", nil)
-}
-
-// SettingsGroupGeneral says "通用"
-// in the language the app shows.
-func SettingsGroupGeneral() string { return In(i18n.Locale()).SettingsGroupGeneral() }
-
-// SettingsGroupGeneral says "通用"
-// in the language of msgs.
-func (msgs Messages) SettingsGroupGeneral() string {
-	return Catalog.Format(msgs.locale, "settings_group_general", nil)
-}
-
-// SettingsGroupData says "数据与同步"
-// in the language the app shows.
-func SettingsGroupData() string { return In(i18n.Locale()).SettingsGroupData() }
-
-// SettingsGroupData says "数据与同步"
-// in the language of msgs.
-func (msgs Messages) SettingsGroupData() string {
-	return Catalog.Format(msgs.locale, "settings_group_data", nil)
-}
-
-// SettingsGroupArtists says "艺人"
-// in the language the app shows.
-func SettingsGroupArtists() string { return In(i18n.Locale()).SettingsGroupArtists() }
-
-// SettingsGroupArtists says "艺人"
-// in the language of msgs.
-func (msgs Messages) SettingsGroupArtists() string {
-	return Catalog.Format(msgs.locale, "settings_group_artists", nil)
-}
-
-// SettingsPrinciples says "数据原则"
-// in the language the app shows.
-func SettingsPrinciples() string { return In(i18n.Locale()).SettingsPrinciples() }
-
-// SettingsPrinciples says "数据原则"
-// in the language of msgs.
-func (msgs Messages) SettingsPrinciples() string {
-	return Catalog.Format(msgs.locale, "settings_principles", nil)
-}
-
-// SettingsPrincipleRobots says "只读公开的官方或新闻信息，遵守 `robots.txt`（RFC 9309），同站请求间隔 ≥ 1 秒"
-// in the language the app shows.
-func SettingsPrincipleRobots() string { return In(i18n.Locale()).SettingsPrincipleRobots() }
-
-// SettingsPrincipleRobots says "只读公开的官方或新闻信息，遵守 `robots.txt`（RFC 9309），同站请求间隔 ≥ 1 秒"
-// in the language of msgs.
-func (msgs Messages) SettingsPrincipleRobots() string {
-	return Catalog.Format(msgs.locale, "settings_principle_robots", nil)
-}
-
-// SettingsPrincipleAvatars says "头像走 Deezer 公开 JSON 接口，不抓网页；`avatars: off` 可关闭"
-// in the language the app shows.
-func SettingsPrincipleAvatars() string { return In(i18n.Locale()).SettingsPrincipleAvatars() }
-
-// SettingsPrincipleAvatars says "头像走 Deezer 公开 JSON 接口，不抓网页；`avatars: off` 可关闭"
-// in the language of msgs.
-func (msgs Messages) SettingsPrincipleAvatars() string {
-	return Catalog.Format(msgs.locale, "settings_principle_avatars", nil)
-}
-
-// SettingsPrincipleTba says "公告没写的时间、场地显示「未公布」，不确定的标为「需确认」"
-// in the language the app shows.
-func SettingsPrincipleTba() string { return In(i18n.Locale()).SettingsPrincipleTba() }
-
-// SettingsPrincipleTba says "公告没写的时间、场地显示「未公布」，不确定的标为「需确认」"
-// in the language of msgs.
-func (msgs Messages) SettingsPrincipleTba() string {
-	return Catalog.Format(msgs.locale, "settings_principle_tba", nil)
-}
-
-// SettingsPrincipleChanges says "延期、中止、截止变化保留变更记录，不静默覆盖"
-// in the language the app shows.
-func SettingsPrincipleChanges() string { return In(i18n.Locale()).SettingsPrincipleChanges() }
-
-// SettingsPrincipleChanges says "延期、中止、截止变化保留变更记录，不静默覆盖"
-// in the language of msgs.
-func (msgs Messages) SettingsPrincipleChanges() string {
-	return Catalog.Format(msgs.locale, "settings_principle_changes", nil)
-}
-
-// SettingsPrincipleSources says "每条信息都能追溯到来源公告，可打开原文核对"
-// in the language the app shows.
-func SettingsPrincipleSources() string { return In(i18n.Locale()).SettingsPrincipleSources() }
-
-// SettingsPrincipleSources says "每条信息都能追溯到来源公告，可打开原文核对"
-// in the language of msgs.
-func (msgs Messages) SettingsPrincipleSources() string {
-	return Catalog.Format(msgs.locale, "settings_principle_sources", nil)
-}
-
-// SidebarResizerLabel says "调整侧边栏宽度"
-// in the language the app shows.
-func SidebarResizerLabel() string { return In(i18n.Locale()).SidebarResizerLabel() }
-
-// SidebarResizerLabel says "调整侧边栏宽度"
-// in the language of msgs.
-func (msgs Messages) SidebarResizerLabel() string {
-	return Catalog.Format(msgs.locale, "sidebar_resizer_label", nil)
-}
-
-// SidebarResizerTooltip says "拖动调整侧边栏宽度；聚焦后按 ←/→"
-// in the language the app shows.
-func SidebarResizerTooltip() string { return In(i18n.Locale()).SidebarResizerTooltip() }
-
-// SidebarResizerTooltip says "拖动调整侧边栏宽度；聚焦后按 ←/→"
-// in the language of msgs.
-func (msgs Messages) SidebarResizerTooltip() string {
-	return Catalog.Format(msgs.locale, "sidebar_resizer_tooltip", nil)
-}
-
-// InspectorResizerLabel says "调整详情面板宽度"
-// in the language the app shows.
-func InspectorResizerLabel() string { return In(i18n.Locale()).InspectorResizerLabel() }
-
-// InspectorResizerLabel says "调整详情面板宽度"
-// in the language of msgs.
-func (msgs Messages) InspectorResizerLabel() string {
-	return Catalog.Format(msgs.locale, "inspector_resizer_label", nil)
-}
-
-// InspectorResizerTooltip says "拖动调整详情面板宽度；聚焦后按 ←/→"
-// in the language the app shows.
-func InspectorResizerTooltip() string { return In(i18n.Locale()).InspectorResizerTooltip() }
-
-// InspectorResizerTooltip says "拖动调整详情面板宽度；聚焦后按 ←/→"
-// in the language of msgs.
-func (msgs Messages) InspectorResizerTooltip() string {
-	return Catalog.Format(msgs.locale, "inspector_resizer_tooltip", nil)
+func (msgs Messages) MapHeadingPrefs(n int) string {
+	return Catalog.Format(msgs.locale, "map_heading_prefs", map[string]any{"n": n})
 }
 
 // ReminderTitle says "抽选截止提醒"
@@ -3561,578 +3228,44 @@ func (msgs Messages) NotifyUnavailable() string {
 	return Catalog.Format(msgs.locale, "notify_unavailable", nil)
 }
 
-// SourceFormTitle says "新增数据源"
+// ApiInvalidItems says "接口缺少有效的 items 列表，请检查数据格式"
 // in the language the app shows.
-func SourceFormTitle() string { return In(i18n.Locale()).SourceFormTitle() }
+func ApiInvalidItems() string { return In(i18n.Locale()).ApiInvalidItems() }
 
-// SourceFormTitle says "新增数据源"
+// ApiInvalidItems says "接口缺少有效的 items 列表，请检查数据格式"
 // in the language of msgs.
-func (msgs Messages) SourceFormTitle() string {
-	return Catalog.Format(msgs.locale, "source_form_title", nil)
+func (msgs Messages) ApiInvalidItems() string {
+	return Catalog.Format(msgs.locale, "api_invalid_items", nil)
 }
 
-// SourceFormNote says "写入 `sources.yaml`，只添加公开、允许访问的官网或 RSS"
+// ApiInvalidEntry says "部分条目缺少标题、链接或正文，请检查接口格式"
 // in the language the app shows.
-func SourceFormNote() string { return In(i18n.Locale()).SourceFormNote() }
+func ApiInvalidEntry() string { return In(i18n.Locale()).ApiInvalidEntry() }
 
-// SourceFormNote says "写入 `sources.yaml`，只添加公开、允许访问的官网或 RSS"
+// ApiInvalidEntry says "部分条目缺少标题、链接或正文，请检查接口格式"
 // in the language of msgs.
-func (msgs Messages) SourceFormNote() string {
-	return Catalog.Format(msgs.locale, "source_form_note", nil)
+func (msgs Messages) ApiInvalidEntry() string {
+	return Catalog.Format(msgs.locale, "api_invalid_entry", nil)
 }
 
-// FieldName says "名称"
+// ApiEmptyAfterData says "接口原有数据，本次返回空列表，已保留上次记录"
 // in the language the app shows.
-func FieldName() string { return In(i18n.Locale()).FieldName() }
+func ApiEmptyAfterData() string { return In(i18n.Locale()).ApiEmptyAfterData() }
 
-// FieldName says "名称"
+// ApiEmptyAfterData says "接口原有数据，本次返回空列表，已保留上次记录"
 // in the language of msgs.
-func (msgs Messages) FieldName() string {
-	return Catalog.Format(msgs.locale, "field_name", nil)
+func (msgs Messages) ApiEmptyAfterData() string {
+	return Catalog.Format(msgs.locale, "api_empty_after_data", nil)
 }
 
-// FieldNamePlaceholder says "例：某乐队官网 LIVE"
+// SiteMissingTitles says "列表缺少可读的标题，请检查页面结构"
 // in the language the app shows.
-func FieldNamePlaceholder() string { return In(i18n.Locale()).FieldNamePlaceholder() }
+func SiteMissingTitles() string { return In(i18n.Locale()).SiteMissingTitles() }
 
-// FieldNamePlaceholder says "例：某乐队官网 LIVE"
+// SiteMissingTitles says "列表缺少可读的标题，请检查页面结构"
 // in the language of msgs.
-func (msgs Messages) FieldNamePlaceholder() string {
-	return Catalog.Format(msgs.locale, "field_name_placeholder", nil)
-}
-
-// FieldKind says "类型"
-// in the language the app shows.
-func FieldKind() string { return In(i18n.Locale()).FieldKind() }
-
-// FieldKind says "类型"
-// in the language of msgs.
-func (msgs Messages) FieldKind() string {
-	return Catalog.Format(msgs.locale, "field_kind", nil)
-}
-
-// FieldLayer says "层级"
-// in the language the app shows.
-func FieldLayer() string { return In(i18n.Locale()).FieldLayer() }
-
-// FieldLayer says "层级"
-// in the language of msgs.
-func (msgs Messages) FieldLayer() string {
-	return Catalog.Format(msgs.locale, "field_layer", nil)
-}
-
-// FieldInterval says "同步间隔"
-// in the language the app shows.
-func FieldInterval() string { return In(i18n.Locale()).FieldInterval() }
-
-// FieldInterval says "同步间隔"
-// in the language of msgs.
-func (msgs Messages) FieldInterval() string {
-	return Catalog.Format(msgs.locale, "field_interval", nil)
-}
-
-// FieldUrl says "地址"
-// in the language the app shows.
-func FieldUrl() string { return In(i18n.Locale()).FieldUrl() }
-
-// FieldUrl says "地址"
-// in the language of msgs.
-func (msgs Messages) FieldUrl() string {
-	return Catalog.Format(msgs.locale, "field_url", nil)
-}
-
-// FieldArtistOptional says "艺人（可选）"
-// in the language the app shows.
-func FieldArtistOptional() string { return In(i18n.Locale()).FieldArtistOptional() }
-
-// FieldArtistOptional says "艺人（可选）"
-// in the language of msgs.
-func (msgs Messages) FieldArtistOptional() string {
-	return Catalog.Format(msgs.locale, "field_artist_optional", nil)
-}
-
-// FieldArtistPlaceholder says "与配置中的艺人名一致"
-// in the language the app shows.
-func FieldArtistPlaceholder() string { return In(i18n.Locale()).FieldArtistPlaceholder() }
-
-// FieldArtistPlaceholder says "与配置中的艺人名一致"
-// in the language of msgs.
-func (msgs Messages) FieldArtistPlaceholder() string {
-	return Catalog.Format(msgs.locale, "field_artist_placeholder", nil)
-}
-
-// FieldNoteOptional says "备注（可选）"
-// in the language the app shows.
-func FieldNoteOptional() string { return In(i18n.Locale()).FieldNoteOptional() }
-
-// FieldNoteOptional says "备注（可选）"
-// in the language of msgs.
-func (msgs Messages) FieldNoteOptional() string {
-	return Catalog.Format(msgs.locale, "field_note_optional", nil)
-}
-
-// FieldNotePlaceholder says "显示在数据源卡片上"
-// in the language the app shows.
-func FieldNotePlaceholder() string { return In(i18n.Locale()).FieldNotePlaceholder() }
-
-// FieldNotePlaceholder says "显示在数据源卡片上"
-// in the language of msgs.
-func (msgs Messages) FieldNotePlaceholder() string {
-	return Catalog.Format(msgs.locale, "field_note_placeholder", nil)
-}
-
-// SourceFormAdd says "添加数据源"
-// in the language the app shows.
-func SourceFormAdd() string { return In(i18n.Locale()).SourceFormAdd() }
-
-// SourceFormAdd says "添加数据源"
-// in the language of msgs.
-func (msgs Messages) SourceFormAdd() string {
-	return Catalog.Format(msgs.locale, "source_form_add", nil)
-}
-
-// SourceFormAfter says "添加后立即同步一次；可在卡片上停用或删除。"
-// in the language the app shows.
-func SourceFormAfter() string { return In(i18n.Locale()).SourceFormAfter() }
-
-// SourceFormAfter says "添加后立即同步一次；可在卡片上停用或删除。"
-// in the language of msgs.
-func (msgs Messages) SourceFormAfter() string {
-	return Catalog.Format(msgs.locale, "source_form_after", nil)
-}
-
-// SourceErrName says "请填写名称"
-// in the language the app shows.
-func SourceErrName() string { return In(i18n.Locale()).SourceErrName() }
-
-// SourceErrName says "请填写名称"
-// in the language of msgs.
-func (msgs Messages) SourceErrName() string {
-	return Catalog.Format(msgs.locale, "source_err_name", nil)
-}
-
-// SourceErrUrl says "地址必须以 https:// 开头（只读取公开页面）"
-// in the language the app shows.
-func SourceErrUrl() string { return In(i18n.Locale()).SourceErrUrl() }
-
-// SourceErrUrl says "地址必须以 https:// 开头（只读取公开页面）"
-// in the language of msgs.
-func (msgs Messages) SourceErrUrl() string {
-	return Catalog.Format(msgs.locale, "source_err_url", nil)
-}
-
-// SourceAdded says "已添加「{name}」并同步"
-// in the language the app shows.
-func SourceAdded(name string) string { return In(i18n.Locale()).SourceAdded(name) }
-
-// SourceAdded says "已添加「{name}」并同步"
-// in the language of msgs.
-func (msgs Messages) SourceAdded(name string) string {
-	return Catalog.Format(msgs.locale, "source_added", map[string]any{"name": name})
-}
-
-// SourceAddedVolatile says "已添加「{name}」（仅本次运行有效）"
-// in the language the app shows.
-func SourceAddedVolatile(name string) string { return In(i18n.Locale()).SourceAddedVolatile(name) }
-
-// SourceAddedVolatile says "已添加「{name}」（仅本次运行有效）"
-// in the language of msgs.
-func (msgs Messages) SourceAddedVolatile(name string) string {
-	return Catalog.Format(msgs.locale, "source_added_volatile", map[string]any{"name": name})
-}
-
-// SourceAddedError says "已添加「{name}」，但写入配置失败：{err}"
-// in the language the app shows.
-func SourceAddedError(name string, err string) string {
-	return In(i18n.Locale()).SourceAddedError(name, err)
-}
-
-// SourceAddedError says "已添加「{name}」，但写入配置失败：{err}"
-// in the language of msgs.
-func (msgs Messages) SourceAddedError(name string, err string) string {
-	return Catalog.Format(msgs.locale, "source_added_error", map[string]any{"name": name, "err": err})
-}
-
-// SourceKindWebsiteOption says "官网"
-// in the language the app shows.
-func SourceKindWebsiteOption() string { return In(i18n.Locale()).SourceKindWebsiteOption() }
-
-// SourceKindWebsiteOption says "官网"
-// in the language of msgs.
-func (msgs Messages) SourceKindWebsiteOption() string {
-	return Catalog.Format(msgs.locale, "source_kind_website_option", nil)
-}
-
-// SourceKindRssOption says "RSS"
-// in the language the app shows.
-func SourceKindRssOption() string { return In(i18n.Locale()).SourceKindRssOption() }
-
-// SourceKindRssOption says "RSS"
-// in the language of msgs.
-func (msgs Messages) SourceKindRssOption() string {
-	return Catalog.Format(msgs.locale, "source_kind_rss_option", nil)
-}
-
-// SourceLayerLiveOption says "日程"
-// in the language the app shows.
-func SourceLayerLiveOption() string { return In(i18n.Locale()).SourceLayerLiveOption() }
-
-// SourceLayerLiveOption says "日程"
-// in the language of msgs.
-func (msgs Messages) SourceLayerLiveOption() string {
-	return Catalog.Format(msgs.locale, "source_layer_live_option", nil)
-}
-
-// SourceLayerNewsOption says "公告"
-// in the language the app shows.
-func SourceLayerNewsOption() string { return In(i18n.Locale()).SourceLayerNewsOption() }
-
-// SourceLayerNewsOption says "公告"
-// in the language of msgs.
-func (msgs Messages) SourceLayerNewsOption() string {
-	return Catalog.Format(msgs.locale, "source_layer_news_option", nil)
-}
-
-// SourceIntervalManualOption says "仅手动"
-// in the language the app shows.
-func SourceIntervalManualOption() string { return In(i18n.Locale()).SourceIntervalManualOption() }
-
-// SourceIntervalManualOption says "仅手动"
-// in the language of msgs.
-func (msgs Messages) SourceIntervalManualOption() string {
-	return Catalog.Format(msgs.locale, "source_interval_manual_option", nil)
-}
-
-// EntryKindLotteryOpen says "受付开始"
-// in the language the app shows.
-func EntryKindLotteryOpen() string { return In(i18n.Locale()).EntryKindLotteryOpen() }
-
-// EntryKindLotteryOpen says "受付开始"
-// in the language of msgs.
-func (msgs Messages) EntryKindLotteryOpen() string {
-	return Catalog.Format(msgs.locale, "entry_kind_lottery_open", nil)
-}
-
-// EntryKindLotteryClose says "受付截止"
-// in the language the app shows.
-func EntryKindLotteryClose() string { return In(i18n.Locale()).EntryKindLotteryClose() }
-
-// EntryKindLotteryClose says "受付截止"
-// in the language of msgs.
-func (msgs Messages) EntryKindLotteryClose() string {
-	return Catalog.Format(msgs.locale, "entry_kind_lottery_close", nil)
-}
-
-// EntryKindResult says "结果公布"
-// in the language the app shows.
-func EntryKindResult() string { return In(i18n.Locale()).EntryKindResult() }
-
-// EntryKindResult says "结果公布"
-// in the language of msgs.
-func (msgs Messages) EntryKindResult() string {
-	return Catalog.Format(msgs.locale, "entry_kind_result", nil)
-}
-
-// EntryKindSaleOpen says "一般/先着发售"
-// in the language the app shows.
-func EntryKindSaleOpen() string { return In(i18n.Locale()).EntryKindSaleOpen() }
-
-// EntryKindSaleOpen says "一般/先着发售"
-// in the language of msgs.
-func (msgs Messages) EntryKindSaleOpen() string {
-	return Catalog.Format(msgs.locale, "entry_kind_sale_open", nil)
-}
-
-// EntryKindLotteryOpenShort says "开始"
-// in the language the app shows.
-func EntryKindLotteryOpenShort() string { return In(i18n.Locale()).EntryKindLotteryOpenShort() }
-
-// EntryKindLotteryOpenShort says "开始"
-// in the language of msgs.
-func (msgs Messages) EntryKindLotteryOpenShort() string {
-	return Catalog.Format(msgs.locale, "entry_kind_lottery_open_short", nil)
-}
-
-// EntryKindLotteryCloseShort says "截止"
-// in the language the app shows.
-func EntryKindLotteryCloseShort() string { return In(i18n.Locale()).EntryKindLotteryCloseShort() }
-
-// EntryKindLotteryCloseShort says "截止"
-// in the language of msgs.
-func (msgs Messages) EntryKindLotteryCloseShort() string {
-	return Catalog.Format(msgs.locale, "entry_kind_lottery_close_short", nil)
-}
-
-// EntryKindResultShort says "结果"
-// in the language the app shows.
-func EntryKindResultShort() string { return In(i18n.Locale()).EntryKindResultShort() }
-
-// EntryKindResultShort says "结果"
-// in the language of msgs.
-func (msgs Messages) EntryKindResultShort() string {
-	return Catalog.Format(msgs.locale, "entry_kind_result_short", nil)
-}
-
-// EntryKindSaleShort says "发售"
-// in the language the app shows.
-func EntryKindSaleShort() string { return In(i18n.Locale()).EntryKindSaleShort() }
-
-// EntryKindSaleShort says "发售"
-// in the language of msgs.
-func (msgs Messages) EntryKindSaleShort() string {
-	return Catalog.Format(msgs.locale, "entry_kind_sale_short", nil)
-}
-
-// StatusSoldOut says "售罄"
-// in the language the app shows.
-func StatusSoldOut() string { return In(i18n.Locale()).StatusSoldOut() }
-
-// StatusSoldOut says "售罄"
-// in the language of msgs.
-func (msgs Messages) StatusSoldOut() string {
-	return Catalog.Format(msgs.locale, "status_sold_out", nil)
-}
-
-// StatusPostponed says "延期"
-// in the language the app shows.
-func StatusPostponed() string { return In(i18n.Locale()).StatusPostponed() }
-
-// StatusPostponed says "延期"
-// in the language of msgs.
-func (msgs Messages) StatusPostponed() string {
-	return Catalog.Format(msgs.locale, "status_postponed", nil)
-}
-
-// StatusCancelled says "中止"
-// in the language the app shows.
-func StatusCancelled() string { return In(i18n.Locale()).StatusCancelled() }
-
-// StatusCancelled says "中止"
-// in the language of msgs.
-func (msgs Messages) StatusCancelled() string {
-	return Catalog.Format(msgs.locale, "status_cancelled", nil)
-}
-
-// StatusAnnounced says "已公布"
-// in the language the app shows.
-func StatusAnnounced() string { return In(i18n.Locale()).StatusAnnounced() }
-
-// StatusAnnounced says "已公布"
-// in the language of msgs.
-func (msgs Messages) StatusAnnounced() string {
-	return Catalog.Format(msgs.locale, "status_announced", nil)
-}
-
-// RoundFanclub says "FC 先行"
-// in the language the app shows.
-func RoundFanclub() string { return In(i18n.Locale()).RoundFanclub() }
-
-// RoundFanclub says "FC 先行"
-// in the language of msgs.
-func (msgs Messages) RoundFanclub() string {
-	return Catalog.Format(msgs.locale, "round_fanclub", nil)
-}
-
-// RoundOfficial says "官方先行"
-// in the language the app shows.
-func RoundOfficial() string { return In(i18n.Locale()).RoundOfficial() }
-
-// RoundOfficial says "官方先行"
-// in the language of msgs.
-func (msgs Messages) RoundOfficial() string {
-	return Catalog.Format(msgs.locale, "round_official", nil)
-}
-
-// RoundPlayguide says "售票平台先行"
-// in the language the app shows.
-func RoundPlayguide() string { return In(i18n.Locale()).RoundPlayguide() }
-
-// RoundPlayguide says "售票平台先行"
-// in the language of msgs.
-func (msgs Messages) RoundPlayguide() string {
-	return Catalog.Format(msgs.locale, "round_playguide", nil)
-}
-
-// RoundGeneral says "一般发售"
-// in the language the app shows.
-func RoundGeneral() string { return In(i18n.Locale()).RoundGeneral() }
-
-// RoundGeneral says "一般发售"
-// in the language of msgs.
-func (msgs Messages) RoundGeneral() string {
-	return Catalog.Format(msgs.locale, "round_general", nil)
-}
-
-// RoundOther says "其他"
-// in the language the app shows.
-func RoundOther() string { return In(i18n.Locale()).RoundOther() }
-
-// RoundOther says "其他"
-// in the language of msgs.
-func (msgs Messages) RoundOther() string {
-	return Catalog.Format(msgs.locale, "round_other", nil)
-}
-
-// NoteProseDates says "公告没有结构化的日程段落，日期取自正文，需确认"
-// in the language the app shows.
-func NoteProseDates() string { return In(i18n.Locale()).NoteProseDates() }
-
-// NoteProseDates says "公告没有结构化的日程段落，日期取自正文，需确认"
-// in the language of msgs.
-func (msgs Messages) NoteProseDates() string {
-	return Catalog.Format(msgs.locale, "note_prose_dates", nil)
-}
-
-// NoteNoVenue says "场地未公布"
-// in the language the app shows.
-func NoteNoVenue() string { return In(i18n.Locale()).NoteNoVenue() }
-
-// NoteNoVenue says "场地未公布"
-// in the language of msgs.
-func (msgs Messages) NoteNoVenue() string {
-	return Catalog.Format(msgs.locale, "note_no_venue", nil)
-}
-
-// NoteWeekdayMismatch says "星期与日期不一致，需确认"
-// in the language the app shows.
-func NoteWeekdayMismatch() string { return In(i18n.Locale()).NoteWeekdayMismatch() }
-
-// NoteWeekdayMismatch says "星期与日期不一致，需确认"
-// in the language of msgs.
-func (msgs Messages) NoteWeekdayMismatch() string {
-	return Catalog.Format(msgs.locale, "note_weekday_mismatch", nil)
-}
-
-// NoteArtistGuessed says "艺人名由标题推断，需确认"
-// in the language the app shows.
-func NoteArtistGuessed() string { return In(i18n.Locale()).NoteArtistGuessed() }
-
-// NoteArtistGuessed says "艺人名由标题推断，需确认"
-// in the language of msgs.
-func (msgs Messages) NoteArtistGuessed() string {
-	return Catalog.Format(msgs.locale, "note_artist_guessed", nil)
-}
-
-// NoteArtistUnknown says "未识别到艺人"
-// in the language the app shows.
-func NoteArtistUnknown() string { return In(i18n.Locale()).NoteArtistUnknown() }
-
-// NoteArtistUnknown says "未识别到艺人"
-// in the language of msgs.
-func (msgs Messages) NoteArtistUnknown() string {
-	return Catalog.Format(msgs.locale, "note_artist_unknown", nil)
-}
-
-// NoteVenueIncomplete says "场地信息不完整，按艺人与日期合并，需确认"
-// in the language the app shows.
-func NoteVenueIncomplete() string { return In(i18n.Locale()).NoteVenueIncomplete() }
-
-// NoteVenueIncomplete says "场地信息不完整，按艺人与日期合并，需确认"
-// in the language of msgs.
-func (msgs Messages) NoteVenueIncomplete() string {
-	return Catalog.Format(msgs.locale, "note_venue_incomplete", nil)
-}
-
-// NotePossibleSame says "可能与「{title}」({venue}) 为同一场演出"
-// in the language the app shows.
-func NotePossibleSame(title string, venue string) string {
-	return In(i18n.Locale()).NotePossibleSame(title, venue)
-}
-
-// NotePossibleSame says "可能与「{title}」({venue}) 为同一场演出"
-// in the language of msgs.
-func (msgs Messages) NotePossibleSame(title string, venue string) string {
-	return Catalog.Format(msgs.locale, "note_possible_same", map[string]any{"title": title, "venue": venue})
-}
-
-// NoteUnlinkedRound says "未关联到具体场次"
-// in the language the app shows.
-func NoteUnlinkedRound() string { return In(i18n.Locale()).NoteUnlinkedRound() }
-
-// NoteUnlinkedRound says "未关联到具体场次"
-// in the language of msgs.
-func (msgs Messages) NoteUnlinkedRound() string {
-	return Catalog.Format(msgs.locale, "note_unlinked_round", nil)
-}
-
-// ChangeFieldOpenTime says "开场时间"
-// in the language the app shows.
-func ChangeFieldOpenTime() string { return In(i18n.Locale()).ChangeFieldOpenTime() }
-
-// ChangeFieldOpenTime says "开场时间"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldOpenTime() string {
-	return Catalog.Format(msgs.locale, "change_field_open_time", nil)
-}
-
-// ChangeFieldStartTime says "开演时间"
-// in the language the app shows.
-func ChangeFieldStartTime() string { return In(i18n.Locale()).ChangeFieldStartTime() }
-
-// ChangeFieldStartTime says "开演时间"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldStartTime() string {
-	return Catalog.Format(msgs.locale, "change_field_start_time", nil)
-}
-
-// ChangeFieldVenue says "场地"
-// in the language the app shows.
-func ChangeFieldVenue() string { return In(i18n.Locale()).ChangeFieldVenue() }
-
-// ChangeFieldVenue says "场地"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldVenue() string {
-	return Catalog.Format(msgs.locale, "change_field_venue", nil)
-}
-
-// ChangeFieldStatus says "状态"
-// in the language the app shows.
-func ChangeFieldStatus() string { return In(i18n.Locale()).ChangeFieldStatus() }
-
-// ChangeFieldStatus says "状态"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldStatus() string {
-	return Catalog.Format(msgs.locale, "change_field_status", nil)
-}
-
-// ChangeFieldOpens says "受付开始"
-// in the language the app shows.
-func ChangeFieldOpens() string { return In(i18n.Locale()).ChangeFieldOpens() }
-
-// ChangeFieldOpens says "受付开始"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldOpens() string {
-	return Catalog.Format(msgs.locale, "change_field_opens", nil)
-}
-
-// ChangeFieldCloses says "受付截止"
-// in the language the app shows.
-func ChangeFieldCloses() string { return In(i18n.Locale()).ChangeFieldCloses() }
-
-// ChangeFieldCloses says "受付截止"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldCloses() string {
-	return Catalog.Format(msgs.locale, "change_field_closes", nil)
-}
-
-// ChangeFieldResults says "结果公布"
-// in the language the app shows.
-func ChangeFieldResults() string { return In(i18n.Locale()).ChangeFieldResults() }
-
-// ChangeFieldResults says "结果公布"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldResults() string {
-	return Catalog.Format(msgs.locale, "change_field_results", nil)
-}
-
-// ChangeFieldTicketUrl says "购票链接"
-// in the language the app shows.
-func ChangeFieldTicketUrl() string { return In(i18n.Locale()).ChangeFieldTicketUrl() }
-
-// ChangeFieldTicketUrl says "购票链接"
-// in the language of msgs.
-func (msgs Messages) ChangeFieldTicketUrl() string {
-	return Catalog.Format(msgs.locale, "change_field_ticket_url", nil)
+func (msgs Messages) SiteMissingTitles() string {
+	return Catalog.Format(msgs.locale, "site_missing_titles", nil)
 }
 
 // CrawlRobotsDenied says "robots.txt 不允许抓取该页面"
@@ -4267,16 +3400,6 @@ func (msgs Messages) ApiUnknown(api string) string {
 	return Catalog.Format(msgs.locale, "api_unknown", map[string]any{"api": api})
 }
 
-// ApiEmptyLive says "接口里暂时没有 Live"
-// in the language the app shows.
-func ApiEmptyLive() string { return In(i18n.Locale()).ApiEmptyLive() }
-
-// ApiEmptyLive says "接口里暂时没有 Live"
-// in the language of msgs.
-func (msgs Messages) ApiEmptyLive() string {
-	return Catalog.Format(msgs.locale, "api_empty_live", nil)
-}
-
 // ApiBadJson says "接口返回的不是预期的 JSON：{err}"
 // in the language the app shows.
 func ApiBadJson(err string) string { return In(i18n.Locale()).ApiBadJson(err) }
@@ -4285,16 +3408,6 @@ func ApiBadJson(err string) string { return In(i18n.Locale()).ApiBadJson(err) }
 // in the language of msgs.
 func (msgs Messages) ApiBadJson(err string) string {
 	return Catalog.Format(msgs.locale, "api_bad_json", map[string]any{"err": err})
-}
-
-// ApiEmptyNews says "接口里暂时没有符合关键词的公告"
-// in the language the app shows.
-func ApiEmptyNews() string { return In(i18n.Locale()).ApiEmptyNews() }
-
-// ApiEmptyNews says "接口里暂时没有符合关键词的公告"
-// in the language of msgs.
-func (msgs Messages) ApiEmptyNews() string {
-	return Catalog.Format(msgs.locale, "api_empty_news", nil)
 }
 
 // RssNoTime says "「{title}」没有发布时间，按抓取时间处理"
@@ -4339,11 +3452,11 @@ func (msgs Messages) RssNoMarker(title string) string {
 	return Catalog.Format(msgs.locale, "rss_no_marker", map[string]any{"title": title})
 }
 
-// SiteNoMarker says "没有找到正文标记，已读取整页"
+// SiteNoMarker says "无法读取公告正文，请检查页面结构"
 // in the language the app shows.
 func SiteNoMarker() string { return In(i18n.Locale()).SiteNoMarker() }
 
-// SiteNoMarker says "没有找到正文标记，已读取整页"
+// SiteNoMarker says "无法读取公告正文，请检查页面结构"
 // in the language of msgs.
 func (msgs Messages) SiteNoMarker() string {
 	return Catalog.Format(msgs.locale, "site_no_marker", nil)
@@ -4371,11 +3484,11 @@ func (msgs Messages) SiteItemFailed(title string, err string) string {
 	return Catalog.Format(msgs.locale, "site_item_failed", map[string]any{"title": title, "err": err})
 }
 
-// SiteNoLinks says "列表页里暂时没有符合 follow 规则的链接（没有新 Live，或页面结构已变化）"
+// SiteNoLinks says "列表中没有匹配的详情链接，请检查页面结构或链接规则"
 // in the language the app shows.
 func SiteNoLinks() string { return In(i18n.Locale()).SiteNoLinks() }
 
-// SiteNoLinks says "列表页里暂时没有符合 follow 规则的链接（没有新 Live，或页面结构已变化）"
+// SiteNoLinks says "列表中没有匹配的详情链接，请检查页面结构或链接规则"
 // in the language of msgs.
 func (msgs Messages) SiteNoLinks() string {
 	return Catalog.Format(msgs.locale, "site_no_links", nil)
@@ -4411,16 +3524,6 @@ func SiteFeatureFailed(name string, err string) string {
 // in the language of msgs.
 func (msgs Messages) SiteFeatureFailed(name string, err string) string {
 	return Catalog.Format(msgs.locale, "site_feature_failed", map[string]any{"name": name, "err": err})
-}
-
-// ConfigBuiltinName says "内置默认配置"
-// in the language the app shows.
-func ConfigBuiltinName() string { return In(i18n.Locale()).ConfigBuiltinName() }
-
-// ConfigBuiltinName says "内置默认配置"
-// in the language of msgs.
-func (msgs Messages) ConfigBuiltinName() string {
-	return Catalog.Format(msgs.locale, "config_builtin_name", nil)
 }
 
 // ConfigBadFile says "配置文件有错误，未写入"
@@ -4557,11 +3660,11 @@ func (msgs Messages) ConfigSourceUnknownKind(id string, kind string) string {
 	return Catalog.Format(msgs.locale, "config_source_unknown_kind", map[string]any{"id": id, "kind": kind})
 }
 
-// ConfigSourceUrl says "数据源 {id}：url 必须以 https:// 开头"
+// ConfigSourceUrl says "数据源 {id} 的 url 必须以 https:// 或 http:// 开头"
 // in the language the app shows.
 func ConfigSourceUrl(id string) string { return In(i18n.Locale()).ConfigSourceUrl(id) }
 
-// ConfigSourceUrl says "数据源 {id}：url 必须以 https:// 开头"
+// ConfigSourceUrl says "数据源 {id} 的 url 必须以 https:// 或 http:// 开头"
 // in the language of msgs.
 func (msgs Messages) ConfigSourceUrl(id string) string {
 	return Catalog.Format(msgs.locale, "config_source_url", map[string]any{"id": id})
@@ -4659,11 +3762,11 @@ func (msgs Messages) ConfigSourceLayer(id string) string {
 	return Catalog.Format(msgs.locale, "config_source_layer", map[string]any{"id": id})
 }
 
-// ConfigArtistAvatar says "艺人 {name}：avatar_url 必须以 https:// 开头，或填 none"
+// ConfigArtistAvatar says "艺人 {name} 的 avatar_url 必须以 https:// 或 http:// 开头，或填 none"
 // in the language the app shows.
 func ConfigArtistAvatar(name string) string { return In(i18n.Locale()).ConfigArtistAvatar(name) }
 
-// ConfigArtistAvatar says "艺人 {name}：avatar_url 必须以 https:// 开头，或填 none"
+// ConfigArtistAvatar says "艺人 {name} 的 avatar_url 必须以 https:// 或 http:// 开头，或填 none"
 // in the language of msgs.
 func (msgs Messages) ConfigArtistAvatar(name string) string {
 	return Catalog.Format(msgs.locale, "config_artist_avatar", map[string]any{"name": name})
@@ -4699,154 +3802,1018 @@ func (msgs Messages) ConfigNoSourceId(id string) string {
 	return Catalog.Format(msgs.locale, "config_no_source_id", map[string]any{"id": id})
 }
 
-// WeekdayShortSun says "日"
+// AvatarDisabled says "配置为不使用头像"
 // in the language the app shows.
-func WeekdayShortSun() string { return In(i18n.Locale()).WeekdayShortSun() }
+func AvatarDisabled() string { return In(i18n.Locale()).AvatarDisabled() }
 
-// WeekdayShortSun says "日"
+// AvatarDisabled says "配置为不使用头像"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortSun() string {
-	return Catalog.Format(msgs.locale, "weekday_short_sun", nil)
+func (msgs Messages) AvatarDisabled() string {
+	return Catalog.Format(msgs.locale, "avatar_disabled", nil)
 }
 
-// WeekdayShortMon says "一"
+// AvatarOff says "未配置头像（avatars: off）"
 // in the language the app shows.
-func WeekdayShortMon() string { return In(i18n.Locale()).WeekdayShortMon() }
+func AvatarOff() string { return In(i18n.Locale()).AvatarOff() }
 
-// WeekdayShortMon says "一"
+// AvatarOff says "未配置头像（avatars: off）"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortMon() string {
-	return Catalog.Format(msgs.locale, "weekday_short_mon", nil)
+func (msgs Messages) AvatarOff() string {
+	return Catalog.Format(msgs.locale, "avatar_off", nil)
 }
 
-// WeekdayShortTue says "二"
+// AvatarDownloadFailed says "头像下载失败：{err}"
 // in the language the app shows.
-func WeekdayShortTue() string { return In(i18n.Locale()).WeekdayShortTue() }
+func AvatarDownloadFailed(err string) string { return In(i18n.Locale()).AvatarDownloadFailed(err) }
 
-// WeekdayShortTue says "二"
+// AvatarDownloadFailed says "头像下载失败：{err}"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortTue() string {
-	return Catalog.Format(msgs.locale, "weekday_short_tue", nil)
+func (msgs Messages) AvatarDownloadFailed(err string) string {
+	return Catalog.Format(msgs.locale, "avatar_download_failed", map[string]any{"err": err})
 }
 
-// WeekdayShortWed says "三"
+// AvatarEmpty says "头像下载失败：内容为空"
 // in the language the app shows.
-func WeekdayShortWed() string { return In(i18n.Locale()).WeekdayShortWed() }
+func AvatarEmpty() string { return In(i18n.Locale()).AvatarEmpty() }
 
-// WeekdayShortWed says "三"
+// AvatarEmpty says "头像下载失败：内容为空"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortWed() string {
-	return Catalog.Format(msgs.locale, "weekday_short_wed", nil)
+func (msgs Messages) AvatarEmpty() string {
+	return Catalog.Format(msgs.locale, "avatar_empty", nil)
 }
 
-// WeekdayShortThu says "四"
+// AvatarDecodeFailed says "头像无法解码：{err}"
 // in the language the app shows.
-func WeekdayShortThu() string { return In(i18n.Locale()).WeekdayShortThu() }
+func AvatarDecodeFailed(err string) string { return In(i18n.Locale()).AvatarDecodeFailed(err) }
 
-// WeekdayShortThu says "四"
+// AvatarDecodeFailed says "头像无法解码：{err}"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortThu() string {
-	return Catalog.Format(msgs.locale, "weekday_short_thu", nil)
+func (msgs Messages) AvatarDecodeFailed(err string) string {
+	return Catalog.Format(msgs.locale, "avatar_decode_failed", map[string]any{"err": err})
 }
 
-// WeekdayShortFri says "五"
+// AvatarAllUnreachable says "头像来源都连不上"
 // in the language the app shows.
-func WeekdayShortFri() string { return In(i18n.Locale()).WeekdayShortFri() }
+func AvatarAllUnreachable() string { return In(i18n.Locale()).AvatarAllUnreachable() }
 
-// WeekdayShortFri says "五"
+// AvatarAllUnreachable says "头像来源都连不上"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortFri() string {
-	return Catalog.Format(msgs.locale, "weekday_short_fri", nil)
+func (msgs Messages) AvatarAllUnreachable() string {
+	return Catalog.Format(msgs.locale, "avatar_all_unreachable", nil)
 }
 
-// WeekdayShortSat says "六"
+// AvatarLookupFailed says "头像查询失败：{err}"
 // in the language the app shows.
-func WeekdayShortSat() string { return In(i18n.Locale()).WeekdayShortSat() }
+func AvatarLookupFailed(err string) string { return In(i18n.Locale()).AvatarLookupFailed(err) }
 
-// WeekdayShortSat says "六"
+// AvatarLookupFailed says "头像查询失败：{err}"
 // in the language of msgs.
-func (msgs Messages) WeekdayShortSat() string {
-	return Catalog.Format(msgs.locale, "weekday_short_sat", nil)
+func (msgs Messages) AvatarLookupFailed(err string) string {
+	return Catalog.Format(msgs.locale, "avatar_lookup_failed", map[string]any{"err": err})
 }
 
-// WeekdayLongSun says "周日"
+// AvatarLookupParseFailed says "头像查询结果无法读取：{err}"
 // in the language the app shows.
-func WeekdayLongSun() string { return In(i18n.Locale()).WeekdayLongSun() }
-
-// WeekdayLongSun says "周日"
-// in the language of msgs.
-func (msgs Messages) WeekdayLongSun() string {
-	return Catalog.Format(msgs.locale, "weekday_long_sun", nil)
+func AvatarLookupParseFailed(err string) string {
+	return In(i18n.Locale()).AvatarLookupParseFailed(err)
 }
 
-// WeekdayLongMon says "周一"
-// in the language the app shows.
-func WeekdayLongMon() string { return In(i18n.Locale()).WeekdayLongMon() }
-
-// WeekdayLongMon says "周一"
+// AvatarLookupParseFailed says "头像查询结果无法读取：{err}"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongMon() string {
-	return Catalog.Format(msgs.locale, "weekday_long_mon", nil)
+func (msgs Messages) AvatarLookupParseFailed(err string) string {
+	return Catalog.Format(msgs.locale, "avatar_lookup_parse_failed", map[string]any{"err": err})
 }
 
-// WeekdayLongTue says "周二"
+// AvatarNotFound says "{provider} 上没有找到同名艺人"
 // in the language the app shows.
-func WeekdayLongTue() string { return In(i18n.Locale()).WeekdayLongTue() }
+func AvatarNotFound(provider string) string { return In(i18n.Locale()).AvatarNotFound(provider) }
 
-// WeekdayLongTue says "周二"
+// AvatarNotFound says "{provider} 上没有找到同名艺人"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongTue() string {
-	return Catalog.Format(msgs.locale, "weekday_long_tue", nil)
+func (msgs Messages) AvatarNotFound(provider string) string {
+	return Catalog.Format(msgs.locale, "avatar_not_found", map[string]any{"provider": provider})
 }
 
-// WeekdayLongWed says "周三"
+// AvatarProviderQq says "QQ 音乐"
 // in the language the app shows.
-func WeekdayLongWed() string { return In(i18n.Locale()).WeekdayLongWed() }
+func AvatarProviderQq() string { return In(i18n.Locale()).AvatarProviderQq() }
 
-// WeekdayLongWed says "周三"
+// AvatarProviderQq says "QQ 音乐"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongWed() string {
-	return Catalog.Format(msgs.locale, "weekday_long_wed", nil)
+func (msgs Messages) AvatarProviderQq() string {
+	return Catalog.Format(msgs.locale, "avatar_provider_qq", nil)
 }
 
-// WeekdayLongThu says "周四"
+// CacheKindMain says "缓存"
 // in the language the app shows.
-func WeekdayLongThu() string { return In(i18n.Locale()).WeekdayLongThu() }
+func CacheKindMain() string { return In(i18n.Locale()).CacheKindMain() }
 
-// WeekdayLongThu says "周四"
+// CacheKindMain says "缓存"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongThu() string {
-	return Catalog.Format(msgs.locale, "weekday_long_thu", nil)
+func (msgs Messages) CacheKindMain() string {
+	return Catalog.Format(msgs.locale, "cache_kind_main", nil)
 }
 
-// WeekdayLongFri says "周五"
+// CacheKindAvatars says "头像缓存"
 // in the language the app shows.
-func WeekdayLongFri() string { return In(i18n.Locale()).WeekdayLongFri() }
+func CacheKindAvatars() string { return In(i18n.Locale()).CacheKindAvatars() }
 
-// WeekdayLongFri says "周五"
+// CacheKindAvatars says "头像缓存"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongFri() string {
-	return Catalog.Format(msgs.locale, "weekday_long_fri", nil)
+func (msgs Messages) CacheKindAvatars() string {
+	return Catalog.Format(msgs.locale, "cache_kind_avatars", nil)
 }
 
-// WeekdayLongSat says "周六"
+// CacheKindBrands says "官网视觉缓存"
 // in the language the app shows.
-func WeekdayLongSat() string { return In(i18n.Locale()).WeekdayLongSat() }
+func CacheKindBrands() string { return In(i18n.Locale()).CacheKindBrands() }
 
-// WeekdayLongSat says "周六"
+// CacheKindBrands says "官网视觉缓存"
 // in the language of msgs.
-func (msgs Messages) WeekdayLongSat() string {
-	return Catalog.Format(msgs.locale, "weekday_long_sat", nil)
+func (msgs Messages) CacheKindBrands() string {
+	return Catalog.Format(msgs.locale, "cache_kind_brands", nil)
 }
 
-// DateRange says "{from} – {to}"
+// CacheKindWallArt says "音乐墙图片缓存"
 // in the language the app shows.
-func DateRange(from string, to string) string { return In(i18n.Locale()).DateRange(from, to) }
+func CacheKindWallArt() string { return In(i18n.Locale()).CacheKindWallArt() }
 
-// DateRange says "{from} – {to}"
+// CacheKindWallArt says "音乐墙图片缓存"
 // in the language of msgs.
-func (msgs Messages) DateRange(from string, to string) string {
-	return Catalog.Format(msgs.locale, "date_range", map[string]any{"from": from, "to": to})
+func (msgs Messages) CacheKindWallArt() string {
+	return Catalog.Format(msgs.locale, "cache_kind_wall_art", nil)
+}
+
+// CacheVersionUnsupported says "{kind}版本为 {got}，当前只支持 {want}，已忽略"
+// in the language the app shows.
+func CacheVersionUnsupported(kind string, got int, want int) string {
+	return In(i18n.Locale()).CacheVersionUnsupported(kind, got, want)
+}
+
+// CacheVersionUnsupported says "{kind}版本为 {got}，当前只支持 {want}，已忽略"
+// in the language of msgs.
+func (msgs Messages) CacheVersionUnsupported(kind string, got int, want int) string {
+	return Catalog.Format(msgs.locale, "cache_version_unsupported", map[string]any{"kind": kind, "got": got, "want": want})
+}
+
+// CacheReadFailed says "读取{kind} {path}"
+// in the language the app shows.
+func CacheReadFailed(kind string, path string) string {
+	return In(i18n.Locale()).CacheReadFailed(kind, path)
+}
+
+// CacheReadFailed says "读取{kind} {path}"
+// in the language of msgs.
+func (msgs Messages) CacheReadFailed(kind string, path string) string {
+	return Catalog.Format(msgs.locale, "cache_read_failed", map[string]any{"kind": kind, "path": path})
+}
+
+// CacheCorruptMoveFailed says "{kind}损坏（未能移到 {path}：{err}）"
+// in the language the app shows.
+func CacheCorruptMoveFailed(kind string, path string, err string) string {
+	return In(i18n.Locale()).CacheCorruptMoveFailed(kind, path, err)
+}
+
+// CacheCorruptMoveFailed says "{kind}损坏（未能移到 {path}：{err}）"
+// in the language of msgs.
+func (msgs Messages) CacheCorruptMoveFailed(kind string, path string, err string) string {
+	return Catalog.Format(msgs.locale, "cache_corrupt_move_failed", map[string]any{"kind": kind, "path": path, "err": err})
+}
+
+// CacheCorruptMoved says "{kind}损坏（已移到 {path}）"
+// in the language the app shows.
+func CacheCorruptMoved(kind string, path string) string {
+	return In(i18n.Locale()).CacheCorruptMoved(kind, path)
+}
+
+// CacheCorruptMoved says "{kind}损坏（已移到 {path}）"
+// in the language of msgs.
+func (msgs Messages) CacheCorruptMoved(kind string, path string) string {
+	return Catalog.Format(msgs.locale, "cache_corrupt_moved", map[string]any{"kind": kind, "path": path})
+}
+
+// CacheEncodeFailed says "编码{kind}"
+// in the language the app shows.
+func CacheEncodeFailed(kind string) string { return In(i18n.Locale()).CacheEncodeFailed(kind) }
+
+// CacheEncodeFailed says "编码{kind}"
+// in the language of msgs.
+func (msgs Messages) CacheEncodeFailed(kind string) string {
+	return Catalog.Format(msgs.locale, "cache_encode_failed", map[string]any{"kind": kind})
+}
+
+// CacheWriteFailed says "写入{kind} {path}"
+// in the language the app shows.
+func CacheWriteFailed(kind string, path string) string {
+	return In(i18n.Locale()).CacheWriteFailed(kind, path)
+}
+
+// CacheWriteFailed says "写入{kind} {path}"
+// in the language of msgs.
+func (msgs Messages) CacheWriteFailed(kind string, path string) string {
+	return Catalog.Format(msgs.locale, "cache_write_failed", map[string]any{"kind": kind, "path": path})
+}
+
+// SettingsVersion says "版本"
+// in the language the app shows.
+func SettingsVersion() string { return In(i18n.Locale()).SettingsVersion() }
+
+// SettingsVersion says "版本"
+// in the language of msgs.
+func (msgs Messages) SettingsVersion() string {
+	return Catalog.Format(msgs.locale, "settings_version", nil)
+}
+
+// SettingsTimezone says "时区"
+// in the language the app shows.
+func SettingsTimezone() string { return In(i18n.Locale()).SettingsTimezone() }
+
+// SettingsTimezone says "时区"
+// in the language of msgs.
+func (msgs Messages) SettingsTimezone() string {
+	return Catalog.Format(msgs.locale, "settings_timezone", nil)
+}
+
+// SettingsTimezoneValue says "日本标准时间"
+// in the language the app shows.
+func SettingsTimezoneValue() string { return In(i18n.Locale()).SettingsTimezoneValue() }
+
+// SettingsTimezoneValue says "日本标准时间"
+// in the language of msgs.
+func (msgs Messages) SettingsTimezoneValue() string {
+	return Catalog.Format(msgs.locale, "settings_timezone_value", nil)
+}
+
+// SettingsWeekStart says "每周起始日"
+// in the language the app shows.
+func SettingsWeekStart() string { return In(i18n.Locale()).SettingsWeekStart() }
+
+// SettingsWeekStart says "每周起始日"
+// in the language of msgs.
+func (msgs Messages) SettingsWeekStart() string {
+	return Catalog.Format(msgs.locale, "settings_week_start", nil)
+}
+
+// SettingsAppIcon says "应用图标"
+// in the language the app shows.
+func SettingsAppIcon() string { return In(i18n.Locale()).SettingsAppIcon() }
+
+// SettingsAppIcon says "应用图标"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIcon() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon", nil)
+}
+
+// SettingsAppIconDefault says "眨眼（默认）"
+// in the language the app shows.
+func SettingsAppIconDefault() string { return In(i18n.Locale()).SettingsAppIconDefault() }
+
+// SettingsAppIconDefault says "眨眼（默认）"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIconDefault() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon_default", nil)
+}
+
+// SettingsAppIconChorus says "合唱"
+// in the language the app shows.
+func SettingsAppIconChorus() string { return In(i18n.Locale()).SettingsAppIconChorus() }
+
+// SettingsAppIconChorus says "合唱"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIconChorus() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon_chorus", nil)
+}
+
+// SettingsAppIconTicket says "票根"
+// in the language the app shows.
+func SettingsAppIconTicket() string { return In(i18n.Locale()).SettingsAppIconTicket() }
+
+// SettingsAppIconTicket says "票根"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIconTicket() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon_ticket", nil)
+}
+
+// SettingsAppIconShowday says "演出日"
+// in the language the app shows.
+func SettingsAppIconShowday() string { return In(i18n.Locale()).SettingsAppIconShowday() }
+
+// SettingsAppIconShowday says "演出日"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIconShowday() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon_showday", nil)
+}
+
+// SettingsAppIconFailed says "图标仅在本次运行中生效，无法保存到系统"
+// in the language the app shows.
+func SettingsAppIconFailed() string { return In(i18n.Locale()).SettingsAppIconFailed() }
+
+// SettingsAppIconFailed says "图标仅在本次运行中生效，无法保存到系统"
+// in the language of msgs.
+func (msgs Messages) SettingsAppIconFailed() string {
+	return Catalog.Format(msgs.locale, "settings_app_icon_failed", nil)
+}
+
+// SettingsInstallLocation says "安装位置"
+// in the language the app shows.
+func SettingsInstallLocation() string { return In(i18n.Locale()).SettingsInstallLocation() }
+
+// SettingsInstallLocation says "安装位置"
+// in the language of msgs.
+func (msgs Messages) SettingsInstallLocation() string {
+	return Catalog.Format(msgs.locale, "settings_install_location", nil)
+}
+
+// SettingsDataFolder says "数据根目录"
+// in the language the app shows.
+func SettingsDataFolder() string { return In(i18n.Locale()).SettingsDataFolder() }
+
+// SettingsDataFolder says "数据根目录"
+// in the language of msgs.
+func (msgs Messages) SettingsDataFolder() string {
+	return Catalog.Format(msgs.locale, "settings_data_folder", nil)
+}
+
+// SettingsConfigFile says "配置文件"
+// in the language the app shows.
+func SettingsConfigFile() string { return In(i18n.Locale()).SettingsConfigFile() }
+
+// SettingsConfigFile says "配置文件"
+// in the language of msgs.
+func (msgs Messages) SettingsConfigFile() string {
+	return Catalog.Format(msgs.locale, "settings_config_file", nil)
+}
+
+// SettingsMapData says "地图数据"
+// in the language the app shows.
+func SettingsMapData() string { return In(i18n.Locale()).SettingsMapData() }
+
+// SettingsMapData says "地图数据"
+// in the language of msgs.
+func (msgs Messages) SettingsMapData() string {
+	return Catalog.Format(msgs.locale, "settings_map_data", nil)
+}
+
+// SettingsDataStorage says "日程缓存"
+// in the language the app shows.
+func SettingsDataStorage() string { return In(i18n.Locale()).SettingsDataStorage() }
+
+// SettingsDataStorage says "日程缓存"
+// in the language of msgs.
+func (msgs Messages) SettingsDataStorage() string {
+	return Catalog.Format(msgs.locale, "settings_data_storage", nil)
+}
+
+// SettingsAvatarCache says "头像缓存"
+// in the language the app shows.
+func SettingsAvatarCache() string { return In(i18n.Locale()).SettingsAvatarCache() }
+
+// SettingsAvatarCache says "头像缓存"
+// in the language of msgs.
+func (msgs Messages) SettingsAvatarCache() string {
+	return Catalog.Format(msgs.locale, "settings_avatar_cache", nil)
+}
+
+// SettingsImageCache says "图片缓存"
+// in the language the app shows.
+func SettingsImageCache() string { return In(i18n.Locale()).SettingsImageCache() }
+
+// SettingsImageCache says "图片缓存"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCache() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache", nil)
+}
+
+// SettingsImageCacheUsage says "磁盘占用"
+// in the language the app shows.
+func SettingsImageCacheUsage() string { return In(i18n.Locale()).SettingsImageCacheUsage() }
+
+// SettingsImageCacheUsage says "磁盘占用"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheUsage() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_usage", nil)
+}
+
+// SettingsImageCacheBrands says "官网视觉"
+// in the language the app shows.
+func SettingsImageCacheBrands() string { return In(i18n.Locale()).SettingsImageCacheBrands() }
+
+// SettingsImageCacheBrands says "官网视觉"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheBrands() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_brands", nil)
+}
+
+// SettingsImageCacheWall says "音乐墙"
+// in the language the app shows.
+func SettingsImageCacheWall() string { return In(i18n.Locale()).SettingsImageCacheWall() }
+
+// SettingsImageCacheWall says "音乐墙"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheWall() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_wall", nil)
+}
+
+// SettingsImageCacheReading says "正在计算…"
+// in the language the app shows.
+func SettingsImageCacheReading() string { return In(i18n.Locale()).SettingsImageCacheReading() }
+
+// SettingsImageCacheReading says "正在计算…"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheReading() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_reading", nil)
+}
+
+// SettingsImageCacheUnavailable says "无法获取磁盘占用"
+// in the language the app shows.
+func SettingsImageCacheUnavailable() string { return In(i18n.Locale()).SettingsImageCacheUnavailable() }
+
+// SettingsImageCacheUnavailable says "无法获取磁盘占用"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheUnavailable() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_unavailable", nil)
+}
+
+// SettingsImageCacheClear says "清理缓存"
+// in the language the app shows.
+func SettingsImageCacheClear() string { return In(i18n.Locale()).SettingsImageCacheClear() }
+
+// SettingsImageCacheClear says "清理缓存"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheClear() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_clear", nil)
+}
+
+// SettingsImageCacheConfirm says "确认清理"
+// in the language the app shows.
+func SettingsImageCacheConfirm() string { return In(i18n.Locale()).SettingsImageCacheConfirm() }
+
+// SettingsImageCacheConfirm says "确认清理"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheConfirm() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_confirm", nil)
+}
+
+// SettingsImageCacheExplanation says "清理后图片会暂时隐藏，日程和设置会保留。重启后会按设置重新下载图片。"
+// in the language the app shows.
+func SettingsImageCacheExplanation() string { return In(i18n.Locale()).SettingsImageCacheExplanation() }
+
+// SettingsImageCacheExplanation says "清理后图片会暂时隐藏，日程和设置会保留。重启后会按设置重新下载图片。"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheExplanation() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_explanation", nil)
+}
+
+// SettingsImageCacheClearing says "正在清理…"
+// in the language the app shows.
+func SettingsImageCacheClearing() string { return In(i18n.Locale()).SettingsImageCacheClearing() }
+
+// SettingsImageCacheClearing says "正在清理…"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheClearing() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_clearing", nil)
+}
+
+// SettingsImageCacheCleared says "图片缓存已清理，重启后会按设置重新下载图片。"
+// in the language the app shows.
+func SettingsImageCacheCleared() string { return In(i18n.Locale()).SettingsImageCacheCleared() }
+
+// SettingsImageCacheCleared says "图片缓存已清理，重启后会按设置重新下载图片。"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheCleared() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_cleared", nil)
+}
+
+// SettingsImageCacheFailed says "未能清理全部图片缓存，请检查数据目录的访问权限。"
+// in the language the app shows.
+func SettingsImageCacheFailed() string { return In(i18n.Locale()).SettingsImageCacheFailed() }
+
+// SettingsImageCacheFailed says "未能清理全部图片缓存，请检查数据目录的访问权限。"
+// in the language of msgs.
+func (msgs Messages) SettingsImageCacheFailed() string {
+	return Catalog.Format(msgs.locale, "settings_image_cache_failed", nil)
+}
+
+// SettingsMenuBarLabel says "菜单栏"
+// in the language the app shows.
+func SettingsMenuBarLabel() string { return In(i18n.Locale()).SettingsMenuBarLabel() }
+
+// SettingsMenuBarLabel says "菜单栏"
+// in the language of msgs.
+func (msgs Messages) SettingsMenuBarLabel() string {
+	return Catalog.Format(msgs.locale, "settings_menu_bar_label", nil)
+}
+
+// SettingsTrayLabel says "系统托盘"
+// in the language the app shows.
+func SettingsTrayLabel() string { return In(i18n.Locale()).SettingsTrayLabel() }
+
+// SettingsTrayLabel says "系统托盘"
+// in the language of msgs.
+func (msgs Messages) SettingsTrayLabel() string {
+	return Catalog.Format(msgs.locale, "settings_tray_label", nil)
+}
+
+// SettingsMenuBarValue says "关闭窗口后继续同步，按 {shortcut} 退出"
+// in the language the app shows.
+func SettingsMenuBarValue(shortcut string) string {
+	return In(i18n.Locale()).SettingsMenuBarValue(shortcut)
+}
+
+// SettingsMenuBarValue says "关闭窗口后继续同步，按 {shortcut} 退出"
+// in the language of msgs.
+func (msgs Messages) SettingsMenuBarValue(shortcut string) string {
+	return Catalog.Format(msgs.locale, "settings_menu_bar_value", map[string]any{"shortcut": shortcut})
+}
+
+// SettingsTrayValue says "关闭窗口后继续同步，可从系统托盘退出"
+// in the language the app shows.
+func SettingsTrayValue() string { return In(i18n.Locale()).SettingsTrayValue() }
+
+// SettingsTrayValue says "关闭窗口后继续同步，可从系统托盘退出"
+// in the language of msgs.
+func (msgs Messages) SettingsTrayValue() string {
+	return Catalog.Format(msgs.locale, "settings_tray_value", nil)
+}
+
+// SettingsDeadlines says "截止提醒"
+// in the language the app shows.
+func SettingsDeadlines() string { return In(i18n.Locale()).SettingsDeadlines() }
+
+// SettingsDeadlines says "截止提醒"
+// in the language of msgs.
+func (msgs Messages) SettingsDeadlines() string {
+	return Catalog.Format(msgs.locale, "settings_deadlines", nil)
+}
+
+// SettingsDeadlinesValue says "截止前 {days} 天"
+// in the language the app shows.
+func SettingsDeadlinesValue(days int) string { return In(i18n.Locale()).SettingsDeadlinesValue(days) }
+
+// SettingsDeadlinesValue says "截止前 {days} 天"
+// in the language of msgs.
+func (msgs Messages) SettingsDeadlinesValue(days int) string {
+	return Catalog.Format(msgs.locale, "settings_deadlines_value", map[string]any{"days": days})
+}
+
+// SettingsDeadlinesOff says "关闭"
+// in the language the app shows.
+func SettingsDeadlinesOff() string { return In(i18n.Locale()).SettingsDeadlinesOff() }
+
+// SettingsDeadlinesOff says "关闭"
+// in the language of msgs.
+func (msgs Messages) SettingsDeadlinesOff() string {
+	return Catalog.Format(msgs.locale, "settings_deadlines_off", nil)
+}
+
+// SettingsDeadlinesUnavailable says "未获通知权限或应用未打包"
+// in the language the app shows.
+func SettingsDeadlinesUnavailable() string { return In(i18n.Locale()).SettingsDeadlinesUnavailable() }
+
+// SettingsDeadlinesUnavailable says "未获通知权限或应用未打包"
+// in the language of msgs.
+func (msgs Messages) SettingsDeadlinesUnavailable() string {
+	return Catalog.Format(msgs.locale, "settings_deadlines_unavailable", nil)
+}
+
+// SettingsDefaultAvatar says "默认头像"
+// in the language the app shows.
+func SettingsDefaultAvatar() string { return In(i18n.Locale()).SettingsDefaultAvatar() }
+
+// SettingsDefaultAvatar says "默认头像"
+// in the language of msgs.
+func (msgs Messages) SettingsDefaultAvatar() string {
+	return Catalog.Format(msgs.locale, "settings_default_avatar", nil)
+}
+
+// SettingsDefaultAvatarValue says "主题色插画"
+// in the language the app shows.
+func SettingsDefaultAvatarValue() string { return In(i18n.Locale()).SettingsDefaultAvatarValue() }
+
+// SettingsDefaultAvatarValue says "主题色插画"
+// in the language of msgs.
+func (msgs Messages) SettingsDefaultAvatarValue() string {
+	return Catalog.Format(msgs.locale, "settings_default_avatar_value", nil)
+}
+
+// SettingsAvatars says "艺人头像"
+// in the language the app shows.
+func SettingsAvatars() string { return In(i18n.Locale()).SettingsAvatars() }
+
+// SettingsAvatars says "艺人头像"
+// in the language of msgs.
+func (msgs Messages) SettingsAvatars() string {
+	return Catalog.Format(msgs.locale, "settings_avatars", nil)
+}
+
+// SettingsAvatarsValue says "Deezer → QQ 音乐 → iTunes"
+// in the language the app shows.
+func SettingsAvatarsValue() string { return In(i18n.Locale()).SettingsAvatarsValue() }
+
+// SettingsAvatarsValue says "Deezer → QQ 音乐 → iTunes"
+// in the language of msgs.
+func (msgs Messages) SettingsAvatarsValue() string {
+	return Catalog.Format(msgs.locale, "settings_avatars_value", nil)
+}
+
+// SettingsAvatarsOff says "关闭，仅使用 `sources.yaml` 的 `avatar_url` 和 `color`"
+// in the language the app shows.
+func SettingsAvatarsOff() string { return In(i18n.Locale()).SettingsAvatarsOff() }
+
+// SettingsAvatarsOff says "关闭，仅使用 `sources.yaml` 的 `avatar_url` 和 `color`"
+// in the language of msgs.
+func (msgs Messages) SettingsAvatarsOff() string {
+	return Catalog.Format(msgs.locale, "settings_avatars_off", nil)
+}
+
+// SettingsThemeColor says "艺人主题色"
+// in the language the app shows.
+func SettingsThemeColor() string { return In(i18n.Locale()).SettingsThemeColor() }
+
+// SettingsThemeColor says "艺人主题色"
+// in the language of msgs.
+func (msgs Messages) SettingsThemeColor() string {
+	return Catalog.Format(msgs.locale, "settings_theme_color", nil)
+}
+
+// SettingsThemeColorValue says "取自头像或 `sources.yaml`"
+// in the language the app shows.
+func SettingsThemeColorValue() string { return In(i18n.Locale()).SettingsThemeColorValue() }
+
+// SettingsThemeColorValue says "取自头像或 `sources.yaml`"
+// in the language of msgs.
+func (msgs Messages) SettingsThemeColorValue() string {
+	return Catalog.Format(msgs.locale, "settings_theme_color_value", nil)
+}
+
+// SettingsPins says "艺人置顶"
+// in the language the app shows.
+func SettingsPins() string { return In(i18n.Locale()).SettingsPins() }
+
+// SettingsPins says "艺人置顶"
+// in the language of msgs.
+func (msgs Messages) SettingsPins() string {
+	return Catalog.Format(msgs.locale, "settings_pins", nil)
+}
+
+// SettingsGroupGeneral says "通用"
+// in the language the app shows.
+func SettingsGroupGeneral() string { return In(i18n.Locale()).SettingsGroupGeneral() }
+
+// SettingsGroupGeneral says "通用"
+// in the language of msgs.
+func (msgs Messages) SettingsGroupGeneral() string {
+	return Catalog.Format(msgs.locale, "settings_group_general", nil)
+}
+
+// SettingsGroupData says "数据同步"
+// in the language the app shows.
+func SettingsGroupData() string { return In(i18n.Locale()).SettingsGroupData() }
+
+// SettingsGroupData says "数据同步"
+// in the language of msgs.
+func (msgs Messages) SettingsGroupData() string {
+	return Catalog.Format(msgs.locale, "settings_group_data", nil)
+}
+
+// SettingsCategoriesLabel says "设置分类"
+// in the language the app shows.
+func SettingsCategoriesLabel() string { return In(i18n.Locale()).SettingsCategoriesLabel() }
+
+// SettingsCategoriesLabel says "设置分类"
+// in the language of msgs.
+func (msgs Messages) SettingsCategoriesLabel() string {
+	return Catalog.Format(msgs.locale, "settings_categories_label", nil)
+}
+
+// SettingsGroupAppearance says "外观"
+// in the language the app shows.
+func SettingsGroupAppearance() string { return In(i18n.Locale()).SettingsGroupAppearance() }
+
+// SettingsGroupAppearance says "外观"
+// in the language of msgs.
+func (msgs Messages) SettingsGroupAppearance() string {
+	return Catalog.Format(msgs.locale, "settings_group_appearance", nil)
+}
+
+// SettingsTabArtists says "艺人展示"
+// in the language the app shows.
+func SettingsTabArtists() string { return In(i18n.Locale()).SettingsTabArtists() }
+
+// SettingsTabArtists says "艺人展示"
+// in the language of msgs.
+func (msgs Messages) SettingsTabArtists() string {
+	return Catalog.Format(msgs.locale, "settings_tab_artists", nil)
+}
+
+// SettingsGroupShortcuts says "快捷键"
+// in the language the app shows.
+func SettingsGroupShortcuts() string { return In(i18n.Locale()).SettingsGroupShortcuts() }
+
+// SettingsGroupShortcuts says "快捷键"
+// in the language of msgs.
+func (msgs Messages) SettingsGroupShortcuts() string {
+	return Catalog.Format(msgs.locale, "settings_group_shortcuts", nil)
+}
+
+// SettingsSectionCalendar says "语言与日历"
+// in the language the app shows.
+func SettingsSectionCalendar() string { return In(i18n.Locale()).SettingsSectionCalendar() }
+
+// SettingsSectionCalendar says "语言与日历"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionCalendar() string {
+	return Catalog.Format(msgs.locale, "settings_section_calendar", nil)
+}
+
+// SettingsSectionSystem says "应用"
+// in the language the app shows.
+func SettingsSectionSystem() string { return In(i18n.Locale()).SettingsSectionSystem() }
+
+// SettingsSectionSystem says "应用"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionSystem() string {
+	return Catalog.Format(msgs.locale, "settings_section_system", nil)
+}
+
+// SettingsSectionMaterial says "界面材质"
+// in the language the app shows.
+func SettingsSectionMaterial() string { return In(i18n.Locale()).SettingsSectionMaterial() }
+
+// SettingsSectionMaterial says "界面材质"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionMaterial() string {
+	return Catalog.Format(msgs.locale, "settings_section_material", nil)
+}
+
+// SettingsSectionStorage says "配置与缓存"
+// in the language the app shows.
+func SettingsSectionStorage() string { return In(i18n.Locale()).SettingsSectionStorage() }
+
+// SettingsSectionStorage says "配置与缓存"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionStorage() string {
+	return Catalog.Format(msgs.locale, "settings_section_storage", nil)
+}
+
+// SettingsSectionShortcutsNav says "导航与视图"
+// in the language the app shows.
+func SettingsSectionShortcutsNav() string { return In(i18n.Locale()).SettingsSectionShortcutsNav() }
+
+// SettingsSectionShortcutsNav says "导航与视图"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionShortcutsNav() string {
+	return Catalog.Format(msgs.locale, "settings_section_shortcuts_nav", nil)
+}
+
+// SettingsSectionShortcutsApp says "应用快捷键"
+// in the language the app shows.
+func SettingsSectionShortcutsApp() string { return In(i18n.Locale()).SettingsSectionShortcutsApp() }
+
+// SettingsSectionShortcutsApp says "应用快捷键"
+// in the language of msgs.
+func (msgs Messages) SettingsSectionShortcutsApp() string {
+	return Catalog.Format(msgs.locale, "settings_section_shortcuts_app", nil)
+}
+
+// SettingsMaterialLabel says "风格"
+// in the language the app shows.
+func SettingsMaterialLabel() string { return In(i18n.Locale()).SettingsMaterialLabel() }
+
+// SettingsMaterialLabel says "风格"
+// in the language of msgs.
+func (msgs Messages) SettingsMaterialLabel() string {
+	return Catalog.Format(msgs.locale, "settings_material_label", nil)
+}
+
+// SettingsMaterialNative says "原生玻璃"
+// in the language the app shows.
+func SettingsMaterialNative() string { return In(i18n.Locale()).SettingsMaterialNative() }
+
+// SettingsMaterialNative says "原生玻璃"
+// in the language of msgs.
+func (msgs Messages) SettingsMaterialNative() string {
+	return Catalog.Format(msgs.locale, "settings_material_native", nil)
+}
+
+// SettingsMaterialFallback says "模拟玻璃"
+// in the language the app shows.
+func SettingsMaterialFallback() string { return In(i18n.Locale()).SettingsMaterialFallback() }
+
+// SettingsMaterialFallback says "模拟玻璃"
+// in the language of msgs.
+func (msgs Messages) SettingsMaterialFallback() string {
+	return Catalog.Format(msgs.locale, "settings_material_fallback", nil)
+}
+
+// SettingsMaterialReduced says "已降低透明度"
+// in the language the app shows.
+func SettingsMaterialReduced() string { return In(i18n.Locale()).SettingsMaterialReduced() }
+
+// SettingsMaterialReduced says "已降低透明度"
+// in the language of msgs.
+func (msgs Messages) SettingsMaterialReduced() string {
+	return Catalog.Format(msgs.locale, "settings_material_reduced", nil)
+}
+
+// SettingsMaterialSolid says "不透明"
+// in the language the app shows.
+func SettingsMaterialSolid() string { return In(i18n.Locale()).SettingsMaterialSolid() }
+
+// SettingsMaterialSolid says "不透明"
+// in the language of msgs.
+func (msgs Messages) SettingsMaterialSolid() string {
+	return Catalog.Format(msgs.locale, "settings_material_solid", nil)
+}
+
+// SettingsCopyPath says "复制路径"
+// in the language the app shows.
+func SettingsCopyPath() string { return In(i18n.Locale()).SettingsCopyPath() }
+
+// SettingsCopyPath says "复制路径"
+// in the language of msgs.
+func (msgs Messages) SettingsCopyPath() string {
+	return Catalog.Format(msgs.locale, "settings_copy_path", nil)
+}
+
+// SettingsShortcutSidebar says "展开 / 收起侧边栏"
+// in the language the app shows.
+func SettingsShortcutSidebar() string { return In(i18n.Locale()).SettingsShortcutSidebar() }
+
+// SettingsShortcutSidebar says "展开 / 收起侧边栏"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutSidebar() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_sidebar", nil)
+}
+
+// SettingsShortcutInspector says "打开 / 关闭详情"
+// in the language the app shows.
+func SettingsShortcutInspector() string { return In(i18n.Locale()).SettingsShortcutInspector() }
+
+// SettingsShortcutInspector says "打开 / 关闭详情"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutInspector() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_inspector", nil)
+}
+
+// SettingsShortcutToday says "跳回今天"
+// in the language the app shows.
+func SettingsShortcutToday() string { return In(i18n.Locale()).SettingsShortcutToday() }
+
+// SettingsShortcutToday says "跳回今天"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutToday() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_today", nil)
+}
+
+// SettingsShortcutStep says "上一时段 / 下一时段"
+// in the language the app shows.
+func SettingsShortcutStep() string { return In(i18n.Locale()).SettingsShortcutStep() }
+
+// SettingsShortcutStep says "上一时段 / 下一时段"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutStep() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_step", nil)
+}
+
+// SettingsShortcutViews says "切换月、周、日或列表视图"
+// in the language the app shows.
+func SettingsShortcutViews() string { return In(i18n.Locale()).SettingsShortcutViews() }
+
+// SettingsShortcutViews says "切换月、周、日或列表视图"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutViews() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_views", nil)
+}
+
+// SettingsShortcutSearch says "聚焦搜索框"
+// in the language the app shows.
+func SettingsShortcutSearch() string { return In(i18n.Locale()).SettingsShortcutSearch() }
+
+// SettingsShortcutSearch says "聚焦搜索框"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutSearch() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_search", nil)
+}
+
+// SettingsShortcutSync says "刷新全部数据源"
+// in the language the app shows.
+func SettingsShortcutSync() string { return In(i18n.Locale()).SettingsShortcutSync() }
+
+// SettingsShortcutSync says "刷新全部数据源"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutSync() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_sync", nil)
+}
+
+// SettingsShortcutSettings says "打开设置"
+// in the language the app shows.
+func SettingsShortcutSettings() string { return In(i18n.Locale()).SettingsShortcutSettings() }
+
+// SettingsShortcutSettings says "打开设置"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutSettings() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_settings", nil)
+}
+
+// SettingsShortcutClose says "返回或关闭面板"
+// in the language the app shows.
+func SettingsShortcutClose() string { return In(i18n.Locale()).SettingsShortcutClose() }
+
+// SettingsShortcutClose says "返回或关闭面板"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutClose() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_close", nil)
+}
+
+// SettingsShortcutQuit says "退出应用"
+// in the language the app shows.
+func SettingsShortcutQuit() string { return In(i18n.Locale()).SettingsShortcutQuit() }
+
+// SettingsShortcutQuit says "退出应用"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutQuit() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_quit", nil)
+}
+
+// SettingsShortcutCloseWindow says "隐藏到系统托盘"
+// in the language the app shows.
+func SettingsShortcutCloseWindow() string { return In(i18n.Locale()).SettingsShortcutCloseWindow() }
+
+// SettingsShortcutCloseWindow says "隐藏到系统托盘"
+// in the language of msgs.
+func (msgs Messages) SettingsShortcutCloseWindow() string {
+	return Catalog.Format(msgs.locale, "settings_shortcut_close_window", nil)
+}
+
+// SettingsStatusUnavailable says "不可用"
+// in the language the app shows.
+func SettingsStatusUnavailable() string { return In(i18n.Locale()).SettingsStatusUnavailable() }
+
+// SettingsStatusUnavailable says "不可用"
+// in the language of msgs.
+func (msgs Messages) SettingsStatusUnavailable() string {
+	return Catalog.Format(msgs.locale, "settings_status_unavailable", nil)
+}
+
+// SettingsPrinciples says "数据原则"
+// in the language the app shows.
+func SettingsPrinciples() string { return In(i18n.Locale()).SettingsPrinciples() }
+
+// SettingsPrinciples says "数据原则"
+// in the language of msgs.
+func (msgs Messages) SettingsPrinciples() string {
+	return Catalog.Format(msgs.locale, "settings_principles", nil)
+}
+
+// SettingsPrincipleRobots says "仅读取公开的官方公告或新闻，遵守 `robots.txt`（RFC 9309），同站请求至少间隔 1 秒。"
+// in the language the app shows.
+func SettingsPrincipleRobots() string { return In(i18n.Locale()).SettingsPrincipleRobots() }
+
+// SettingsPrincipleRobots says "仅读取公开的官方公告或新闻，遵守 `robots.txt`（RFC 9309），同站请求至少间隔 1 秒。"
+// in the language of msgs.
+func (msgs Messages) SettingsPrincipleRobots() string {
+	return Catalog.Format(msgs.locale, "settings_principle_robots", nil)
+}
+
+// SettingsPrincipleAvatars says "仅通过公开接口获取头像，可设置 `avatars: off` 关闭。"
+// in the language the app shows.
+func SettingsPrincipleAvatars() string { return In(i18n.Locale()).SettingsPrincipleAvatars() }
+
+// SettingsPrincipleAvatars says "仅通过公开接口获取头像，可设置 `avatars: off` 关闭。"
+// in the language of msgs.
+func (msgs Messages) SettingsPrincipleAvatars() string {
+	return Catalog.Format(msgs.locale, "settings_principle_avatars", nil)
+}
+
+// SettingsPrincipleTba says "时间或场地未公开时显示「未公布」，信息不确定时标为「需确认」。"
+// in the language the app shows.
+func SettingsPrincipleTba() string { return In(i18n.Locale()).SettingsPrincipleTba() }
+
+// SettingsPrincipleTba says "时间或场地未公开时显示「未公布」，信息不确定时标为「需确认」。"
+// in the language of msgs.
+func (msgs Messages) SettingsPrincipleTba() string {
+	return Catalog.Format(msgs.locale, "settings_principle_tba", nil)
+}
+
+// SettingsPrincipleChanges says "延期、中止和截止时间的变化都会记入变更记录。"
+// in the language the app shows.
+func SettingsPrincipleChanges() string { return In(i18n.Locale()).SettingsPrincipleChanges() }
+
+// SettingsPrincipleChanges says "延期、中止和截止时间的变化都会记入变更记录。"
+// in the language of msgs.
+func (msgs Messages) SettingsPrincipleChanges() string {
+	return Catalog.Format(msgs.locale, "settings_principle_changes", nil)
+}
+
+// SettingsPrincipleSources says "每条信息都可追溯到来源公告，可打开原文核对。"
+// in the language the app shows.
+func SettingsPrincipleSources() string { return In(i18n.Locale()).SettingsPrincipleSources() }
+
+// SettingsPrincipleSources says "每条信息都可追溯到来源公告，可打开原文核对。"
+// in the language of msgs.
+func (msgs Messages) SettingsPrincipleSources() string {
+	return Catalog.Format(msgs.locale, "settings_principle_sources", nil)
 }
 
 // SettingsAvatarsItunes says "iTunes 专辑封面"
@@ -4859,82 +4826,1656 @@ func (msgs Messages) SettingsAvatarsItunes() string {
 	return Catalog.Format(msgs.locale, "settings_avatars_itunes", nil)
 }
 
-// SettingsAvatarsQq says "QQ 音乐 → iTunes 封面，依次回退"
+// SettingsAvatarsQq says "QQ 音乐 → iTunes"
 // in the language the app shows.
 func SettingsAvatarsQq() string { return In(i18n.Locale()).SettingsAvatarsQq() }
 
-// SettingsAvatarsQq says "QQ 音乐 → iTunes 封面，依次回退"
+// SettingsAvatarsQq says "QQ 音乐 → iTunes"
 // in the language of msgs.
 func (msgs Messages) SettingsAvatarsQq() string {
 	return Catalog.Format(msgs.locale, "settings_avatars_qq", nil)
 }
 
-// FieldArtist says "艺人"
+// SettingsMaterialModeGlass says "液态玻璃"
 // in the language the app shows.
-func FieldArtist() string { return In(i18n.Locale()).FieldArtist() }
+func SettingsMaterialModeGlass() string { return In(i18n.Locale()).SettingsMaterialModeGlass() }
 
-// FieldArtist says "艺人"
+// SettingsMaterialModeGlass says "液态玻璃"
 // in the language of msgs.
-func (msgs Messages) FieldArtist() string {
-	return Catalog.Format(msgs.locale, "field_artist", nil)
+func (msgs Messages) SettingsMaterialModeGlass() string {
+	return Catalog.Format(msgs.locale, "settings_material_mode_glass", nil)
 }
 
-// FieldNote says "备注"
+// SettingsMaterialModePaper says "暖纸实底"
 // in the language the app shows.
-func FieldNote() string { return In(i18n.Locale()).FieldNote() }
+func SettingsMaterialModePaper() string { return In(i18n.Locale()).SettingsMaterialModePaper() }
 
-// FieldNote says "备注"
+// SettingsMaterialModePaper says "暖纸实底"
 // in the language of msgs.
-func (msgs Messages) FieldNote() string {
-	return Catalog.Format(msgs.locale, "field_note", nil)
+func (msgs Messages) SettingsMaterialModePaper() string {
+	return Catalog.Format(msgs.locale, "settings_material_mode_paper", nil)
 }
 
-// FieldOptional says "可选"
+// SettingsGroupCredits says "致谢"
 // in the language the app shows.
-func FieldOptional() string { return In(i18n.Locale()).FieldOptional() }
+func SettingsGroupCredits() string { return In(i18n.Locale()).SettingsGroupCredits() }
 
-// FieldOptional says "可选"
+// SettingsGroupCredits says "致谢"
 // in the language of msgs.
-func (msgs Messages) FieldOptional() string {
-	return Catalog.Format(msgs.locale, "field_optional", nil)
+func (msgs Messages) SettingsGroupCredits() string {
+	return Catalog.Format(msgs.locale, "settings_group_credits", nil)
 }
 
-// SourceFormHelpWebsite says "填 LIVE / SCHEDULE / NEWS 列表页；不要添加机器翻译或需登录的页面"
+// SettingsCreditArtistInspiration says "艺人页设计灵感"
+// in the language the app shows.
+func SettingsCreditArtistInspiration() string {
+	return In(i18n.Locale()).SettingsCreditArtistInspiration()
+}
+
+// SettingsCreditArtistInspiration says "艺人页设计灵感"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditArtistInspiration() string {
+	return Catalog.Format(msgs.locale, "settings_credit_artist_inspiration", nil)
+}
+
+// SettingsCreditMascot says "角色原型「Uniguri」"
+// in the language the app shows.
+func SettingsCreditMascot() string { return In(i18n.Locale()).SettingsCreditMascot() }
+
+// SettingsCreditMascot says "角色原型「Uniguri」"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditMascot() string {
+	return Catalog.Format(msgs.locale, "settings_credit_mascot", nil)
+}
+
+// SettingsCreditUi says "原生 UI 框架"
+// in the language the app shows.
+func SettingsCreditUi() string { return In(i18n.Locale()).SettingsCreditUi() }
+
+// SettingsCreditUi says "原生 UI 框架"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditUi() string {
+	return Catalog.Format(msgs.locale, "settings_credit_ui", nil)
+}
+
+// SettingsCreditLang says "编程语言"
+// in the language the app shows.
+func SettingsCreditLang() string { return In(i18n.Locale()).SettingsCreditLang() }
+
+// SettingsCreditLang says "编程语言"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditLang() string {
+	return Catalog.Format(msgs.locale, "settings_credit_lang", nil)
+}
+
+// SettingsCreditMotionIcons says "动效图标"
+// in the language the app shows.
+func SettingsCreditMotionIcons() string { return In(i18n.Locale()).SettingsCreditMotionIcons() }
+
+// SettingsCreditMotionIcons says "动效图标"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditMotionIcons() string {
+	return Catalog.Format(msgs.locale, "settings_credit_motion_icons", nil)
+}
+
+// SettingsCreditNavIcons says "导航图标"
+// in the language the app shows.
+func SettingsCreditNavIcons() string { return In(i18n.Locale()).SettingsCreditNavIcons() }
+
+// SettingsCreditNavIcons says "导航图标"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditNavIcons() string {
+	return Catalog.Format(msgs.locale, "settings_credit_nav_icons", nil)
+}
+
+// SettingsCreditBrandFont says "字标字体"
+// in the language the app shows.
+func SettingsCreditBrandFont() string { return In(i18n.Locale()).SettingsCreditBrandFont() }
+
+// SettingsCreditBrandFont says "字标字体"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditBrandFont() string {
+	return Catalog.Format(msgs.locale, "settings_credit_brand_font", nil)
+}
+
+// SettingsCreditMapGeo says "地图轮廓"
+// in the language the app shows.
+func SettingsCreditMapGeo() string { return In(i18n.Locale()).SettingsCreditMapGeo() }
+
+// SettingsCreditMapGeo says "地图轮廓"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditMapGeo() string {
+	return Catalog.Format(msgs.locale, "settings_credit_map_geo", nil)
+}
+
+// SettingsCreditPublicApi says "公开日程接口"
+// in the language the app shows.
+func SettingsCreditPublicApi() string { return In(i18n.Locale()).SettingsCreditPublicApi() }
+
+// SettingsCreditPublicApi says "公开日程接口"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditPublicApi() string {
+	return Catalog.Format(msgs.locale, "settings_credit_public_api", nil)
+}
+
+// SettingsCreditAuthor says "作者"
+// in the language the app shows.
+func SettingsCreditAuthor() string { return In(i18n.Locale()).SettingsCreditAuthor() }
+
+// SettingsCreditAuthor says "作者"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditAuthor() string {
+	return Catalog.Format(msgs.locale, "settings_credit_author", nil)
+}
+
+// SettingsCreditLicense says "开源许可"
+// in the language the app shows.
+func SettingsCreditLicense() string { return In(i18n.Locale()).SettingsCreditLicense() }
+
+// SettingsCreditLicense says "开源许可"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditLicense() string {
+	return Catalog.Format(msgs.locale, "settings_credit_license", nil)
+}
+
+// SettingsCreditMygoDesc says "macOS / Windows 原生渲染引擎"
+// in the language the app shows.
+func SettingsCreditMygoDesc() string { return In(i18n.Locale()).SettingsCreditMygoDesc() }
+
+// SettingsCreditMygoDesc says "macOS / Windows 原生渲染引擎"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditMygoDesc() string {
+	return Catalog.Format(msgs.locale, "settings_credit_mygo_desc", nil)
+}
+
+// SettingsCreditGoDesc says "并发抓取与本地调度内核"
+// in the language the app shows.
+func SettingsCreditGoDesc() string { return In(i18n.Locale()).SettingsCreditGoDesc() }
+
+// SettingsCreditGoDesc says "并发抓取与本地调度内核"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditGoDesc() string {
+	return Catalog.Format(msgs.locale, "settings_credit_go_desc", nil)
+}
+
+// SettingsCreditAwesomeMygo says "生态收录"
+// in the language the app shows.
+func SettingsCreditAwesomeMygo() string { return In(i18n.Locale()).SettingsCreditAwesomeMygo() }
+
+// SettingsCreditAwesomeMygo says "生态收录"
+// in the language of msgs.
+func (msgs Messages) SettingsCreditAwesomeMygo() string {
+	return Catalog.Format(msgs.locale, "settings_credit_awesome_mygo", nil)
+}
+
+// SourcesAdd says "新增数据源"
+// in the language the app shows.
+func SourcesAdd() string { return In(i18n.Locale()).SourcesAdd() }
+
+// SourcesAdd says "新增数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesAdd() string {
+	return Catalog.Format(msgs.locale, "sources_add", nil)
+}
+
+// SourcesOther says "其他来源"
+// in the language the app shows.
+func SourcesOther() string { return In(i18n.Locale()).SourcesOther() }
+
+// SourcesOther says "其他来源"
+// in the language of msgs.
+func (msgs Messages) SourcesOther() string {
+	return Catalog.Format(msgs.locale, "sources_other", nil)
+}
+
+// SourcesCount says "{n, plural, other {# 个数据源}}"
+// in the language the app shows.
+func SourcesCount(n int) string { return In(i18n.Locale()).SourcesCount(n) }
+
+// SourcesCount says "{n, plural, other {# 个数据源}}"
+// in the language of msgs.
+func (msgs Messages) SourcesCount(n int) string {
+	return Catalog.Format(msgs.locale, "sources_count", map[string]any{"n": n})
+}
+
+// SourcesEnable says "启用 {name}"
+// in the language the app shows.
+func SourcesEnable(name string) string { return In(i18n.Locale()).SourcesEnable(name) }
+
+// SourcesEnable says "启用 {name}"
+// in the language of msgs.
+func (msgs Messages) SourcesEnable(name string) string {
+	return Catalog.Format(msgs.locale, "sources_enable", map[string]any{"name": name})
+}
+
+// SourcesLastSync says "上次同步 {time}"
+// in the language the app shows.
+func SourcesLastSync(time_ string) string { return In(i18n.Locale()).SourcesLastSync(time_) }
+
+// SourcesLastSync says "上次同步 {time}"
+// in the language of msgs.
+func (msgs Messages) SourcesLastSync(time_ string) string {
+	return Catalog.Format(msgs.locale, "sources_last_sync", map[string]any{"time": time_})
+}
+
+// SourcesNewItems says "新增 {n, plural, other {# 条}}"
+// in the language the app shows.
+func SourcesNewItems(n int) string { return In(i18n.Locale()).SourcesNewItems(n) }
+
+// SourcesNewItems says "新增 {n, plural, other {# 条}}"
+// in the language of msgs.
+func (msgs Messages) SourcesNewItems(n int) string {
+	return Catalog.Format(msgs.locale, "sources_new_items", map[string]any{"n": n})
+}
+
+// SourcesUpdatedItems says "更新 {n, plural, other {# 条}}"
+// in the language the app shows.
+func SourcesUpdatedItems(n int) string { return In(i18n.Locale()).SourcesUpdatedItems(n) }
+
+// SourcesUpdatedItems says "更新 {n, plural, other {# 条}}"
+// in the language of msgs.
+func (msgs Messages) SourcesUpdatedItems(n int) string {
+	return Catalog.Format(msgs.locale, "sources_updated_items", map[string]any{"n": n})
+}
+
+// SourcesManual says "仅手动同步"
+// in the language the app shows.
+func SourcesManual() string { return In(i18n.Locale()).SourcesManual() }
+
+// SourcesManual says "仅手动同步"
+// in the language of msgs.
+func (msgs Messages) SourcesManual() string {
+	return Catalog.Format(msgs.locale, "sources_manual", nil)
+}
+
+// SourcesEveryAuto says "每 {interval}自动同步"
+// in the language the app shows.
+func SourcesEveryAuto(interval string) string { return In(i18n.Locale()).SourcesEveryAuto(interval) }
+
+// SourcesEveryAuto says "每 {interval}自动同步"
+// in the language of msgs.
+func (msgs Messages) SourcesEveryAuto(interval string) string {
+	return Catalog.Format(msgs.locale, "sources_every_auto", map[string]any{"interval": interval})
+}
+
+// SourcesMoreWarnings says "另有 {n, plural, other {# 条提示}}"
+// in the language the app shows.
+func SourcesMoreWarnings(n int) string { return In(i18n.Locale()).SourcesMoreWarnings(n) }
+
+// SourcesMoreWarnings says "另有 {n, plural, other {# 条提示}}"
+// in the language of msgs.
+func (msgs Messages) SourcesMoreWarnings(n int) string {
+	return Catalog.Format(msgs.locale, "sources_more_warnings", map[string]any{"n": n})
+}
+
+// SourcesSync says "同步 {name}"
+// in the language the app shows.
+func SourcesSync(name string) string { return In(i18n.Locale()).SourcesSync(name) }
+
+// SourcesSync says "同步 {name}"
+// in the language of msgs.
+func (msgs Messages) SourcesSync(name string) string {
+	return Catalog.Format(msgs.locale, "sources_sync", map[string]any{"name": name})
+}
+
+// SourcesDelete says "删除 {name}"
+// in the language the app shows.
+func SourcesDelete(name string) string { return In(i18n.Locale()).SourcesDelete(name) }
+
+// SourcesDelete says "删除 {name}"
+// in the language of msgs.
+func (msgs Messages) SourcesDelete(name string) string {
+	return Catalog.Format(msgs.locale, "sources_delete", map[string]any{"name": name})
+}
+
+// SourcesDeleteTitle says "删除数据源「{name}」？"
+// in the language the app shows.
+func SourcesDeleteTitle(name string) string { return In(i18n.Locale()).SourcesDeleteTitle(name) }
+
+// SourcesDeleteTitle says "删除数据源「{name}」？"
+// in the language of msgs.
+func (msgs Messages) SourcesDeleteTitle(name string) string {
+	return Catalog.Format(msgs.locale, "sources_delete_title", map[string]any{"name": name})
+}
+
+// SourcesDeleteBody says "将从配置文件中移除该数据源，并清除它抓取的公告。此操作无法撤销。"
+// in the language the app shows.
+func SourcesDeleteBody() string { return In(i18n.Locale()).SourcesDeleteBody() }
+
+// SourcesDeleteBody says "将从配置文件中移除该数据源，并清除它抓取的公告。此操作无法撤销。"
+// in the language of msgs.
+func (msgs Messages) SourcesDeleteBody() string {
+	return Catalog.Format(msgs.locale, "sources_delete_body", nil)
+}
+
+// SourcesDeleted says "已删除「{name}」"
+// in the language the app shows.
+func SourcesDeleted(name string) string { return In(i18n.Locale()).SourcesDeleted(name) }
+
+// SourcesDeleted says "已删除「{name}」"
+// in the language of msgs.
+func (msgs Messages) SourcesDeleted(name string) string {
+	return Catalog.Format(msgs.locale, "sources_deleted", map[string]any{"name": name})
+}
+
+// SourcesDeletedVolatile says "已删除「{name}」（仅本次运行有效）"
+// in the language the app shows.
+func SourcesDeletedVolatile(name string) string {
+	return In(i18n.Locale()).SourcesDeletedVolatile(name)
+}
+
+// SourcesDeletedVolatile says "已删除「{name}」（仅本次运行有效）"
+// in the language of msgs.
+func (msgs Messages) SourcesDeletedVolatile(name string) string {
+	return Catalog.Format(msgs.locale, "sources_deleted_volatile", map[string]any{"name": name})
+}
+
+// SourcesDeletedError says "已删除「{name}」，但写入配置失败：{err}"
+// in the language the app shows.
+func SourcesDeletedError(name string, err string) string {
+	return In(i18n.Locale()).SourcesDeletedError(name, err)
+}
+
+// SourcesDeletedError says "已删除「{name}」，但写入配置失败：{err}"
+// in the language of msgs.
+func (msgs Messages) SourcesDeletedError(name string, err string) string {
+	return Catalog.Format(msgs.locale, "sources_deleted_error", map[string]any{"name": name, "err": err})
+}
+
+// SourcesLogEmpty says "还没有同步记录"
+// in the language the app shows.
+func SourcesLogEmpty() string { return In(i18n.Locale()).SourcesLogEmpty() }
+
+// SourcesLogEmpty says "还没有同步记录"
+// in the language of msgs.
+func (msgs Messages) SourcesLogEmpty() string {
+	return Catalog.Format(msgs.locale, "sources_log_empty", nil)
+}
+
+// SourcesLogFailed says "失败：{err}"
+// in the language the app shows.
+func SourcesLogFailed(err string) string { return In(i18n.Locale()).SourcesLogFailed(err) }
+
+// SourcesLogFailed says "失败：{err}"
+// in the language of msgs.
+func (msgs Messages) SourcesLogFailed(err string) string {
+	return Catalog.Format(msgs.locale, "sources_log_failed", map[string]any{"err": err})
+}
+
+// SourcesLogOk says "成功  读取 {fetched}  新增 {new}  更新 {updated}  用时 {sec}s"
+// in the language the app shows.
+func SourcesLogOk(fetched int, new int, updated int, sec string) string {
+	return In(i18n.Locale()).SourcesLogOk(fetched, new, updated, sec)
+}
+
+// SourcesLogOk says "成功  读取 {fetched}  新增 {new}  更新 {updated}  用时 {sec}s"
+// in the language of msgs.
+func (msgs Messages) SourcesLogOk(fetched int, new int, updated int, sec string) string {
+	return Catalog.Format(msgs.locale, "sources_log_ok", map[string]any{"fetched": fetched, "new": new, "updated": updated, "sec": sec})
+}
+
+// SourcesLogUnchanged says "成功  无变化（304）"
+// in the language the app shows.
+func SourcesLogUnchanged() string { return In(i18n.Locale()).SourcesLogUnchanged() }
+
+// SourcesLogUnchanged says "成功  无变化（304）"
+// in the language of msgs.
+func (msgs Messages) SourcesLogUnchanged() string {
+	return Catalog.Format(msgs.locale, "sources_log_unchanged", nil)
+}
+
+// SourcesKindDemo says "演示"
+// in the language the app shows.
+func SourcesKindDemo() string { return In(i18n.Locale()).SourcesKindDemo() }
+
+// SourcesKindDemo says "演示"
+// in the language of msgs.
+func (msgs Messages) SourcesKindDemo() string {
+	return Catalog.Format(msgs.locale, "sources_kind_demo", nil)
+}
+
+// SourcesKindWebsite says "官网页面"
+// in the language the app shows.
+func SourcesKindWebsite() string { return In(i18n.Locale()).SourcesKindWebsite() }
+
+// SourcesKindWebsite says "官网页面"
+// in the language of msgs.
+func (msgs Messages) SourcesKindWebsite() string {
+	return Catalog.Format(msgs.locale, "sources_kind_website", nil)
+}
+
+// SourcesKindApi says "官网数据接口（JSON）"
+// in the language the app shows.
+func SourcesKindApi() string { return In(i18n.Locale()).SourcesKindApi() }
+
+// SourcesKindApi says "官网数据接口（JSON）"
+// in the language of msgs.
+func (msgs Messages) SourcesKindApi() string {
+	return Catalog.Format(msgs.locale, "sources_kind_api", nil)
+}
+
+// SourcesLayerLive says "日程层"
+// in the language the app shows.
+func SourcesLayerLive() string { return In(i18n.Locale()).SourcesLayerLive() }
+
+// SourcesLayerLive says "日程层"
+// in the language of msgs.
+func (msgs Messages) SourcesLayerLive() string {
+	return Catalog.Format(msgs.locale, "sources_layer_live", nil)
+}
+
+// SourcesLayerNews says "公告/票务层"
+// in the language the app shows.
+func SourcesLayerNews() string { return In(i18n.Locale()).SourcesLayerNews() }
+
+// SourcesLayerNews says "公告/票务层"
+// in the language of msgs.
+func (msgs Messages) SourcesLayerNews() string {
+	return Catalog.Format(msgs.locale, "sources_layer_news", nil)
+}
+
+// SourcesIntervalManual says "手动"
+// in the language the app shows.
+func SourcesIntervalManual() string { return In(i18n.Locale()).SourcesIntervalManual() }
+
+// SourcesIntervalManual says "手动"
+// in the language of msgs.
+func (msgs Messages) SourcesIntervalManual() string {
+	return Catalog.Format(msgs.locale, "sources_interval_manual", nil)
+}
+
+// SourcesIntervalEvery says "每 {interval}"
+// in the language the app shows.
+func SourcesIntervalEvery(interval string) string {
+	return In(i18n.Locale()).SourcesIntervalEvery(interval)
+}
+
+// SourcesIntervalEvery says "每 {interval}"
+// in the language of msgs.
+func (msgs Messages) SourcesIntervalEvery(interval string) string {
+	return Catalog.Format(msgs.locale, "sources_interval_every", map[string]any{"interval": interval})
+}
+
+// SourcesIntervalHours says "{n, plural, other {# 小时}}"
+// in the language the app shows.
+func SourcesIntervalHours(n int) string { return In(i18n.Locale()).SourcesIntervalHours(n) }
+
+// SourcesIntervalHours says "{n, plural, other {# 小时}}"
+// in the language of msgs.
+func (msgs Messages) SourcesIntervalHours(n int) string {
+	return Catalog.Format(msgs.locale, "sources_interval_hours", map[string]any{"n": n})
+}
+
+// SourcesIntervalMinutes says "{n, plural, other {# 分钟}}"
+// in the language the app shows.
+func SourcesIntervalMinutes(n int) string { return In(i18n.Locale()).SourcesIntervalMinutes(n) }
+
+// SourcesIntervalMinutes says "{n, plural, other {# 分钟}}"
+// in the language of msgs.
+func (msgs Messages) SourcesIntervalMinutes(n int) string {
+	return Catalog.Format(msgs.locale, "sources_interval_minutes", map[string]any{"n": n})
+}
+
+// SourcesStateOff says "已关闭"
+// in the language the app shows.
+func SourcesStateOff() string { return In(i18n.Locale()).SourcesStateOff() }
+
+// SourcesStateOff says "已关闭"
+// in the language of msgs.
+func (msgs Messages) SourcesStateOff() string {
+	return Catalog.Format(msgs.locale, "sources_state_off", nil)
+}
+
+// SourcesStateFailedRetry says "失败  稍后重试"
+// in the language the app shows.
+func SourcesStateFailedRetry() string { return In(i18n.Locale()).SourcesStateFailedRetry() }
+
+// SourcesStateFailedRetry says "失败  稍后重试"
+// in the language of msgs.
+func (msgs Messages) SourcesStateFailedRetry() string {
+	return Catalog.Format(msgs.locale, "sources_state_failed_retry", nil)
+}
+
+// SourcesStateFailed says "失败"
+// in the language the app shows.
+func SourcesStateFailed() string { return In(i18n.Locale()).SourcesStateFailed() }
+
+// SourcesStateFailed says "失败"
+// in the language of msgs.
+func (msgs Messages) SourcesStateFailed() string {
+	return Catalog.Format(msgs.locale, "sources_state_failed", nil)
+}
+
+// SourcesStateOkUnchanged says "成功  无变化"
+// in the language the app shows.
+func SourcesStateOkUnchanged() string { return In(i18n.Locale()).SourcesStateOkUnchanged() }
+
+// SourcesStateOkUnchanged says "成功  无变化"
+// in the language of msgs.
+func (msgs Messages) SourcesStateOkUnchanged() string {
+	return Catalog.Format(msgs.locale, "sources_state_ok_unchanged", nil)
+}
+
+// SourcesStateOk says "成功"
+// in the language the app shows.
+func SourcesStateOk() string { return In(i18n.Locale()).SourcesStateOk() }
+
+// SourcesStateOk says "成功"
+// in the language of msgs.
+func (msgs Messages) SourcesStateOk() string {
+	return Catalog.Format(msgs.locale, "sources_state_ok", nil)
+}
+
+// SourcesStateCheck says "需检查"
+// in the language the app shows.
+func SourcesStateCheck() string { return In(i18n.Locale()).SourcesStateCheck() }
+
+// SourcesStateCheck says "需检查"
+// in the language of msgs.
+func (msgs Messages) SourcesStateCheck() string {
+	return Catalog.Format(msgs.locale, "sources_state_check", nil)
+}
+
+// SourcesStateFiltered says "暂无相关公告"
+// in the language the app shows.
+func SourcesStateFiltered() string { return In(i18n.Locale()).SourcesStateFiltered() }
+
+// SourcesStateFiltered says "暂无相关公告"
+// in the language of msgs.
+func (msgs Messages) SourcesStateFiltered() string {
+	return Catalog.Format(msgs.locale, "sources_state_filtered", nil)
+}
+
+// SourcesStateEmpty says "暂无公告"
+// in the language the app shows.
+func SourcesStateEmpty() string { return In(i18n.Locale()).SourcesStateEmpty() }
+
+// SourcesStateEmpty says "暂无公告"
+// in the language of msgs.
+func (msgs Messages) SourcesStateEmpty() string {
+	return Catalog.Format(msgs.locale, "sources_state_empty", nil)
+}
+
+// SourcesChecked says "已检查 {n, plural, other {# 条}}"
+// in the language the app shows.
+func SourcesChecked(n int) string { return In(i18n.Locale()).SourcesChecked(n) }
+
+// SourcesChecked says "已检查 {n, plural, other {# 条}}"
+// in the language of msgs.
+func (msgs Messages) SourcesChecked(n int) string {
+	return Catalog.Format(msgs.locale, "sources_checked", map[string]any{"n": n})
+}
+
+// SourcesStateWaiting says "等待同步"
+// in the language the app shows.
+func SourcesStateWaiting() string { return In(i18n.Locale()).SourcesStateWaiting() }
+
+// SourcesStateWaiting says "等待同步"
+// in the language of msgs.
+func (msgs Messages) SourcesStateWaiting() string {
+	return Catalog.Format(msgs.locale, "sources_state_waiting", nil)
+}
+
+// SourcesDefaultConfig says "内置默认配置"
+// in the language the app shows.
+func SourcesDefaultConfig() string { return In(i18n.Locale()).SourcesDefaultConfig() }
+
+// SourcesDefaultConfig says "内置默认配置"
+// in the language of msgs.
+func (msgs Messages) SourcesDefaultConfig() string {
+	return Catalog.Format(msgs.locale, "sources_default_config", nil)
+}
+
+// SourcesConfigError says "读取 sources.yaml 失败，正在使用内置默认配置：{err}"
+// in the language the app shows.
+func SourcesConfigError(err string) string { return In(i18n.Locale()).SourcesConfigError(err) }
+
+// SourcesConfigError says "读取 sources.yaml 失败，正在使用内置默认配置：{err}"
+// in the language of msgs.
+func (msgs Messages) SourcesConfigError(err string) string {
+	return Catalog.Format(msgs.locale, "sources_config_error", map[string]any{"err": err})
+}
+
+// SourcesStageAllArtists says "全部艺人"
+// in the language the app shows.
+func SourcesStageAllArtists() string { return In(i18n.Locale()).SourcesStageAllArtists() }
+
+// SourcesStageAllArtists says "全部艺人"
+// in the language of msgs.
+func (msgs Messages) SourcesStageAllArtists() string {
+	return Catalog.Format(msgs.locale, "sources_stage_all_artists", nil)
+}
+
+// SourcesStageArtistsTab says "艺人总览"
+// in the language the app shows.
+func SourcesStageArtistsTab() string { return In(i18n.Locale()).SourcesStageArtistsTab() }
+
+// SourcesStageArtistsTab says "艺人总览"
+// in the language of msgs.
+func (msgs Messages) SourcesStageArtistsTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_artists_tab", nil)
+}
+
+// SourcesStageAllSourcesTab says "全部数据源"
+// in the language the app shows.
+func SourcesStageAllSourcesTab() string { return In(i18n.Locale()).SourcesStageAllSourcesTab() }
+
+// SourcesStageAllSourcesTab says "全部数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesStageAllSourcesTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_all_sources_tab", nil)
+}
+
+// SourcesStageIssuesTab says "异常"
+// in the language the app shows.
+func SourcesStageIssuesTab() string { return In(i18n.Locale()).SourcesStageIssuesTab() }
+
+// SourcesStageIssuesTab says "异常"
+// in the language of msgs.
+func (msgs Messages) SourcesStageIssuesTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_issues_tab", nil)
+}
+
+// SourcesStageLogsTab says "同步记录"
+// in the language the app shows.
+func SourcesStageLogsTab() string { return In(i18n.Locale()).SourcesStageLogsTab() }
+
+// SourcesStageLogsTab says "同步记录"
+// in the language of msgs.
+func (msgs Messages) SourcesStageLogsTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_logs_tab", nil)
+}
+
+// SourcesStageOverviewTab says "概览"
+// in the language the app shows.
+func SourcesStageOverviewTab() string { return In(i18n.Locale()).SourcesStageOverviewTab() }
+
+// SourcesStageOverviewTab says "概览"
+// in the language of msgs.
+func (msgs Messages) SourcesStageOverviewTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_overview_tab", nil)
+}
+
+// SourcesStageShowsTab says "行程"
+// in the language the app shows.
+func SourcesStageShowsTab() string { return In(i18n.Locale()).SourcesStageShowsTab() }
+
+// SourcesStageShowsTab says "行程"
+// in the language of msgs.
+func (msgs Messages) SourcesStageShowsTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_shows_tab", nil)
+}
+
+// SourcesStageSourcesTab says "数据源"
+// in the language the app shows.
+func SourcesStageSourcesTab() string { return In(i18n.Locale()).SourcesStageSourcesTab() }
+
+// SourcesStageSourcesTab says "数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesStageSourcesTab() string {
+	return Catalog.Format(msgs.locale, "sources_stage_sources_tab", nil)
+}
+
+// SourcesStagePrevArtist says "上一位艺人"
+// in the language the app shows.
+func SourcesStagePrevArtist() string { return In(i18n.Locale()).SourcesStagePrevArtist() }
+
+// SourcesStagePrevArtist says "上一位艺人"
+// in the language of msgs.
+func (msgs Messages) SourcesStagePrevArtist() string {
+	return Catalog.Format(msgs.locale, "sources_stage_prev_artist", nil)
+}
+
+// SourcesStageNextArtist says "下一位艺人"
+// in the language the app shows.
+func SourcesStageNextArtist() string { return In(i18n.Locale()).SourcesStageNextArtist() }
+
+// SourcesStageNextArtist says "下一位艺人"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNextArtist() string {
+	return Catalog.Format(msgs.locale, "sources_stage_next_artist", nil)
+}
+
+// SourcesStageBackArtists says "返回全部艺人"
+// in the language the app shows.
+func SourcesStageBackArtists() string { return In(i18n.Locale()).SourcesStageBackArtists() }
+
+// SourcesStageBackArtists says "返回全部艺人"
+// in the language of msgs.
+func (msgs Messages) SourcesStageBackArtists() string {
+	return Catalog.Format(msgs.locale, "sources_stage_back_artists", nil)
+}
+
+// SourcesStageSyncing says "同步中"
+// in the language the app shows.
+func SourcesStageSyncing() string { return In(i18n.Locale()).SourcesStageSyncing() }
+
+// SourcesStageSyncing says "同步中"
+// in the language of msgs.
+func (msgs Messages) SourcesStageSyncing() string {
+	return Catalog.Format(msgs.locale, "sources_stage_syncing", nil)
+}
+
+// SourcesStageRetry says "重试"
+// in the language the app shows.
+func SourcesStageRetry() string { return In(i18n.Locale()).SourcesStageRetry() }
+
+// SourcesStageRetry says "重试"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRetry() string {
+	return Catalog.Format(msgs.locale, "sources_stage_retry", nil)
+}
+
+// SourcesStageUpcomingCount says "待演场次"
+// in the language the app shows.
+func SourcesStageUpcomingCount() string { return In(i18n.Locale()).SourcesStageUpcomingCount() }
+
+// SourcesStageUpcomingCount says "待演场次"
+// in the language of msgs.
+func (msgs Messages) SourcesStageUpcomingCount() string {
+	return Catalog.Format(msgs.locale, "sources_stage_upcoming_count", nil)
+}
+
+// SourcesStageTotalShows says "收录场次"
+// in the language the app shows.
+func SourcesStageTotalShows() string { return In(i18n.Locale()).SourcesStageTotalShows() }
+
+// SourcesStageTotalShows says "收录场次"
+// in the language of msgs.
+func (msgs Messages) SourcesStageTotalShows() string {
+	return Catalog.Format(msgs.locale, "sources_stage_total_shows", nil)
+}
+
+// SourcesStageAnnsCount says "已收录公告"
+// in the language the app shows.
+func SourcesStageAnnsCount() string { return In(i18n.Locale()).SourcesStageAnnsCount() }
+
+// SourcesStageAnnsCount says "已收录公告"
+// in the language of msgs.
+func (msgs Messages) SourcesStageAnnsCount() string {
+	return Catalog.Format(msgs.locale, "sources_stage_anns_count", nil)
+}
+
+// SourcesStageNextTicket says "近期票务"
+// in the language the app shows.
+func SourcesStageNextTicket() string { return In(i18n.Locale()).SourcesStageNextTicket() }
+
+// SourcesStageNextTicket says "近期票务"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNextTicket() string {
+	return Catalog.Format(msgs.locale, "sources_stage_next_ticket", nil)
+}
+
+// SourcesStageNextShow says "下一场演出"
+// in the language the app shows.
+func SourcesStageNextShow() string { return In(i18n.Locale()).SourcesStageNextShow() }
+
+// SourcesStageNextShow says "下一场演出"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNextShow() string {
+	return Catalog.Format(msgs.locale, "sources_stage_next_show", nil)
+}
+
+// SourcesStageUpcomingShows says "近期演出"
+// in the language the app shows.
+func SourcesStageUpcomingShows() string { return In(i18n.Locale()).SourcesStageUpcomingShows() }
+
+// SourcesStageUpcomingShows says "近期演出"
+// in the language of msgs.
+func (msgs Messages) SourcesStageUpcomingShows() string {
+	return Catalog.Format(msgs.locale, "sources_stage_upcoming_shows", nil)
+}
+
+// SourcesStageRecentShows says "近期回顾"
+// in the language the app shows.
+func SourcesStageRecentShows() string { return In(i18n.Locale()).SourcesStageRecentShows() }
+
+// SourcesStageRecentShows says "近期回顾"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRecentShows() string {
+	return Catalog.Format(msgs.locale, "sources_stage_recent_shows", nil)
+}
+
+// SourcesStageOfficialSources says "官方数据源"
+// in the language the app shows.
+func SourcesStageOfficialSources() string { return In(i18n.Locale()).SourcesStageOfficialSources() }
+
+// SourcesStageOfficialSources says "官方数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesStageOfficialSources() string {
+	return Catalog.Format(msgs.locale, "sources_stage_official_sources", nil)
+}
+
+// SourcesStageViewAllShows says "{n, plural, other {查看全部 # 场}}"
+// in the language the app shows.
+func SourcesStageViewAllShows(n int) string { return In(i18n.Locale()).SourcesStageViewAllShows(n) }
+
+// SourcesStageViewAllShows says "{n, plural, other {查看全部 # 场}}"
+// in the language of msgs.
+func (msgs Messages) SourcesStageViewAllShows(n int) string {
+	return Catalog.Format(msgs.locale, "sources_stage_view_all_shows", map[string]any{"n": n})
+}
+
+// SourcesStageManageSources says "管理抓取配置"
+// in the language the app shows.
+func SourcesStageManageSources() string { return In(i18n.Locale()).SourcesStageManageSources() }
+
+// SourcesStageManageSources says "管理抓取配置"
+// in the language of msgs.
+func (msgs Messages) SourcesStageManageSources() string {
+	return Catalog.Format(msgs.locale, "sources_stage_manage_sources", nil)
+}
+
+// SourcesStageTicketsHeading says "抽选与票务"
+// in the language the app shows.
+func SourcesStageTicketsHeading() string { return In(i18n.Locale()).SourcesStageTicketsHeading() }
+
+// SourcesStageTicketsHeading says "抽选与票务"
+// in the language of msgs.
+func (msgs Messages) SourcesStageTicketsHeading() string {
+	return Catalog.Format(msgs.locale, "sources_stage_tickets_heading", nil)
+}
+
+// SourcesStageRoundsCount says "{n, plural, other {# 轮}}"
+// in the language the app shows.
+func SourcesStageRoundsCount(n int) string { return In(i18n.Locale()).SourcesStageRoundsCount(n) }
+
+// SourcesStageRoundsCount says "{n, plural, other {# 轮}}"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRoundsCount(n int) string {
+	return Catalog.Format(msgs.locale, "sources_stage_rounds_count", map[string]any{"n": n})
+}
+
+// SourcesStageNoShows says "暂无日程"
+// in the language the app shows.
+func SourcesStageNoShows() string { return In(i18n.Locale()).SourcesStageNoShows() }
+
+// SourcesStageNoShows says "暂无日程"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNoShows() string {
+	return Catalog.Format(msgs.locale, "sources_stage_no_shows", nil)
+}
+
+// SourcesStageAddFor says "为 {name} 新增数据源"
+// in the language the app shows.
+func SourcesStageAddFor(name string) string { return In(i18n.Locale()).SourcesStageAddFor(name) }
+
+// SourcesStageAddFor says "为 {name} 新增数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesStageAddFor(name string) string {
+	return Catalog.Format(msgs.locale, "sources_stage_add_for", map[string]any{"name": name})
+}
+
+// SourcesStageRules says "抓取规则"
+// in the language the app shows.
+func SourcesStageRules() string { return In(i18n.Locale()).SourcesStageRules() }
+
+// SourcesStageRules says "抓取规则"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRules() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules", nil)
+}
+
+// SourcesStageRulesDefault says "默认规则"
+// in the language the app shows.
+func SourcesStageRulesDefault() string { return In(i18n.Locale()).SourcesStageRulesDefault() }
+
+// SourcesStageRulesDefault says "默认规则"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesDefault() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_default", nil)
+}
+
+// SourcesStageRulesApi says "JSON 接口"
+// in the language the app shows.
+func SourcesStageRulesApi() string { return In(i18n.Locale()).SourcesStageRulesApi() }
+
+// SourcesStageRulesApi says "JSON 接口"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesApi() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_api", nil)
+}
+
+// SourcesStageRulesDemo says "本地演示"
+// in the language the app shows.
+func SourcesStageRulesDemo() string { return In(i18n.Locale()).SourcesStageRulesDemo() }
+
+// SourcesStageRulesDemo says "本地演示"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesDemo() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_demo", nil)
+}
+
+// SourcesStageRulesInline says "内联列表"
+// in the language the app shows.
+func SourcesStageRulesInline() string { return In(i18n.Locale()).SourcesStageRulesInline() }
+
+// SourcesStageRulesInline says "内联列表"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesInline() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_inline", nil)
+}
+
+// SourcesStageRulesFeature says "列表 + 特设页"
+// in the language the app shows.
+func SourcesStageRulesFeature() string { return In(i18n.Locale()).SourcesStageRulesFeature() }
+
+// SourcesStageRulesFeature says "列表 + 特设页"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesFeature() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_feature", nil)
+}
+
+// SourcesStageRulesFollow says "列表 → 详情页"
+// in the language the app shows.
+func SourcesStageRulesFollow() string { return In(i18n.Locale()).SourcesStageRulesFollow() }
+
+// SourcesStageRulesFollow says "列表 → 详情页"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesFollow() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_follow", nil)
+}
+
+// SourcesStageRulesSingle says "直读单页"
+// in the language the app shows.
+func SourcesStageRulesSingle() string { return In(i18n.Locale()).SourcesStageRulesSingle() }
+
+// SourcesStageRulesSingle says "直读单页"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRulesSingle() string {
+	return Catalog.Format(msgs.locale, "sources_stage_rules_single", nil)
+}
+
+// SourcesStageSearchPlaceholder says "搜索艺人或数据源"
+// in the language the app shows.
+func SourcesStageSearchPlaceholder() string { return In(i18n.Locale()).SourcesStageSearchPlaceholder() }
+
+// SourcesStageSearchPlaceholder says "搜索艺人或数据源"
+// in the language of msgs.
+func (msgs Messages) SourcesStageSearchPlaceholder() string {
+	return Catalog.Format(msgs.locale, "sources_stage_search_placeholder", nil)
+}
+
+// SourcesStageClearSearch says "清空搜索"
+// in the language the app shows.
+func SourcesStageClearSearch() string { return In(i18n.Locale()).SourcesStageClearSearch() }
+
+// SourcesStageClearSearch says "清空搜索"
+// in the language of msgs.
+func (msgs Messages) SourcesStageClearSearch() string {
+	return Catalog.Format(msgs.locale, "sources_stage_clear_search", nil)
+}
+
+// SourcesStageRosterTitle says "即将开演"
+// in the language the app shows.
+func SourcesStageRosterTitle() string { return In(i18n.Locale()).SourcesStageRosterTitle() }
+
+// SourcesStageRosterTitle says "即将开演"
+// in the language of msgs.
+func (msgs Messages) SourcesStageRosterTitle() string {
+	return Catalog.Format(msgs.locale, "sources_stage_roster_title", nil)
+}
+
+// SourcesStageNoMatches says "没有匹配结果"
+// in the language the app shows.
+func SourcesStageNoMatches() string { return In(i18n.Locale()).SourcesStageNoMatches() }
+
+// SourcesStageNoMatches says "没有匹配结果"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNoMatches() string {
+	return Catalog.Format(msgs.locale, "sources_stage_no_matches", nil)
+}
+
+// SourcesStageNoIssues says "所有数据源运行正常"
+// in the language the app shows.
+func SourcesStageNoIssues() string { return In(i18n.Locale()).SourcesStageNoIssues() }
+
+// SourcesStageNoIssues says "所有数据源运行正常"
+// in the language of msgs.
+func (msgs Messages) SourcesStageNoIssues() string {
+	return Catalog.Format(msgs.locale, "sources_stage_no_issues", nil)
+}
+
+// SourcesStageFailedShort says "{n, plural, other {# 个失败}}"
+// in the language the app shows.
+func SourcesStageFailedShort(n int) string { return In(i18n.Locale()).SourcesStageFailedShort(n) }
+
+// SourcesStageFailedShort says "{n, plural, other {# 个失败}}"
+// in the language of msgs.
+func (msgs Messages) SourcesStageFailedShort(n int) string {
+	return Catalog.Format(msgs.locale, "sources_stage_failed_short", map[string]any{"n": n})
+}
+
+// SourcesStageCheckShort says "需检查"
+// in the language the app shows.
+func SourcesStageCheckShort() string { return In(i18n.Locale()).SourcesStageCheckShort() }
+
+// SourcesStageCheckShort says "需检查"
+// in the language of msgs.
+func (msgs Messages) SourcesStageCheckShort() string {
+	return Catalog.Format(msgs.locale, "sources_stage_check_short", nil)
+}
+
+// SourcesStageAnnsShort says "{n, plural, other {# 条公告}}"
+// in the language the app shows.
+func SourcesStageAnnsShort(n int) string { return In(i18n.Locale()).SourcesStageAnnsShort(n) }
+
+// SourcesStageAnnsShort says "{n, plural, other {# 条公告}}"
+// in the language of msgs.
+func (msgs Messages) SourcesStageAnnsShort(n int) string {
+	return Catalog.Format(msgs.locale, "sources_stage_anns_short", map[string]any{"n": n})
+}
+
+// SourcesStageCopyUrl says "复制地址"
+// in the language the app shows.
+func SourcesStageCopyUrl() string { return In(i18n.Locale()).SourcesStageCopyUrl() }
+
+// SourcesStageCopyUrl says "复制地址"
+// in the language of msgs.
+func (msgs Messages) SourcesStageCopyUrl() string {
+	return Catalog.Format(msgs.locale, "sources_stage_copy_url", nil)
+}
+
+// SourcesStageUpcomingShort says "{n, plural, other {# 场待演}}"
+// in the language the app shows.
+func SourcesStageUpcomingShort(n int) string { return In(i18n.Locale()).SourcesStageUpcomingShort(n) }
+
+// SourcesStageUpcomingShort says "{n, plural, other {# 场待演}}"
+// in the language of msgs.
+func (msgs Messages) SourcesStageUpcomingShort(n int) string {
+	return Catalog.Format(msgs.locale, "sources_stage_upcoming_short", map[string]any{"n": n})
+}
+
+// SourcesStageViewCarousel says "轮播"
+// in the language the app shows.
+func SourcesStageViewCarousel() string { return In(i18n.Locale()).SourcesStageViewCarousel() }
+
+// SourcesStageViewCarousel says "轮播"
+// in the language of msgs.
+func (msgs Messages) SourcesStageViewCarousel() string {
+	return Catalog.Format(msgs.locale, "sources_stage_view_carousel", nil)
+}
+
+// SourcesStageViewGrid says "网格"
+// in the language the app shows.
+func SourcesStageViewGrid() string { return In(i18n.Locale()).SourcesStageViewGrid() }
+
+// SourcesStageViewGrid says "网格"
+// in the language of msgs.
+func (msgs Messages) SourcesStageViewGrid() string {
+	return Catalog.Format(msgs.locale, "sources_stage_view_grid", nil)
+}
+
+// SourcesStageOpenArtist says "进入主页"
+// in the language the app shows.
+func SourcesStageOpenArtist() string { return In(i18n.Locale()).SourcesStageOpenArtist() }
+
+// SourcesStageOpenArtist says "进入主页"
+// in the language of msgs.
+func (msgs Messages) SourcesStageOpenArtist() string {
+	return Catalog.Format(msgs.locale, "sources_stage_open_artist", nil)
+}
+
+// SourceFormNote says "仅支持允许公开访问的官网或 RSS，配置保存在 `sources.yaml`。"
+// in the language the app shows.
+func SourceFormNote() string { return In(i18n.Locale()).SourceFormNote() }
+
+// SourceFormNote says "仅支持允许公开访问的官网或 RSS，配置保存在 `sources.yaml`。"
+// in the language of msgs.
+func (msgs Messages) SourceFormNote() string {
+	return Catalog.Format(msgs.locale, "source_form_note", nil)
+}
+
+// SourceFormAdd says "添加"
+// in the language the app shows.
+func SourceFormAdd() string { return In(i18n.Locale()).SourceFormAdd() }
+
+// SourceFormAdd says "添加"
+// in the language of msgs.
+func (msgs Messages) SourceFormAdd() string {
+	return Catalog.Format(msgs.locale, "source_form_add", nil)
+}
+
+// SourceFormAfter says "添加后立即同步一次。"
+// in the language the app shows.
+func SourceFormAfter() string { return In(i18n.Locale()).SourceFormAfter() }
+
+// SourceFormAfter says "添加后立即同步一次。"
+// in the language of msgs.
+func (msgs Messages) SourceFormAfter() string {
+	return Catalog.Format(msgs.locale, "source_form_after", nil)
+}
+
+// SourceErrName says "请填写名称"
+// in the language the app shows.
+func SourceErrName() string { return In(i18n.Locale()).SourceErrName() }
+
+// SourceErrName says "请填写名称"
+// in the language of msgs.
+func (msgs Messages) SourceErrName() string {
+	return Catalog.Format(msgs.locale, "source_err_name", nil)
+}
+
+// SourceErrUrl says "请输入以 https:// 或 http:// 开头的公开网址"
+// in the language the app shows.
+func SourceErrUrl() string { return In(i18n.Locale()).SourceErrUrl() }
+
+// SourceErrUrl says "请输入以 https:// 或 http:// 开头的公开网址"
+// in the language of msgs.
+func (msgs Messages) SourceErrUrl() string {
+	return Catalog.Format(msgs.locale, "source_err_url", nil)
+}
+
+// SourceAdded says "已添加「{name}」，正在同步"
+// in the language the app shows.
+func SourceAdded(name string) string { return In(i18n.Locale()).SourceAdded(name) }
+
+// SourceAdded says "已添加「{name}」，正在同步"
+// in the language of msgs.
+func (msgs Messages) SourceAdded(name string) string {
+	return Catalog.Format(msgs.locale, "source_added", map[string]any{"name": name})
+}
+
+// SourceAddedVolatile says "已添加「{name}」（仅本次运行有效）"
+// in the language the app shows.
+func SourceAddedVolatile(name string) string { return In(i18n.Locale()).SourceAddedVolatile(name) }
+
+// SourceAddedVolatile says "已添加「{name}」（仅本次运行有效）"
+// in the language of msgs.
+func (msgs Messages) SourceAddedVolatile(name string) string {
+	return Catalog.Format(msgs.locale, "source_added_volatile", map[string]any{"name": name})
+}
+
+// SourceAddedError says "已添加「{name}」，但写入配置失败：{err}"
+// in the language the app shows.
+func SourceAddedError(name string, err string) string {
+	return In(i18n.Locale()).SourceAddedError(name, err)
+}
+
+// SourceAddedError says "已添加「{name}」，但写入配置失败：{err}"
+// in the language of msgs.
+func (msgs Messages) SourceAddedError(name string, err string) string {
+	return Catalog.Format(msgs.locale, "source_added_error", map[string]any{"name": name, "err": err})
+}
+
+// SourceKindWebsiteOption says "官网"
+// in the language the app shows.
+func SourceKindWebsiteOption() string { return In(i18n.Locale()).SourceKindWebsiteOption() }
+
+// SourceKindWebsiteOption says "官网"
+// in the language of msgs.
+func (msgs Messages) SourceKindWebsiteOption() string {
+	return Catalog.Format(msgs.locale, "source_kind_website_option", nil)
+}
+
+// SourceKindRssOption says "RSS"
+// in the language the app shows.
+func SourceKindRssOption() string { return In(i18n.Locale()).SourceKindRssOption() }
+
+// SourceKindRssOption says "RSS"
+// in the language of msgs.
+func (msgs Messages) SourceKindRssOption() string {
+	return Catalog.Format(msgs.locale, "source_kind_rss_option", nil)
+}
+
+// SourceLayerLiveOption says "日程"
+// in the language the app shows.
+func SourceLayerLiveOption() string { return In(i18n.Locale()).SourceLayerLiveOption() }
+
+// SourceLayerLiveOption says "日程"
+// in the language of msgs.
+func (msgs Messages) SourceLayerLiveOption() string {
+	return Catalog.Format(msgs.locale, "source_layer_live_option", nil)
+}
+
+// SourceLayerNewsOption says "公告"
+// in the language the app shows.
+func SourceLayerNewsOption() string { return In(i18n.Locale()).SourceLayerNewsOption() }
+
+// SourceLayerNewsOption says "公告"
+// in the language of msgs.
+func (msgs Messages) SourceLayerNewsOption() string {
+	return Catalog.Format(msgs.locale, "source_layer_news_option", nil)
+}
+
+// SourceParseLost says "「{title}」更新后未能解析出演出或票务，已保留上次数据，请核对原文"
+// in the language the app shows.
+func SourceParseLost(title string) string { return In(i18n.Locale()).SourceParseLost(title) }
+
+// SourceParseLost says "「{title}」更新后未能解析出演出或票务，已保留上次数据，请核对原文"
+// in the language of msgs.
+func (msgs Messages) SourceParseLost(title string) string {
+	return Catalog.Format(msgs.locale, "source_parse_lost", map[string]any{"title": title})
+}
+
+// SourceFormHelpWebsite says "填写 LIVE、SCHEDULE 或 NEWS 列表页，请勿添加机器翻译或需要登录的页面"
 // in the language the app shows.
 func SourceFormHelpWebsite() string { return In(i18n.Locale()).SourceFormHelpWebsite() }
 
-// SourceFormHelpWebsite says "填 LIVE / SCHEDULE / NEWS 列表页；不要添加机器翻译或需登录的页面"
+// SourceFormHelpWebsite says "填写 LIVE、SCHEDULE 或 NEWS 列表页，请勿添加机器翻译或需要登录的页面"
 // in the language of msgs.
 func (msgs Messages) SourceFormHelpWebsite() string {
 	return Catalog.Format(msgs.locale, "source_form_help_website", nil)
 }
 
-// SourceFormHelpRss says "填 RSS / Atom 的 feed 地址"
+// SourceFormHelpRss says "填写 RSS 或 Atom 订阅地址"
 // in the language the app shows.
 func SourceFormHelpRss() string { return In(i18n.Locale()).SourceFormHelpRss() }
 
-// SourceFormHelpRss says "填 RSS / Atom 的 feed 地址"
+// SourceFormHelpRss says "填写 RSS 或 Atom 订阅地址"
 // in the language of msgs.
 func (msgs Messages) SourceFormHelpRss() string {
 	return Catalog.Format(msgs.locale, "source_form_help_rss", nil)
 }
 
-// SourceLayerLiveHint says "演出与票务日程，进入日历"
+// SourceLayerLiveHint says "演出和票务日程会显示在日历上"
 // in the language the app shows.
 func SourceLayerLiveHint() string { return In(i18n.Locale()).SourceLayerLiveHint() }
 
-// SourceLayerLiveHint says "演出与票务日程，进入日历"
+// SourceLayerLiveHint says "演出和票务日程会显示在日历上"
 // in the language of msgs.
 func (msgs Messages) SourceLayerLiveHint() string {
 	return Catalog.Format(msgs.locale, "source_layer_live_hint", nil)
 }
 
-// SourceLayerNewsHint says "新闻、票务公告，较频繁地检查"
+// SourceLayerNewsHint says "新闻和票务公告"
 // in the language the app shows.
 func SourceLayerNewsHint() string { return In(i18n.Locale()).SourceLayerNewsHint() }
 
-// SourceLayerNewsHint says "新闻、票务公告，较频繁地检查"
+// SourceLayerNewsHint says "新闻和票务公告"
 // in the language of msgs.
 func (msgs Messages) SourceLayerNewsHint() string {
 	return Catalog.Format(msgs.locale, "source_layer_news_hint", nil)
+}
+
+// SourcesKindRss says "RSS / Atom"
+// in the language the app shows.
+func SourcesKindRss() string { return In(i18n.Locale()).SourcesKindRss() }
+
+// SourcesKindRss says "RSS / Atom"
+// in the language of msgs.
+func (msgs Messages) SourcesKindRss() string {
+	return Catalog.Format(msgs.locale, "sources_kind_rss", nil)
+}
+
+// UpdaterTitle says "软件更新"
+// in the language the app shows.
+func UpdaterTitle() string { return In(i18n.Locale()).UpdaterTitle() }
+
+// UpdaterTitle says "软件更新"
+// in the language of msgs.
+func (msgs Messages) UpdaterTitle() string {
+	return Catalog.Format(msgs.locale, "updater_title", nil)
+}
+
+// UpdaterMenuItem says "检查更新…"
+// in the language the app shows.
+func UpdaterMenuItem() string { return In(i18n.Locale()).UpdaterMenuItem() }
+
+// UpdaterMenuItem says "检查更新…"
+// in the language of msgs.
+func (msgs Messages) UpdaterMenuItem() string {
+	return Catalog.Format(msgs.locale, "updater_menu_item", nil)
+}
+
+// UpdaterOk says "好"
+// in the language the app shows.
+func UpdaterOk() string { return In(i18n.Locale()).UpdaterOk() }
+
+// UpdaterOk says "好"
+// in the language of msgs.
+func (msgs Messages) UpdaterOk() string {
+	return Catalog.Format(msgs.locale, "updater_ok", nil)
+}
+
+// UpdaterChecking says "正在检查更新…"
+// in the language the app shows.
+func UpdaterChecking() string { return In(i18n.Locale()).UpdaterChecking() }
+
+// UpdaterChecking says "正在检查更新…"
+// in the language of msgs.
+func (msgs Messages) UpdaterChecking() string {
+	return Catalog.Format(msgs.locale, "updater_checking", nil)
+}
+
+// UpdaterCurrentVersion says "当前版本"
+// in the language the app shows.
+func UpdaterCurrentVersion() string { return In(i18n.Locale()).UpdaterCurrentVersion() }
+
+// UpdaterCurrentVersion says "当前版本"
+// in the language of msgs.
+func (msgs Messages) UpdaterCurrentVersion() string {
+	return Catalog.Format(msgs.locale, "updater_current_version", nil)
+}
+
+// UpdaterUpToDate says "已是最新版本"
+// in the language the app shows.
+func UpdaterUpToDate() string { return In(i18n.Locale()).UpdaterUpToDate() }
+
+// UpdaterUpToDate says "已是最新版本"
+// in the language of msgs.
+func (msgs Messages) UpdaterUpToDate() string {
+	return Catalog.Format(msgs.locale, "updater_up_to_date", nil)
+}
+
+// UpdaterUpToDateBadge says "最新"
+// in the language the app shows.
+func UpdaterUpToDateBadge() string { return In(i18n.Locale()).UpdaterUpToDateBadge() }
+
+// UpdaterUpToDateBadge says "最新"
+// in the language of msgs.
+func (msgs Messages) UpdaterUpToDateBadge() string {
+	return Catalog.Format(msgs.locale, "updater_up_to_date_badge", nil)
+}
+
+// UpdaterUpToDateBody says "{app} {version} 是最新版本。"
+// in the language the app shows.
+func UpdaterUpToDateBody(app string, version string) string {
+	return In(i18n.Locale()).UpdaterUpToDateBody(app, version)
+}
+
+// UpdaterUpToDateBody says "{app} {version} 是最新版本。"
+// in the language of msgs.
+func (msgs Messages) UpdaterUpToDateBody(app string, version string) string {
+	return Catalog.Format(msgs.locale, "updater_up_to_date_body", map[string]any{"app": app, "version": version})
+}
+
+// UpdaterAvailable says "发现新版本"
+// in the language the app shows.
+func UpdaterAvailable() string { return In(i18n.Locale()).UpdaterAvailable() }
+
+// UpdaterAvailable says "发现新版本"
+// in the language of msgs.
+func (msgs Messages) UpdaterAvailable() string {
+	return Catalog.Format(msgs.locale, "updater_available", nil)
+}
+
+// UpdaterAvailableBody says "{app} {version} 现已推出，可立即下载安装并重启应用。"
+// in the language the app shows.
+func UpdaterAvailableBody(app string, version string) string {
+	return In(i18n.Locale()).UpdaterAvailableBody(app, version)
+}
+
+// UpdaterAvailableBody says "{app} {version} 现已推出，可立即下载安装并重启应用。"
+// in the language of msgs.
+func (msgs Messages) UpdaterAvailableBody(app string, version string) string {
+	return Catalog.Format(msgs.locale, "updater_available_body", map[string]any{"app": app, "version": version})
+}
+
+// UpdaterReleaseNotes says "更新说明"
+// in the language the app shows.
+func UpdaterReleaseNotes() string { return In(i18n.Locale()).UpdaterReleaseNotes() }
+
+// UpdaterReleaseNotes says "更新说明"
+// in the language of msgs.
+func (msgs Messages) UpdaterReleaseNotes() string {
+	return Catalog.Format(msgs.locale, "updater_release_notes", nil)
+}
+
+// UpdaterAutoDownload says "以后自动下载并安装更新"
+// in the language the app shows.
+func UpdaterAutoDownload() string { return In(i18n.Locale()).UpdaterAutoDownload() }
+
+// UpdaterAutoDownload says "以后自动下载并安装更新"
+// in the language of msgs.
+func (msgs Messages) UpdaterAutoDownload() string {
+	return Catalog.Format(msgs.locale, "updater_auto_download", nil)
+}
+
+// UpdaterSkip says "跳过此版本"
+// in the language the app shows.
+func UpdaterSkip() string { return In(i18n.Locale()).UpdaterSkip() }
+
+// UpdaterSkip says "跳过此版本"
+// in the language of msgs.
+func (msgs Messages) UpdaterSkip() string {
+	return Catalog.Format(msgs.locale, "updater_skip", nil)
+}
+
+// UpdaterRemindLater says "稍后提醒"
+// in the language the app shows.
+func UpdaterRemindLater() string { return In(i18n.Locale()).UpdaterRemindLater() }
+
+// UpdaterRemindLater says "稍后提醒"
+// in the language of msgs.
+func (msgs Messages) UpdaterRemindLater() string {
+	return Catalog.Format(msgs.locale, "updater_remind_later", nil)
+}
+
+// UpdaterInstallRelaunch says "立即更新并重启"
+// in the language the app shows.
+func UpdaterInstallRelaunch() string { return In(i18n.Locale()).UpdaterInstallRelaunch() }
+
+// UpdaterInstallRelaunch says "立即更新并重启"
+// in the language of msgs.
+func (msgs Messages) UpdaterInstallRelaunch() string {
+	return Catalog.Format(msgs.locale, "updater_install_relaunch", nil)
+}
+
+// UpdaterDownloading says "正在下载更新…"
+// in the language the app shows.
+func UpdaterDownloading() string { return In(i18n.Locale()).UpdaterDownloading() }
+
+// UpdaterDownloading says "正在下载更新…"
+// in the language of msgs.
+func (msgs Messages) UpdaterDownloading() string {
+	return Catalog.Format(msgs.locale, "updater_downloading", nil)
+}
+
+// UpdaterConnecting says "正在连接更新服务器…"
+// in the language the app shows.
+func UpdaterConnecting() string { return In(i18n.Locale()).UpdaterConnecting() }
+
+// UpdaterConnecting says "正在连接更新服务器…"
+// in the language of msgs.
+func (msgs Messages) UpdaterConnecting() string {
+	return Catalog.Format(msgs.locale, "updater_connecting", nil)
+}
+
+// UpdaterProgressMb says "{done} MB / {total} MB"
+// in the language the app shows.
+func UpdaterProgressMb(done string, total string) string {
+	return In(i18n.Locale()).UpdaterProgressMb(done, total)
+}
+
+// UpdaterProgressMb says "{done} MB / {total} MB"
+// in the language of msgs.
+func (msgs Messages) UpdaterProgressMb(done string, total string) string {
+	return Catalog.Format(msgs.locale, "updater_progress_mb", map[string]any{"done": done, "total": total})
+}
+
+// UpdaterInstalling says "正在验证并安装更新…"
+// in the language the app shows.
+func UpdaterInstalling() string { return In(i18n.Locale()).UpdaterInstalling() }
+
+// UpdaterInstalling says "正在验证并安装更新…"
+// in the language of msgs.
+func (msgs Messages) UpdaterInstalling() string {
+	return Catalog.Format(msgs.locale, "updater_installing", nil)
+}
+
+// UpdaterInstallingBody says "正在校验签名并准备替换应用，请稍候。"
+// in the language the app shows.
+func UpdaterInstallingBody() string { return In(i18n.Locale()).UpdaterInstallingBody() }
+
+// UpdaterInstallingBody says "正在校验签名并准备替换应用，请稍候。"
+// in the language of msgs.
+func (msgs Messages) UpdaterInstallingBody() string {
+	return Catalog.Format(msgs.locale, "updater_installing_body", nil)
+}
+
+// UpdaterReady says "新版本已就绪"
+// in the language the app shows.
+func UpdaterReady() string { return In(i18n.Locale()).UpdaterReady() }
+
+// UpdaterReady says "新版本已就绪"
+// in the language of msgs.
+func (msgs Messages) UpdaterReady() string {
+	return Catalog.Format(msgs.locale, "updater_ready", nil)
+}
+
+// UpdaterReadyBadge says "已下载"
+// in the language the app shows.
+func UpdaterReadyBadge() string { return In(i18n.Locale()).UpdaterReadyBadge() }
+
+// UpdaterReadyBadge says "已下载"
+// in the language of msgs.
+func (msgs Messages) UpdaterReadyBadge() string {
+	return Catalog.Format(msgs.locale, "updater_ready_badge", nil)
+}
+
+// UpdaterReadyBody says "{app} {version} 已下载并校验完成，立即重启即可使用。"
+// in the language the app shows.
+func UpdaterReadyBody(app string, version string) string {
+	return In(i18n.Locale()).UpdaterReadyBody(app, version)
+}
+
+// UpdaterReadyBody says "{app} {version} 已下载并校验完成，立即重启即可使用。"
+// in the language of msgs.
+func (msgs Messages) UpdaterReadyBody(app string, version string) string {
+	return Catalog.Format(msgs.locale, "updater_ready_body", map[string]any{"app": app, "version": version})
+}
+
+// UpdaterLater says "稍后"
+// in the language the app shows.
+func UpdaterLater() string { return In(i18n.Locale()).UpdaterLater() }
+
+// UpdaterLater says "稍后"
+// in the language of msgs.
+func (msgs Messages) UpdaterLater() string {
+	return Catalog.Format(msgs.locale, "updater_later", nil)
+}
+
+// UpdaterRelaunch says "立即重新启动"
+// in the language the app shows.
+func UpdaterRelaunch() string { return In(i18n.Locale()).UpdaterRelaunch() }
+
+// UpdaterRelaunch says "立即重新启动"
+// in the language of msgs.
+func (msgs Messages) UpdaterRelaunch() string {
+	return Catalog.Format(msgs.locale, "updater_relaunch", nil)
+}
+
+// UpdaterUnavailable says "无法检查自动更新"
+// in the language the app shows.
+func UpdaterUnavailable() string { return In(i18n.Locale()).UpdaterUnavailable() }
+
+// UpdaterUnavailable says "无法检查自动更新"
+// in the language of msgs.
+func (msgs Messages) UpdaterUnavailable() string {
+	return Catalog.Format(msgs.locale, "updater_unavailable", nil)
+}
+
+// UpdaterUnavailableDev says "当前为开发构建，不会自行更新。"
+// in the language the app shows.
+func UpdaterUnavailableDev() string { return In(i18n.Locale()).UpdaterUnavailableDev() }
+
+// UpdaterUnavailableDev says "当前为开发构建，不会自行更新。"
+// in the language of msgs.
+func (msgs Messages) UpdaterUnavailableDev() string {
+	return Catalog.Format(msgs.locale, "updater_unavailable_dev", nil)
+}
+
+// UpdaterUnavailableReadonly says "{app} 无法在当前安装位置写入更新文件。"
+// in the language the app shows.
+func UpdaterUnavailableReadonly(app string) string {
+	return In(i18n.Locale()).UpdaterUnavailableReadonly(app)
+}
+
+// UpdaterUnavailableReadonly says "{app} 无法在当前安装位置写入更新文件。"
+// in the language of msgs.
+func (msgs Messages) UpdaterUnavailableReadonly(app string) string {
+	return Catalog.Format(msgs.locale, "updater_unavailable_readonly", map[string]any{"app": app})
+}
+
+// UpdaterError says "更新出错"
+// in the language the app shows.
+func UpdaterError() string { return In(i18n.Locale()).UpdaterError() }
+
+// UpdaterError says "更新出错"
+// in the language of msgs.
+func (msgs Messages) UpdaterError() string {
+	return Catalog.Format(msgs.locale, "updater_error", nil)
+}
+
+// UpdaterErrorCheck says "检查更新时出现问题，请稍后重试。"
+// in the language the app shows.
+func UpdaterErrorCheck() string { return In(i18n.Locale()).UpdaterErrorCheck() }
+
+// UpdaterErrorCheck says "检查更新时出现问题，请稍后重试。"
+// in the language of msgs.
+func (msgs Messages) UpdaterErrorCheck() string {
+	return Catalog.Format(msgs.locale, "updater_error_check", nil)
+}
+
+// UpdaterErrorInstall says "下载或安装更新时出现问题，请稍后重试。"
+// in the language the app shows.
+func UpdaterErrorInstall() string { return In(i18n.Locale()).UpdaterErrorInstall() }
+
+// UpdaterErrorInstall says "下载或安装更新时出现问题，请稍后重试。"
+// in the language of msgs.
+func (msgs Messages) UpdaterErrorInstall() string {
+	return Catalog.Format(msgs.locale, "updater_error_install", nil)
+}
+
+// UpdaterRetry says "重新检查"
+// in the language the app shows.
+func UpdaterRetry() string { return In(i18n.Locale()).UpdaterRetry() }
+
+// UpdaterRetry says "重新检查"
+// in the language of msgs.
+func (msgs Messages) UpdaterRetry() string {
+	return Catalog.Format(msgs.locale, "updater_retry", nil)
+}
+
+// UpdaterInvalidRedirect says "更新地址重定向异常"
+// in the language the app shows.
+func UpdaterInvalidRedirect() string { return In(i18n.Locale()).UpdaterInvalidRedirect() }
+
+// UpdaterInvalidRedirect says "更新地址重定向异常"
+// in the language of msgs.
+func (msgs Messages) UpdaterInvalidRedirect() string {
+	return Catalog.Format(msgs.locale, "updater_invalid_redirect", nil)
+}
+
+// UpdaterResourceUnavailable says "更新资源不可用 {url}（{status}）"
+// in the language the app shows.
+func UpdaterResourceUnavailable(url string, status string) string {
+	return In(i18n.Locale()).UpdaterResourceUnavailable(url, status)
+}
+
+// UpdaterResourceUnavailable says "更新资源不可用 {url}（{status}）"
+// in the language of msgs.
+func (msgs Messages) UpdaterResourceUnavailable(url string, status string) string {
+	return Catalog.Format(msgs.locale, "updater_resource_unavailable", map[string]any{"url": url, "status": status})
+}
+
+// UpdaterInvalidManifest says "更新清单无效"
+// in the language the app shows.
+func UpdaterInvalidManifest() string { return In(i18n.Locale()).UpdaterInvalidManifest() }
+
+// UpdaterInvalidManifest says "更新清单无效"
+// in the language of msgs.
+func (msgs Messages) UpdaterInvalidManifest() string {
+	return Catalog.Format(msgs.locale, "updater_invalid_manifest", nil)
+}
+
+// UpdaterInvalidDeltaManifest says "增量更新清单无效"
+// in the language the app shows.
+func UpdaterInvalidDeltaManifest() string { return In(i18n.Locale()).UpdaterInvalidDeltaManifest() }
+
+// UpdaterInvalidDeltaManifest says "增量更新清单无效"
+// in the language of msgs.
+func (msgs Messages) UpdaterInvalidDeltaManifest() string {
+	return Catalog.Format(msgs.locale, "updater_invalid_delta_manifest", nil)
+}
+
+// UpdaterInvalidPackageUrl says "更新包地址无效"
+// in the language the app shows.
+func UpdaterInvalidPackageUrl() string { return In(i18n.Locale()).UpdaterInvalidPackageUrl() }
+
+// UpdaterInvalidPackageUrl says "更新包地址无效"
+// in the language of msgs.
+func (msgs Messages) UpdaterInvalidPackageUrl() string {
+	return Catalog.Format(msgs.locale, "updater_invalid_package_url", nil)
 }

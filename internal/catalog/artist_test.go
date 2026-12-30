@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 func day(y int, m int, d int) domain.Date { return domain.Date{Year: y, Month: time.Month(m), Day: d} }

@@ -1,15 +1,9 @@
 package views
 
 import (
-	"github.com/egoist/mygo/ui"
-
-	icons "jpop-live-calendar/packages/spotlight-icons"
-	"jpop-live-calendar/packages/spotlight-icons/mygoicons"
-
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/geo"
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/internal/geo"
+	"livedoki/locales"
 )
 
 // The place filters use Japan's usual regions and the capital city of each,
@@ -170,34 +164,6 @@ func hasString(xs []string, s string) bool {
 		}
 	}
 	return false
-}
-
-// placeSelect is a filter's drop-down: it binds a stable ID while showing
-// the label of the language the app shows, which ui.Select cannot, as it
-// binds the string it shows.
-func placeSelect(c *ui.Context, selected *string, ids []string, label func(string) string, aria string, width float32) {
-	sel := ui.SelectBase(c, selected)
-	sel.Trigger.Width(width).Padding(6, 10).Gap(6).Radius(theme.Radius).Border(1, theme.MistGray).
-		AlignItems(ui.Center).Label(aria)
-	if sel.Trigger.Hovered() {
-		sel.Trigger.Background(theme.Hover)
-	}
-	sel.Trigger.Children(func() {
-		ui.Text(c, label(*selected)).Grow(1).Shrink(1).SingleLine()
-		mygoicons.Image(c, icons.Next, 12).Rotate(90).Opacity(0.6)
-	})
-	sel.Popup(func(panel ui.Element) {
-		panel.Padding(4).Radius(theme.Radius).Background(theme.CloudWhite).Border(1, theme.MistGray)
-		for _, id := range ids {
-			item := sel.Item(id).Padding(6, 9).Radius(4)
-			if item.Highlighted() {
-				item.Background(theme.GlassSelected)
-			}
-			item.Children(func() {
-				ui.Text(c, label(id))
-			})
-		}
-	})
 }
 
 // entryPrefectures is every prefecture an entry happens in: a show has one,

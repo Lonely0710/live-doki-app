@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -16,12 +17,13 @@ import (
 
 	"golang.org/x/text/encoding/htmlindex"
 
-	"jpop-live-calendar/internal/sources"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/buildinfo"
+	"livedoki/internal/sources"
+	"livedoki/locales"
 )
 
 // UserAgent identifies the app to the sites it reads.
-const UserAgent = "LiveCalendar/1.0 (+personal calendar; respects robots.txt)"
+const UserAgent = "LiveCalendar/" + buildinfo.Version + " (+personal calendar; respects robots.txt)"
 
 // Fetcher gets public pages politely:
 //   - it obeys robots.txt (cached per host for a day);
@@ -43,8 +45,10 @@ type Fetcher struct {
 }
 
 type hostState struct {
-	mu       sync.Mutex // serializes requests to the host
-	last     time.Time
+	slot     chan struct{} // serializes requests without blocking cancellation
+	last     time.Time     // completion of the previous request
+	started  time.Time
+	spacing  time.Duration
 	robots   *robots
 	robotsAt time.Time
 }
@@ -102,7 +106,7 @@ func (f *Fetcher) host(h string) *hostState {
 	}
 	s, ok := f.hosts[h]
 	if !ok {
-		s = &hostState{}
+		s = &hostState{slot: make(chan struct{}, 1)}
 		f.hosts[h] = s
 	}
 	return s
@@ -117,28 +121,91 @@ func (f *Fetcher) ua() string {
 
 // Get implements sources.Getter.
 func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error) {
+	return f.get(ctx, raw, nil, 0, textPage)
+}
+
+// GetPage uses only validators belonging to a successfully stored website
+// page. The same URL can also be read by a different source or parser.
+func (f *Fetcher) GetPage(ctx context.Context, raw, etag, modified string) (*sources.Response, error) {
+	return f.GetWebsitePage(ctx, raw, etag, modified, 0)
+}
+
+// GetWebsitePage applies the site's configured spacing to actual request
+// starts under the host lock, including concurrent LIVE and NEWS sources.
+func (f *Fetcher) GetWebsitePage(ctx context.Context, raw, etag, modified string, spacing time.Duration) (*sources.Response, error) {
+	return f.get(ctx, raw, &validators{etag: etag, lastModified: modified}, spacing, textPage)
+}
+
+// GetArtwork shares robots checks and host pacing with page requests. Large
+// concert visuals have a separate binary limit and need no charset decoding.
+func (f *Fetcher) GetArtwork(ctx context.Context, raw string) (*sources.Response, error) {
+	return f.get(ctx, raw, &validators{}, 0, artworkPage)
+}
+
+type pageKind int
+
+const (
+	textPage pageKind = iota
+	artworkPage
+	referencePage
+)
+
+// GetReference reads exactly the official address approved by discovery.
+// Do not follow a redirect into a login, a ticket platform or another host.
+func (f *Fetcher) GetReference(ctx context.Context, raw string) (*sources.Response, error) {
+	return f.get(ctx, raw, &validators{}, 0, referencePage)
+}
+func (f *Fetcher) get(ctx context.Context, raw string, page *validators, spacing time.Duration, kind pageKind) (*sources.Response, error) {
+	artwork := kind == artworkPage
+	client := f.Client
+	if kind == referencePage {
+		strict := *client
+		strict.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+		client = &strict
+	}
 	u, err := url.Parse(raw)
 	if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
 		return nil, errors.New(locales.CrawlBadUrl(raw))
 	}
 	hs := f.host(u.Host)
-	hs.mu.Lock()
-	defer hs.mu.Unlock()
+	select {
+	case hs.slot <- struct{}{}:
+		defer func() { <-hs.slot }()
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
 
 	if !f.IgnoreRobots {
+		f.mu.Lock()
+		rules, robotsAt := hs.robots, hs.robotsAt
+		f.mu.Unlock()
 		ttl := robotsCacheTTL
-		if hs.robots != nil && hs.robots.unavailable {
+		if rules != nil && rules.unavailable {
 			ttl = robotsRetryTTL
 		}
-		if hs.robots == nil || time.Since(hs.robotsAt) > ttl {
-			hs.robots = f.loadRobots(ctx, hs, u)
+		if rules == nil || time.Since(robotsAt) > ttl {
+			if err := f.wait(ctx, hs, spacing); err != nil {
+				return nil, err
+			}
+			hs.started, hs.spacing = time.Now(), spacing
+			rules = f.loadRobots(ctx, hs, u)
+			hs.last = time.Now()
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+			f.mu.Lock()
+			hs.robots = rules
 			hs.robotsAt = time.Now()
+			f.mu.Unlock()
 		}
-		if !hs.robots.allowed(u.RequestURI()) {
-			if hs.robots.unavailable {
+		if !rules.allowed(u.RequestURI()) {
+			if rules.unavailable {
 				reason := locales.CrawlUnreadable()
-				if hs.robots.status != 0 {
-					reason = fmt.Sprintf("HTTP %d", hs.robots.status)
+				if rules.status != 0 {
+					reason = fmt.Sprintf("HTTP %d", rules.status)
 				}
 				msg := locales.CrawlRetry(locales.CrawlRobotsUnavailable(), reason, raw)
 				return nil, retryError{target: ErrRobotsUnavailable, msg: msg}
@@ -147,9 +214,14 @@ func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error
 		}
 	}
 
-	f.mu.Lock()
-	v := f.cache[raw]
-	f.mu.Unlock()
+	var v validators
+	if page != nil {
+		v = *page
+	} else {
+		f.mu.Lock()
+		v = f.cache[raw]
+		f.mu.Unlock()
+	}
 	var resp *http.Response
 	var body []byte
 	retries := f.Retries
@@ -157,7 +229,7 @@ func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error
 		retries = 2
 	}
 	for attempt := 0; ; attempt++ {
-		if err := f.wait(ctx, hs); err != nil {
+		if err := f.wait(ctx, hs, spacing); err != nil {
 			return nil, err
 		}
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, raw, nil)
@@ -172,20 +244,30 @@ func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error
 		if v.lastModified != "" {
 			req.Header.Set("If-Modified-Since", v.lastModified)
 		}
-		resp, err = f.Client.Do(req)
-		hs.last = time.Now()
+		hs.started, hs.spacing = time.Now(), spacing
+		resp, err = client.Do(req)
+		if err == nil && kind == referencePage && resp.StatusCode >= 300 && resp.StatusCode < 400 {
+			resp.Body.Close()
+			hs.last = time.Now()
+			return nil, errors.New(locales.CrawlStatus(resp.Status))
+		}
 		retry := err != nil || resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500
 		if !retry {
-			body, err = f.read(resp)
+			body, err = f.read(resp, artwork)
 			resp.Body.Close()
-			if err != nil {
+			hs.last = time.Now()
+			if err == nil {
+				break
+			}
+			// Headers can arrive before a large timetable stalls or a
+			// connection is truncated. Retry reads, never a size refusal.
+			if _, ok := err.(bodyReadError); !ok || attempt >= retries || ctx.Err() != nil || resp.StatusCode >= 400 {
 				return nil, err
 			}
-			break
-		}
-		if resp != nil {
+		} else if resp != nil {
 			resp.Body.Close()
 		}
+		hs.last = time.Now()
 		if attempt >= retries || ctx.Err() != nil {
 			if err != nil {
 				return nil, errors.New(locales.CrawlNetwork(err.Error()))
@@ -206,7 +288,7 @@ func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error
 		}
 	}
 
-	out := &sources.Response{URL: raw, Status: resp.StatusCode}
+	out := &sources.Response{URL: raw, Status: resp.StatusCode, MaxAge: parseMaxAge(resp.Header.Get("Cache-Control"))}
 	switch {
 	case resp.StatusCode == http.StatusNotModified:
 		out.NotModified = true
@@ -216,8 +298,14 @@ func (f *Fetcher) Get(ctx context.Context, raw string) (*sources.Response, error
 		return nil, errors.New(locales.CrawlStatus(resp.Status))
 	}
 	out.Body = body
-	out.Text = decode(body, resp.Header.Get("Content-Type"))
+	if !artwork {
+		out.Text = decode(body, resp.Header.Get("Content-Type"))
+	}
 	nv := validators{etag: resp.Header.Get("ETag"), lastModified: resp.Header.Get("Last-Modified")}
+	if page != nil {
+		out.ETag, out.LastModified = nv.etag, nv.lastModified
+		return out, nil
+	}
 	if nv.etag == "" && nv.lastModified == "" {
 		nv = v
 	}
@@ -252,7 +340,7 @@ func (f *Fetcher) SetValidators(raw, etag, lastModified string) {
 	f.cache[raw] = v
 }
 
-func (f *Fetcher) wait(ctx context.Context, hs *hostState) error {
+func (f *Fetcher) wait(ctx context.Context, hs *hostState, spacing time.Duration) error {
 	d := f.Delay
 	if d == 0 {
 		d = time.Second
@@ -260,17 +348,38 @@ func (f *Fetcher) wait(ctx context.Context, hs *hostState) error {
 	if hs.last.IsZero() {
 		return nil
 	}
-	return sleepCtx(ctx, time.Until(hs.last.Add(d)))
+	return sleepCtx(ctx, time.Until(hs.nextRequest(d, spacing)))
 }
 
-func (f *Fetcher) read(resp *http.Response) ([]byte, error) {
+// Never overlap requests or shorten the post-response cooldown. Slow
+// responses already account for part of the start-to-start interval.
+func (hs *hostState) nextRequest(cooldown, spacing time.Duration) time.Time {
+	next := hs.last.Add(cooldown)
+	if t := hs.started.Add(max(hs.spacing, spacing)); t.After(next) {
+		return t
+	}
+	return next
+}
+
+type bodyReadError struct{ error }
+
+func (e bodyReadError) Error() string { return locales.CrawlReadFailed(e.error.Error()) }
+func (e bodyReadError) Unwrap() error { return e.error }
+
+func (f *Fetcher) read(resp *http.Response, artwork bool) ([]byte, error) {
 	max := f.MaxBytes
 	if max == 0 {
 		max = 4 << 20
+		if artwork {
+			max = 16 << 20
+		}
+	}
+	if artwork && resp.ContentLength > max {
+		return nil, errors.New(locales.CrawlTooLarge(int(max >> 20)))
 	}
 	b, err := io.ReadAll(io.LimitReader(resp.Body, max+1))
 	if err != nil {
-		return nil, errors.New(locales.CrawlReadFailed(err.Error()))
+		return nil, bodyReadError{err}
 	}
 	if int64(len(b)) > max {
 		return nil, errors.New(locales.CrawlTooLarge(int(max >> 20)))
@@ -295,7 +404,23 @@ func sleepCtx(ctx context.Context, d time.Duration) error {
 var (
 	xmlEncRe  = regexp.MustCompile(`^<\?xml[^>]*encoding=["']([A-Za-z0-9_\-]+)["']`)
 	metaEncRe = regexp.MustCompile(`(?i)<meta[^>]+charset=["']?([A-Za-z0-9_\-]+)`)
+	maxAgeRe  = regexp.MustCompile(`(?i)(?:^|,)\s*max-age\s*=\s*(\d+)`)
 )
+
+func parseMaxAge(cc string) time.Duration {
+	m := maxAgeRe.FindStringSubmatch(cc)
+	if m == nil {
+		return 0
+	}
+	sec, err := strconv.Atoi(m[1])
+	if err != nil || sec <= 0 {
+		return 0
+	}
+	if sec > 3600 {
+		sec = 3600
+	}
+	return time.Duration(sec) * time.Second
+}
 
 // decode converts a body to UTF-8 using the Content-Type, the XML
 // declaration or a <meta charset>; it assumes UTF-8 otherwise.

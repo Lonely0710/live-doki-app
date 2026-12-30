@@ -1,12 +1,7 @@
 package config
 
 import (
-	"encoding/json"
-	"errors"
 	"fmt"
-	"io/fs"
-	"os"
-	"path/filepath"
 	"time"
 )
 
@@ -16,24 +11,32 @@ const (
 	WeekStartSunday = "sun"
 )
 
-// Prefs are the choices kept across launches that are not part of the
-// sources: the first column of the calendar's week and the app icon.
+// The desktop appearance material, as prefs.json spells it.
+const (
+	MaterialAuto  = ""      // follow default (Liquid Glass where available)
+	MaterialGlass = "glass" // Liquid Glass chrome with light sheen
+	MaterialPaper = "paper" // warm opaque paper with soft shadow cards
+)
+
+const DefaultReminderDays = 3
+
+// Prefs are the choices kept across launches independently of sources.
 type Prefs struct {
 	WeekStart string `json:"week_start"`
+	// Missing in older profiles. An explicit zero turns reminders off.
+	ReminderDays *int `json:"reminder_days,omitempty"`
 	// AppIcon is the key of the icon chosen in 设置 (resources/appicons);
 	// empty or unknown is the built-in icon. It is not checked here, so a
 	// key a later version drops falls back instead of failing the file.
 	AppIcon string `json:"app_icon,omitempty"`
+	// Material selects between Liquid Glass and warm paper solid mode.
+	Material string `json:"material,omitempty"`
 }
 
 // PrefsPath is the file of the preferences. It sits next to the user's
 // sources.yaml, as locale.json and pins.json do.
 func PrefsPath() (string, error) {
-	p, err := UserPath()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(filepath.Dir(p), "prefs.json"), nil
+	return dataPath("prefs.json")
 }
 
 // LoadPrefs reads prefs.json; a missing file keeps the defaults, a week
@@ -43,15 +46,8 @@ func LoadPrefs() (Prefs, error) {
 	if err != nil {
 		return Prefs{}, err
 	}
-	b, err := os.ReadFile(p)
-	if errors.Is(err, fs.ErrNotExist) {
-		return Prefs{WeekStart: WeekStartMonday}, nil
-	}
-	if err != nil {
-		return Prefs{}, err
-	}
 	var f Prefs
-	if err := json.Unmarshal(b, &f); err != nil {
+	if err := readJSON(p, &f); err != nil {
 		return Prefs{}, err
 	}
 	if f.WeekStart == "" {
@@ -60,7 +56,32 @@ func LoadPrefs() (Prefs, error) {
 	if f.WeekStart != WeekStartMonday && f.WeekStart != WeekStartSunday {
 		return Prefs{}, fmt.Errorf("prefs.json: unknown week_start %q", f.WeekStart)
 	}
+	if f.Material != MaterialAuto && f.Material != MaterialGlass && f.Material != MaterialPaper {
+		return Prefs{}, fmt.Errorf("prefs.json: unknown material %q", f.Material)
+	}
+	if f.ReminderDays != nil && !validReminderDays(*f.ReminderDays) {
+		f.ReminderDays = nil
+	}
 	return f, nil
+}
+
+func validReminderDays(days int) bool {
+	return days == 0 || days == 1 || days == DefaultReminderDays || days == 7
+}
+
+func SaveReminderDays(days int) error {
+	if !validReminderDays(days) {
+		return fmt.Errorf("prefs.json: unsupported reminder_days %d", days)
+	}
+	return savePrefs(func(p *Prefs) { p.ReminderDays = &days })
+}
+
+// MaterialMode returns the effective material mode, defaulting to glass.
+func (p Prefs) MaterialMode() string {
+	if p.Material == MaterialPaper {
+		return MaterialPaper
+	}
+	return MaterialGlass
 }
 
 // Weekday is the first column the preferences ask for.
@@ -87,6 +108,17 @@ func SaveAppIcon(key string) error {
 	return savePrefs(func(p *Prefs) { p.AppIcon = key })
 }
 
+// SaveMaterial writes the interface material mode, keeping the rest of the
+// preferences as they were.
+func SaveMaterial(mode string) error {
+	switch mode {
+	case MaterialAuto, MaterialGlass, MaterialPaper:
+	default:
+		return fmt.Errorf("prefs.json: unknown material %q", mode)
+	}
+	return savePrefs(func(p *Prefs) { p.Material = mode })
+}
+
 // savePrefs changes prefs.json with edit. The file is read as it is, not
 // through LoadPrefs: a value LoadPrefs refuses must not cost the others.
 func savePrefs(edit func(*Prefs)) error {
@@ -95,27 +127,9 @@ func savePrefs(edit func(*Prefs)) error {
 		return err
 	}
 	var prefs Prefs
-	if b, err := os.ReadFile(p); err == nil {
-		if json.Unmarshal(b, &prefs) != nil {
-			prefs = Prefs{}
-		}
+	if err := readJSON(p, &prefs); err != nil {
+		prefs = Prefs{}
 	}
 	edit(&prefs)
-	b, err := json.MarshalIndent(prefs, "", "  ")
-	if err != nil {
-		return err
-	}
-	b = append(b, '\n')
-	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-		return err
-	}
-	tmp := p + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, p); err != nil {
-		os.Remove(tmp)
-		return err
-	}
-	return nil
+	return writeJSON(p, prefs)
 }

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 // Demo serves fictional announcements, dated around today, in the layout

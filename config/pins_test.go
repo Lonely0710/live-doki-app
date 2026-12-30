@@ -9,10 +9,7 @@ import (
 )
 
 func TestUserPathPerPlatform(t *testing.T) {
-	home := t.TempDir()
-	t.Setenv("HOME", home)
-	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
-	t.Setenv("AppData", filepath.Join(home, "AppData"))
+	home := isolateUserData(t)
 	p, err := UserPath()
 	if err != nil {
 		t.Fatal(err)
@@ -20,11 +17,11 @@ func TestUserPathPerPlatform(t *testing.T) {
 	var want string
 	switch runtime.GOOS {
 	case "darwin":
-		want = filepath.Join(home, "Library", "Application Support", "Live Calendar", "sources.yaml")
+		want = filepath.Join(home, "Library", "Application Support", "LiveDoki", "sources.yaml")
 	case "windows":
-		want = filepath.Join(home, "AppData", "Live Calendar", "sources.yaml")
+		want = filepath.Join(home, "AppData", "LiveDoki", "sources.yaml")
 	default:
-		want = filepath.Join(home, ".config", "Live Calendar", "sources.yaml")
+		want = filepath.Join(home, ".config", "LiveDoki", "sources.yaml")
 	}
 	if p != want {
 		t.Fatalf("UserPath = %q, want %q", p, want)
@@ -32,10 +29,7 @@ func TestUserPathPerPlatform(t *testing.T) {
 }
 
 func TestPinsRoundTrip(t *testing.T) {
-	home := t.TempDir()
-	t.Setenv("HOME", home)
-	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
-	t.Setenv("AppData", filepath.Join(home, "AppData"))
+	isolateUserData(t)
 	if ids, err := LoadPins(); err != nil || len(ids) != 0 {
 		t.Fatalf("no pins yet: %v %v", ids, err)
 	}

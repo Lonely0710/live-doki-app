@@ -11,7 +11,7 @@ import (
 	"context"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 // Response is a fetched page, already decoded to UTF-8.
@@ -23,6 +23,7 @@ type Response struct {
 	NotModified  bool   // 304: the cached copy is still current
 	ETag         string // the validators of the response, for a cached copy
 	LastModified string
+	MaxAge       time.Duration // parsed from Cache-Control: max-age=<n>
 }
 
 // Getter fetches pages politely (robots.txt, rate limits, conditional
@@ -36,6 +37,20 @@ type Env struct {
 	Get   Getter
 	Known func(url string) bool // full text already stored; may be nil
 	Now   func() time.Time
+
+	// BatchStarted is the common ordering fallback for undated pages.
+	// Keep FetchedAt independent so it still records the actual response.
+	BatchStarted time.Time
+
+	// Website and API refreshes. Previous is read-only across a whole run.
+	Automatic    bool // scheduled, not a manual refresh
+	ReviewList   bool // an important date requires a current list or API body
+	Reviews      map[string]Review
+	LastDay      map[string]domain.Date
+	OnPage       func(domain.PublicAnnouncement) // synchronous early delivery during a scan
+	Previous     *SiteState
+	ForceDetails bool
+	Upcoming     map[string]domain.Date // next show or ticket date by public URL
 }
 
 func (e Env) now() time.Time {
@@ -49,6 +64,7 @@ func (e Env) known(url string) bool { return e.Known != nil && e.Known(url) }
 
 // Result is what one fetch of a source produced.
 type Result struct {
+	Site          *SiteState
 	Announcements []domain.PublicAnnouncement
 	NotModified   bool     // nothing changed since the last fetch
 	Warnings      []string // problems that did not stop the fetch

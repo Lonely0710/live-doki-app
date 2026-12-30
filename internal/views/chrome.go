@@ -3,61 +3,40 @@ package views
 import (
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 
-	"github.com/egoist/mygo/i18n"
 	"github.com/egoist/mygo/ui"
 
-	icons "jpop-live-calendar/packages/spotlight-icons"
-	"jpop-live-calendar/packages/spotlight-icons/mygoicons"
-
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/buildinfo"
+	"livedoki/internal/domain"
+	"livedoki/internal/icons"
+	"livedoki/internal/theme"
+	"livedoki/locales"
 )
 
 type navItem struct {
-	id      string // the item's ID in the ui.Sidebar
-	icon    icons.Name
-	line    icons.Name    // drawn while the item is not chosen, when it has one
+	id      string        // the item's ID in the ui.Sidebar
 	label   func() string // in the language the app shows
 	section Section
-	mode    Mode // for calendar items
-	// ownColors keeps the icon's own colors while the item is chosen; it
-	// is drawn in the sidebar's ink when it is not, as the others are.
-	ownColors bool
 }
 
 var navItems = []navItem{
-	{"calendar", icons.Calendar, "", locales.NavCalendar, SectionCalendar, ModeMonth, false},
-	{"list", icons.List, "", locales.NavList, SectionCalendar, ModeAgenda, false},
-	// The map's colored drawing is a solid shape in ink; its line drawing
-	// keeps the row as light as the others while it is not chosen.
-	{"map", icons.MapRoute, icons.MapRouteLinear, locales.NavMap, SectionMap, 0, true},
-	{"artists", icons.Artist, "", locales.NavArtists, SectionArtists, 0, false},
-	{"sources", icons.DataStatus, "", locales.NavSources, SectionSources, 0, false},
+	{"calendar", locales.NavCalendar, SectionCalendar},
+	{"map", locales.NavMap, SectionMap},
+	{"artists", locales.NavArtists, SectionArtists},
+	{"sources", locales.NavSources, SectionSources},
 }
 
-var settingsItem = navItem{"settings", icons.Settings, "", locales.NavSettings, SectionSettings, 0, false}
+var settingsItem = navItem{"settings", locales.NavSettings, SectionSettings}
 
-// languageItem is the language entry at the bottom of the sidebar: it
-// opens the language's popover instead of a page.
-var languageItem = navItem{"language", icons.Globe, "", locales.NavLanguage, -1, 0, false}
+// footerItems are the items at the bottom of the expanded sidebar.
+var footerItems = []navItem{settingsItem}
 
-// accountItem is the user's entry at the bottom of the sidebar, above the
-// settings: it opens the account's popover instead of a page.
-var accountItem = navItem{"account", icons.Account, "", locales.NavAccount, -1, 0, false}
-
-// footerItems are the items at the bottom of the sidebar and the rail.
-var footerItems = []navItem{languageItem, accountItem, settingsItem}
-
-// navID is the ID of the sidebar's item the page and the view are.
+// navID is the ID of the navigation item matching the current page.
 func (a *App) navID() string {
 	switch a.section {
 	case SectionCalendar:
-		if Mode(a.mode) == ModeAgenda {
-			return "list"
-		}
 		return "calendar"
 	case SectionArtists:
 		return "artists"
@@ -69,7 +48,7 @@ func (a *App) navID() string {
 	return "settings"
 }
 
-// navigate goes to the page of the sidebar's item id.
+// navigate goes to the page of the navigation item id.
 func (a *App) navigate(id string) {
 	for _, it := range append(navItems, settingsItem) {
 		if it.id != id {
@@ -80,574 +59,996 @@ func (a *App) navigate(id string) {
 			// inspector opens on the prefecture chosen last.
 			a.entryID = ""
 		}
-		a.section = it.section
-		a.tourPickOpen = false
-		if it.section == SectionCalendar {
-			if it.mode == ModeAgenda {
-				a.setMode(ModeAgenda)
-			} else if Mode(a.mode) == ModeAgenda {
-				a.setMode(ModeMonth)
+		if it.section != a.section {
+			a.srcWall = nil
+			if a.section == SectionSources && !a.wallPool.ready {
+				clear(a.wallLibrary)
+			}
+			if it.section == SectionSettings {
+				a.imageCache.dirty = true
+				a.requestImageCacheStats()
+			}
+			if it.section == SectionSources {
+				a.beginSourceVisit()
 			}
 		}
+		a.section = it.section
+		a.filterOpen = false
+		a.tourPickOpen = false
+		a.deadlinesOpen = false
 	}
 }
 
 // navList is a ui.Sidebar of items, the source list of MyGo: the arrows
-// choose among them while it has the focus. With compact, the items
-// show only their icons, their labels in tooltips: the rail.
-func (a *App) navList(c *ui.Context, items []navItem, title string, compact bool) {
+// choose among them while it has the focus.
+func (a *App) navList(c *ui.Context, items []navItem, title string) {
 	sel := a.navID()
 	var rowItems []ui.Element
 	var rowNav []navItem
 	sb := ui.Sidebar(c, &sel, func() {
-		build := func() {
-			for _, it := range items {
-				label := it.label()
-				if compact {
-					label = ""
-				}
-				// The icon is painted below rather than handed to MyGo,
-				// which draws it at 16: a sidebar that tightens into a rail
-				// wants it as large as the rail's own.
-				item := ui.SidebarItem(c, it.id, nil, label).Height(theme.NavRowH)
-				if compact {
-					item.Padding(0)
-				} else {
-					item.Padding(6, 10, 6, theme.NavTextLeft)
-				}
-				rowItems = append(rowItems, item)
-				rowNav = append(rowNav, it)
-				if compact {
-					item.Label(it.label()).Tooltip(it.label())
-				}
-				if it.id == accountItem.id {
-					if a.userOpen {
-						item.Background(theme.GlassSelected)
-					}
-					ui.Popover(c, item, &a.userOpen, func() { a.userPanel(c) })
-				}
-				if it.id == languageItem.id {
-					if a.langOpen {
-						item.Background(theme.GlassSelected)
-					}
-					ui.Popover(c, item, &a.langOpen, func() { a.languagePanel(c) })
-				}
-				if b := a.badge(it); b != "" {
-					item.Children(func() {
-						badge := ui.Badge(c, b).Background(theme.StatusError).TextColor(theme.CloudWhite)
-						if compact {
-							badge.Absolute().Top(1).Right(1).FontSize(9)
-						}
-					})
-				}
+		for _, it := range items {
+			// The icon is painted below rather than handed to MyGo,
+			// keeping exact spacing and Jelly hover motion.
+			item := ui.SidebarItem(c, it.id, nil, it.label()).Height(theme.NavRowH).
+				Padding(6, 10, 6, theme.NavTextLeft).Radius(11).
+				FontSize(theme.NavFontSize).FontWeight(theme.WeightSemi)
+			rowItems = append(rowItems, item)
+			rowNav = append(rowNav, it)
+			if it.id == settingsItem.id {
+				item.Tooltip(it.label() + "  " + settingsShortcut)
+			}
+			if b := a.badge(it); b != "" {
+				item.Children(func() {
+					ui.Badge(c, b).Background(theme.StatusError).TextColor(theme.CloudWhite)
+				})
 			}
 		}
-		if title == "" || compact {
-			build()
-		} else {
-			ui.SidebarSection(c, title, nil, build)
-		}
-	}).Background(ui.Transparent).Padding(0, theme.NavInset).Label(title)
-	if compact {
-		sb.FillWidth()
-	}
+	}).Background(ui.Transparent).Padding(0, theme.NavInset).Gap(6).Label(title)
 	for i, item := range rowItems {
 		it := rowNav[i]
 		chosen := it.id == sel
-		icon := mygoicons.Get(it.icon)
-		line := icon
-		if it.line != "" {
-			line = mygoicons.Get(it.line)
+		hot := item.Hovered() || item.FocusVisible()
+		if it.section == SectionSources {
+			a.hintWallBatch(!chosen && hot && !c.Preferences().ReduceMotion)
 		}
-		// MyGo paints a chosen item coral while the sidebar has the focus
-		// and gray while it lacks it. Use the app's warm selection and its
-		// own icon color in both cases, so the item looks the same whether
-		// it was chosen by the pointer or by the keyboard.
+		icCol := ui.Hex("#59606D")
+		if chosen || hot {
+			icCol = theme.LiveCoral
+		}
 		if chosen {
-			item.Background(theme.SelectedBg).TextColor(theme.NavSelectedText)
-		}
-		item.DrawOver(func(p *ui.Painter, box ui.Rect) {
-			ir := navIconRect(box, compact)
+			item.TextColor(theme.NavSelectedText)
+			a.styleElevatedSelectedPill(item)
+		} else {
+			targetBG := ui.Transparent
 			switch {
-			case chosen && it.ownColors:
-				p.Image(icon, ir, ui.Contain)
-			case chosen:
-				p.Icon(icon, ir, theme.LiveCoral)
-			default:
-				p.Icon(line, ir, theme.NavIconColor)
+			case item.Pressed() && a.usesGlassVisual():
+				targetBG = theme.GlassSheenPressed
+			case item.Pressed():
+				targetBG = theme.GlassPressed
+			case item.Hovered() && a.usesGlassVisual():
+				targetBG = theme.GlassSheenHover
+				item.InsetShadow(0, 0, 0, 0.6, theme.GlassSheenRim)
+			case item.Hovered():
+				targetBG = theme.GlassHover
 			}
-			if chosen && sb.FocusVisible() {
-				p.FocusRing(box, [4]float32{theme.Radius, theme.Radius, theme.Radius, theme.Radius})
+			item.Background(item.AnimateColor("nav-bg", targetBG, colorAnimFast()))
+		}
+		size := float32(theme.NavIcon)
+		x := float32(10)
+		y := (theme.NavRowH - size) / 2
+		item.Children(func() {
+			icons.NavView(c, item, it.id, size, icCol, chosen).Absolute().Left(x).Top(y)
+		})
+		sbFocus := chosen && sb.FocusVisible()
+		item.DrawOver(func(p *ui.Painter, box ui.Rect) {
+			if sbFocus {
+				const rad = float32(11)
+				p.FocusRing(box, [4]float32{rad, rad, rad, rad})
 			}
 		})
 	}
-	switch {
-	case sel == languageItem.id:
-		a.langOpen = true
-	case sel == accountItem.id:
-		a.userOpen = true
-	case sel != a.navID():
+	if sel != a.navID() {
 		a.navigate(sel)
 	}
 }
 
-// navIconRect is where an item of the sidebar paints its icon: centered in
-// a row of the rail, past the row's left padding when the sidebar shows
-// its labels.
-func navIconRect(r ui.Rect, compact bool) ui.Rect {
-	size := float32(theme.NavIcon)
-	x := float32(12)
-	if compact {
-		size = theme.RailIcon
-		x = (r.W - size) / 2
-	}
-	return ui.Rect{X: r.X + x, Y: r.Y + (r.H-size)/2, W: size, H: size}
-}
-
-// userPanel is the account's popover: no sign-in yet.
-func (a *App) userPanel(c *ui.Context) {
-	ui.Column(c).Width(240).Padding(14).Gap(8).Children(func() {
-		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			mygoicons.Image(c, icons.Account, 20)
-			ui.Text(c, locales.NavAccount()).Bold()
-		})
-		ui.Text(c, locales.AccountSoon()).TextColor(theme.TextSecondary)
-		caption(c, locales.AccountNote())
-	})
-}
-
-// languagePanel is the language's popover: the system's language, or one
-// of the languages the app is written in. Each language's name is its
-// own, so it reads the same whatever the app shows now.
-func (a *App) languagePanel(c *ui.Context) {
-	ui.Column(c).Width(240).Padding(14).Gap(10).Children(func() {
-		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			mygoicons.Image(c, icons.Globe, 20)
-			ui.Text(c, locales.LangTitle()).Bold()
-		})
-		ui.RadioGroup(c, func() {
-			ui.Radio(c, &a.langChoice, "", locales.LangFollowSystem()).
-				OnChange(func() { a.ChooseLocale("") })
-			for _, tag := range localeChoices {
-				tag := tag
-				ui.Radio(c, &a.langChoice, tag, i18n.Autonym(tag)).
-					OnChange(func() { a.ChooseLocale(tag) })
+// sidebar is the lowered, divider-free glass sidebar pane flush with the
+// content sheet top. Its collapse button sits on the right of the brand row.
+func (a *App) sidebar(c *ui.Context, bar ui.TitleBar) {
+	_ = bar
+	ui.Row(c).Padding(18, 10, 18, 14).Gap(6).AlignItems(ui.Center).DragWindow().Children(func() {
+		brand := ui.Row(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).AlignItems(ui.Center).DragWindow()
+		if s := a.launch; s != nil && s.style == launchWink && s.holdTarget {
+			brand.Opacity(0)
+		}
+		brand.Children(func() {
+			icon := ui.Image(c, a.iconThumb(a.appIcon)).Size(24, 24).Shrink(0)
+			if a.launch != nil && a.launch.style == launchWink && !a.sideHide {
+				icon.Bind(&a.launch.target)
 			}
-		}).Label(locales.LangTitle())
-	})
-}
-
-// sidebar is the content of the sidebar's pane of glass, under the
-// window's top band.
-func (a *App) sidebar(c *ui.Context) {
-	ui.Column(c).Padding(14, 16, 8, 16).Gap(2).DragWindow().Children(func() {
-		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			mygoicons.Image(c, icons.Live, 24)
-			ui.Text(c, "Jpop Calendar").Font("PP Editorial New").FontSize(22).LetterSpacing(-0.4).SingleLine()
+			brandWordmark(c)
 		})
+		a.sidebarToggle(c)
 	})
-	a.navList(c, navItems, locales.NavBrowse(), false)
-	ui.Column(c).Padding(14, 10, 4).Gap(6).Children(func() {
-		sectionLabel(c, locales.NavRecentDeadlines())
+	a.navList(c, navItems, locales.NavBrowse())
+	ui.Box(c).MinHeight(24).MaxHeight(52).Grow(1).DragWindow()
+	ui.Column(c).Padding(0, 10, 4).Gap(8).Children(func() {
+		ui.Row(c).Padding(2, 9, 4, 9).Gap(5).AlignItems(ui.Center).Children(func() {
+			icons.Draw(c, icons.Time, theme.IconSM, theme.StatusWarning.Mix(theme.InkCharcoal, 0.16)).Shrink(0)
+			ui.Text(c, locales.NavRecentDeadlines()).FontSize(theme.FontCaption).FontWeight(theme.WeightSemi).
+				TextColor(theme.TextSecondary).SingleLine()
+		})
 		a.deadlines(c)
 	})
 	ui.Spacer(c).DragWindow()
 	ui.Box(c).Padding(0, 0, 4).Children(func() {
-		a.navList(c, footerItems, "", false)
+		a.navList(c, footerItems, "")
 	})
 	a.syncFooter(c)
 }
 
-// rail is the collapsed sidebar: the same source lists with only their
-// icons, the settings at the bottom, as in the Codex app. Each icon
-// stays where it is in the full sidebar, so nothing jumps.
-func (a *App) rail(c *ui.Context) {
-	ui.Column(c).FillWidth().Padding(14, 0, 6).AlignItems(ui.Center).Children(func() {
-		ui.Box(c).Size(38, 36).Center().DragWindow().Tooltip("Live Calendar").Children(func() {
-			mygoicons.Image(c, icons.Live, 24)
-		})
-		ui.Box(c).Height(1).Width(20).Margin(6, 0, 6).Background(theme.GlassLine)
-	})
-	a.navList(c, navItems, locales.NavBrowse(), true)
-	ui.Spacer(c).DragWindow()
-	ui.Box(c).FillWidth().Padding(0, 0, 4).Children(func() {
-		a.navList(c, footerItems, "", true)
-	})
-	icon, text, _ := a.syncSummary()
-	ui.Box(c).FillWidth().Height(36).Center().Tooltip(text).Margin(0, 0, 8).Children(func() {
-		mygoicons.Image(c, icon, 16)
-	})
+// brandWordmark renders the app name with "Doki" accented in LiveCoral,
+// matching the website's <h1>Live<i>Doki</i></h1> masthead.
+func brandWordmark(c *ui.Context) ui.Element {
+	return brandWordmarkSized(c, 21, -0.9)
+}
+
+func brandWordmarkSized(c *ui.Context, size, track float32) ui.Element {
+	prefix, suffix, ok := strings.Cut(buildinfo.Name, "Doki")
+	if !ok {
+		return ui.Text(c, buildinfo.Name).Font(theme.FontBrand).FontSize(size).LetterSpacing(track).SingleLine()
+	}
+	spans := make([]ui.Span, 0, 3)
+	if prefix != "" {
+		spans = append(spans, ui.Span{Text: prefix})
+	}
+	spans = append(spans, ui.Span{Text: "Doki", Color: theme.LiveCoral})
+	if suffix != "" {
+		spans = append(spans, ui.Span{Text: suffix})
+	}
+	return ui.RichText(c, spans...).Font(theme.FontBrand).FontSize(size).LetterSpacing(track).SingleLine()
 }
 
 func (a *App) badge(it navItem) string {
 	if it.section == SectionSources {
-		failed := 0
-		for _, st := range a.opt.Scheduler.Statuses() {
-			if st.State == domain.SyncFailed {
-				failed++
-			}
-		}
-		if failed > 0 {
+		if failed := a.opt.Scheduler.Summary().Failed; failed > 0 {
 			return fmt.Sprint(failed)
 		}
 	}
 	return ""
 }
 
-// deadlines lists the next ticket deadlines in the sidebar.
-func (a *App) deadlines(c *ui.Context) {
+// upcomingDeadlines returns lottery-close entries within the next 30 days
+// matching active filters; limit <= 0 returns all matches.
+func (a *App) upcomingDeadlines(limit int) []domain.Entry {
 	today := a.today()
-	n := 0
-	for _, e := range a.snap.Between(today, today.AddDays(30)) {
-		if e.Kind != domain.EntryLotteryClose || !a.match(e, nil) {
-			continue
+	key := rangeCacheKey{snap: a.snap, first: today, last: today.AddDays(30), fkey: a.filterKey()}
+	key.fkey.query = "" // Deadlines respect filters, not the search field.
+	list, _, _ := a.cache.deadlines.entries(key, func() []domain.Entry {
+		var out []domain.Entry
+		for _, e := range a.snap.Between(key.first, key.last) {
+			if e.Kind == domain.EntryLotteryClose && a.match(e, nil) {
+				out = append(out, e)
+			}
 		}
+		return out
+	})
+	if limit > 0 && limit < len(list) {
+		return list[:limit:limit]
+	}
+	return list
+}
+
+func deadlineCountdown(c *ui.Context, e domain.Entry, today domain.Date) {
+	left := today.DaysUntil(e.Date)
+	if left == 0 {
+		count := locales.DeadlineToday()
+		if e.At != nil {
+			count += " " + e.At.String()
+		}
+		ui.Text(c, count).Font(theme.FontMono).FontSize(theme.FontCaption).FontWeight(theme.WeightSemi).
+			TextColor(theme.CoralText).Shrink(0).SingleLine()
+		return
+	}
+	ui.Row(c).Gap(3).AlignItems(ui.Center).Shrink(0).Children(func() {
+		if prefix := locales.DeadlineInPrefix(); prefix != "" {
+			ui.Text(c, prefix).FontSize(theme.FontCaption).FontWeight(theme.WeightRegular).
+				TextColor(theme.TextSecondary).Shrink(0).SingleLine()
+		}
+		ui.Text(c, strconv.Itoa(left)).Font(theme.FontMono).FontSize(theme.FontCaption).FontWeight(theme.WeightSemi).
+			TextColor(theme.CoralText).Shrink(0).SingleLine()
+		suffix := locales.DeadlineInSuffix()
+		if left == 1 {
+			suffix = locales.DeadlineInSuffixOne()
+		}
+		ui.Text(c, suffix).FontSize(theme.FontCaption).FontWeight(theme.WeightRegular).
+			TextColor(theme.TextSecondary).Shrink(0).SingleLine()
+	})
+}
+
+// deadlines lists the next ticket deadlines in the expanded sidebar.
+func (a *App) deadlines(c *ui.Context) {
+	_, winH := c.Size()
+	limit := 3
+	if winH >= 850 {
+		limit = 5
+	} else if winH >= 760 {
+		limit = 4
+	}
+	dls := a.upcomingDeadlines(limit)
+	for _, e := range dls {
 		c.Key("dl:" + e.ID)
-		b := ui.ButtonBase(c).FillWidth().Padding(6, 8).Gap(8).Radius(theme.Radius).Justify(ui.Start).
+		b := ui.ButtonBase(c).FillWidth().Padding(8, 10).Gap(8).Radius(10).Justify(ui.Start).AlignItems(ui.Start).
 			Label(locales.DeadlineItemLabel(e.Title))
-		if b.Hovered() {
+		switch {
+		case b.Pressed() && a.usesGlassVisual():
+			b.Background(theme.GlassSheenPressed)
+		case b.Pressed():
+			b.Background(theme.GlassPressed)
+		case b.Hovered() && a.usesGlassVisual():
+			b.Background(theme.GlassSheenHover).InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
+		case b.Hovered():
 			b.Background(theme.GlassHover)
 		}
 		if b.Children(func() {
-			dot(c, theme.StatusWarning, 6)
-			ui.Column(c).Shrink(1).Gap(1).Children(func() {
-				ui.Text(c, e.Title).Lang("ja").FontSize(12.5).Bold().SingleLine()
-				left := today.DaysUntil(e.Date)
-				ui.Row(c).Gap(4).AlignItems(ui.Center).Children(func() {
-					ui.Text(c, locales.DeadlineDue(shortDay(e.Date))).FontSize(11).
+			dot(c, theme.StatusWarning, 7.5).Margin(5, 0, 0, 0).Shrink(0)
+			ui.Column(c).Shrink(1).Gap(4).Children(func() {
+				ui.Text(c, e.Title).Lang("ja").FontSize(theme.FontBody).FontWeight(theme.WeightSemi).SingleLine()
+				ui.Row(c).Gap(6).AlignItems(ui.Center).Children(func() {
+					ui.Text(c, shortDay(e.Date)).Font(theme.FontMono).FontSize(theme.FontCaption).FontWeight(theme.WeightRegular).
 						TextColor(theme.TextSecondary).Shrink(1).SingleLine()
-					ui.Text(c, "·").FontSize(11).TextColor(theme.TextFaint)
-					if left == 0 {
-						count := locales.DeadlineToday()
-						if e.At != nil {
-							count += " " + e.At.String()
-						}
-						ui.Text(c, count).Font("monospace").FontSize(11).Bold().
-							TextColor(theme.LiveCoral).Shrink(0).SingleLine()
-						return
-					}
-					// The number alone carries the accent, as the one figure
-					// that changes from row to row.
-					ui.Text(c, locales.DeadlineInPrefix()).FontSize(11).
-						TextColor(theme.TextSecondary).Shrink(0).SingleLine()
-					ui.Text(c, strconv.Itoa(left)).Font("monospace").FontSize(12).Bold().
-						TextColor(theme.LiveCoral).Shrink(0).SingleLine()
-					suffix := locales.DeadlineInSuffix()
-					if left == 1 {
-						suffix = locales.DeadlineInSuffixOne()
-					}
-					ui.Text(c, suffix).FontSize(11).TextColor(theme.TextSecondary).
-						Shrink(0).SingleLine()
+					deadlineCountdown(c, e, a.today())
 				})
 			})
 		}).Clicked() {
 			a.showEntry(e.ID)
 		}
-		n++
-		if n == 3 {
-			break
-		}
 	}
-	if n == 0 {
-		caption(c, locales.NoDeadlines()).Padding(0, 8)
+	if len(dls) == 0 {
+		caption(c, locales.NoDeadlines()).Padding(0, 10)
 	}
 }
 
-func sectionLabel(c *ui.Context, s string) {
-	ui.Text(c, s).FontSize(12).Bold().TextColor(theme.TextSecondary).Padding(8, 8, 4, 8)
-}
-
-// syncSummary describes the sync state for the footer and the toolbar.
-func (a *App) syncSummary() (icon icons.Name, text string, last time.Time) {
-	s := a.opt.Scheduler
-	failed, enabled := 0, 0
-	for _, st := range s.Statuses() {
-		if !st.Config.Enabled {
-			continue
-		}
-		enabled++
-		if st.State == domain.SyncFailed {
-			failed++
-		}
-		if st.LastRun.FinishedAt.After(last) {
-			last = st.LastRun.FinishedAt
-		}
-	}
+// syncSummary describes the sync state and its semantic icon color for the
+// footer and toolbar.
+func (a *App) syncSummary() (icon icons.Name, text string, col ui.Color, last time.Time) {
+	sum := a.opt.Scheduler.Summary()
+	last = sum.LastFinished
 	switch {
-	case s.Running():
-		return icons.Sync, locales.SyncRunning(), last
-	case enabled == 0:
-		return icons.Suspended, locales.SyncNoSources(), last
+	case sum.Running:
+		return icons.Sync, locales.SyncRunning(), theme.StatusInfo, last
+	case sum.Enabled == 0:
+		return icons.FooterSuspended, locales.SyncNoSources(), theme.TextSecondary, last
 	case last.IsZero():
-		return icons.Sync, locales.SyncNever(), last
-	case failed > 0:
-		return icons.SyncFailed, locales.SyncUpdatedFailed(clockOf(last), failed), last
+		return icons.Sync, locales.SyncNever(), theme.InkCharcoal, last
+	case sum.Failed > 0:
+		return icons.SyncFailed, locales.SyncUpdatedFailed(clockOf(last), sum.Failed), theme.StatusError, last
 	}
-	return icons.Synced, locales.SyncUpdated(clockOf(last)), last
+	return icons.Synced, locales.SyncUpdated(clockOf(last)), theme.StatusSuccess.Mix(theme.InkCharcoal, 0.14), last
+}
+
+// toolSyncSummary mirrors syncSummary with the distinct Kubai icons assigned
+// to the top toolbar sync button (095–099).
+func (a *App) toolSyncSummary() (icon icons.Name, text string, col ui.Color, last time.Time) {
+	icon, text, col, last = a.syncSummary()
+	switch icon {
+	case icons.FooterSuspended:
+		icon = icons.Suspended
+	case icons.SyncFailed:
+		icon = icons.ToolSyncFailed
+	case icons.Synced:
+		icon = icons.ToolSynced
+	}
+	return icon, text, col, last
 }
 
 func clockOf(t time.Time) string { return t.In(theme.DisplayZone).Format("15:04") }
 
 func (a *App) syncFooter(c *ui.Context) {
-	ui.Row(c).Padding(10, 16, 12, 16).Gap(8).AlignItems(ui.Center).
-		BorderWidth(1, 0, 0, 0).BorderColor(theme.GlassLine).Children(func() {
-		icon, text, _ := a.syncSummary()
-		a.syncGlyph(c, icon, 16)
-		caption(c, text).Font("monospace").SingleLine()
+	ui.Row(c).Padding(8, 16, 14, 16).Gap(8).AlignItems(ui.Center).Children(func() {
+		icon, text, col, _ := a.syncSummary()
+		a.syncGlyph(c, icon, theme.IconMD, col, false)
+		caption(c, text).SingleLine().Shrink(1)
+		ui.Spacer(c)
+		zone(c)
 	})
 }
 
-// syncGlyph draws the sync symbol; it turns while a sync runs, unless the
-// desktop asks for less motion.
-func (a *App) syncGlyph(c *ui.Context, name icons.Name, size float32) ui.Element {
-	icon := mygoicons.Image(c, name, size)
-	if name == icons.Sync && a.opt.Scheduler.Running() && !c.Preferences().ReduceMotion {
-		icon.Rotate(icon.Loop("sync-spin", time.Second, ui.Linear) * 360)
-	}
-	return icon
+// syncGlyph draws the sync symbol in its semantic color; while running,
+// CloudSync pulses its inner-arrow rotation without spinning the whole cloud.
+func (a *App) syncGlyph(c *ui.Context, name icons.Name, size float32, col ui.Color, hot bool) ui.Element {
+	return icons.SyncView(c, name, size, col, hot, name == icons.Sync && a.opt.Scheduler.Running())
 }
 
-// toolbar is the window's top band, one line with the traffic lights:
-// the sidebar's toggle next to them, then, from the left edge of the
-// content sheet (sheetLeft), the navigation, the title, the view, search
-// and the actions, in capsules of glass.
-func (a *App) toolbar(c *ui.Context, bar ui.TitleBar, sheetLeft float32) {
-	h := max(bar.Height, float32(theme.TitleBarHeight))
-	lead := bar.Left + 6 // the toggle, past the traffic lights
-	if bar.Left == 0 {
-		lead = theme.PaneInset + 4 // full screen: no traffic lights
+const (
+	toolbarSearchMin       = 116
+	toolbarSearchPreferred = 216
+	// Reserve room for Japanese labels and both count badges before the
+	// toolbar would move the inspector and search into its overflow menu.
+	toolbarCompactBelow = 1040
+)
+
+// toolbar sits flush above the content sheet (Toolbar A): independent glass
+// pills for collapsed navigation, deadlines, search, and actions.
+func (a *App) toolbar(c *ui.Context, bar ui.TitleBar, colLeft float32) {
+	// The sidebar starts below the toolbar. Use that space immediately on
+	// collapse so actions don't disappear into overflow during the spring.
+	left := colLeft
+	if a.sideHide {
+		left = theme.PaneInset
 	}
-	toggleW := float32(theme.ToggleButton + 4)
-	start := max(sheetLeft+6, lead+toggleW+12)
-	ui.Row(c).Height(h).Shrink(0).Padding(0, theme.PaneInset+4+bar.Right, 0, 0).AlignItems(ui.Center).
-		DragWindow().Children(func() {
-		ui.Box(c).Width(lead).Shrink(0)
-		a.sidebarToggle(c)
-		ui.Box(c).Width(start - lead - toggleW).Shrink(0)
-		// MyGo's toolbar: one stop of Tab, the arrows move among its
-		// controls, and what does not fit goes into its overflow menu.
-		ui.Toolbar(c, func() { a.toolbarItems(c) }).Grow(1).Shrink(1).Padding(0).Gap(8).Label(locales.ToolbarLabel())
+	padL, padR := toolbarLeftPad(bar.Left, left), 4+bar.Right
+	w, _ := c.Size()
+	available := w - theme.PaneInset - left - padL - padR
+	ui.Row(c).Height(theme.CapsuleH).Shrink(0).Margin(0, 0, theme.PaneGap, left-colLeft).
+		Padding(0, padR, 0, padL).
+		AlignItems(ui.Center).DragWindow().Children(func() {
+		ui.Toolbar(c, func() { a.toolbarItems(c, available) }).Grow(1).Shrink(1).Padding(0).Gap(8).Label(locales.ToolbarLabel())
 	})
 }
 
-func (a *App) toolbarItems(c *ui.Context) {
-	cal := a.section == SectionCalendar
-	if cal {
-		capsule(c).Children(func() {
-			if capsuleIcon(c, icons.Previous, a.stepLabel(-1), false).Clicked() {
-				a.step(-1)
-			}
-			today := ui.ButtonBase(c).Height(theme.CapsuleH-4).Padding(0, 10).Radius((theme.CapsuleH - 4) / 2).
-				Label(locales.ToolbarToday()).Tooltip(locales.ToolbarTodayTooltip(todayShortcut))
-			if today.Hovered() {
-				today.Background(theme.GlassHover)
-			}
-			if today.Children(func() { ui.Text(c, locales.ToolbarToday()).FontSize(12.5).Bold() }).Clicked() {
-				a.goToday()
-			}
-			if capsuleIcon(c, icons.Next, a.stepLabel(1), false).Clicked() {
-				a.step(1)
+// tabBrandingSlot renders the Sources topbar branding when the sidebar is
+// expanded; other sections render bespoke interactive Tab Headings inside their sheets.
+func (a *App) tabBrandingSlot(c *ui.Context) {
+	if a.section != SectionSources {
+		return
+	}
+	id := a.navID()
+	row := ui.Row(c.Key("tab-branding-"+id)).Gap(8).AlignItems(ui.Center).Padding(0, 4, 0, 2).Shrink(0)
+	row.Children(func() {
+		icons.NavView(c, row, id, theme.NavIcon, theme.LiveCoral, true).Shrink(0)
+		ui.Text(c, locales.NavSources()).FontSize(theme.FontTitleMd).FontWeight(theme.WeightBold).LetterSpacing(-0.3).SingleLine()
+	})
+}
+
+// toolbarNav renders the unified divider-free collapsed T2 navigation capsule:
+// clicking the AppIcon expands the sidebar.
+func (a *App) toolbarNav(c *ui.Context, compact bool) {
+	a.navBuilt = true
+	pad, gap := float32(10), float32(6)
+	if compact {
+		pad, gap = 6, 4
+	}
+	a.capsule(c.Key("toolbar-nav")).Bind(&a.glassNav).Padding(3, 4).Gap(2).Children(func() {
+		expand := ui.ButtonBase(c.Key("topbar-expand")).Size(29, 29).Margin(0, 4, 0, 0).
+			Radius(8.5).Center().Shrink(0).
+			Label(locales.SidebarShow(sidebarShortcut)).Tooltip(locales.SidebarShow(sidebarShortcut))
+		hot := expand.Hovered() || expand.FocusVisible()
+		pressed := expand.Pressed()
+		targetScale := float32(1)
+		switch {
+		case pressed:
+			targetScale = 0.92
+		case hot:
+			targetScale = 1.07
+		}
+		scale := targetScale
+		if !c.Preferences().ReduceMotion {
+			scale = expand.Animate("expand-scale", targetScale, 140*time.Millisecond)
+		}
+		switch {
+		case pressed && a.usesGlassVisual():
+			expand.Background(theme.LiveCoral.Alpha(0.16)).
+				Border(1, theme.LiveCoral.Alpha(0.42))
+		case pressed:
+			expand.Background(theme.Pressed).
+				Border(1, theme.LiveCoral.Alpha(0.42))
+		case hot && a.usesNativeGlass():
+			expand.Background(theme.SidebarSelectedGlass).
+				InsetShadow(0, 0, 0, 0.8, theme.SidebarSelectedRim).
+				Border(1, theme.LiveCoral.Alpha(0.30)).
+				Shadow(0, 1, 4, 0, theme.SidebarSelectedShadow)
+		case hot:
+			expand.Background(theme.CloudWhite).
+				Border(1, theme.LiveCoral.Alpha(0.30)).
+				Shadow(0, 1, 3, 0, theme.ShadowSubtle)
+		}
+		expandFocused := expand.FocusVisible()
+		expand.DrawOver(func(p *ui.Painter, box ui.Rect) {
+			if expandFocused {
+				p.FocusRing(box, [4]float32{8.5, 8.5, 8.5, 8.5})
 			}
 		})
-	}
-	// The calendar's period belongs in the top band; the other pages
-	// already carry their title in the content sheet, so repeating it here
-	// would show it twice.
-	if cal {
-		ui.Text(c, a.title()).FontSize(theme.TitleSize).Bold().SingleLine().Shrink(1).Margin(0, 0, 0, 4)
-		if a.statsInToolbar(c) {
-			a.statsLine(c)
+		if expand.Children(func() {
+			img := ui.Image(c, a.iconThumb(a.appIcon)).Size(21, 21).Scale(scale, scale)
+			if a.launch != nil && a.launch.style == launchWink && a.sideHide {
+				img.Bind(&a.launch.target)
+				if a.launch.holdTarget {
+					img.Opacity(0)
+				}
+			} else if pressed {
+				img.Opacity(0.92)
+			}
+		}).Clicked() {
+			a.sideHide = false
+			a.deadlinesOpen = false
 		}
+		sel := a.navID()
+		for _, it := range navItems {
+			c.Key("tbnav:" + it.id)
+			chosen := it.id == sel
+			b := ui.ButtonBase(c).Height(29).Padding(0, pad).Gap(gap).Radius(theme.RadiusFull).
+				AlignItems(ui.Center).Shrink(0).Label(it.label()).Tooltip(it.label())
+			hot := b.Hovered() || b.FocusVisible()
+			if it.section == SectionSources {
+				a.hintWallBatch(!chosen && hot && !c.Preferences().ReduceMotion)
+			}
+			icCol := ui.Hex("#59606D")
+			txtCol := theme.InkCharcoal
+			if chosen || hot {
+				icCol = theme.LiveCoral
+			}
+			if chosen {
+				txtCol = theme.NavSelectedText
+			}
+			a.styleTopbarNavItem(b, chosen)
+			if b.Children(func() {
+				icons.NavView(c, b, it.id, 17, icCol, chosen).Shrink(0)
+				ui.Text(c, it.label()).FontSize(theme.FontBody).FontWeight(theme.WeightSemi).TextColor(txtCol).SingleLine()
+				if badge := a.badge(it); badge != "" {
+					ui.Badge(c, badge).Background(theme.StatusError).TextColor(theme.CloudWhite).
+						Font(theme.FontMono).FontSize(theme.FontMicro).FontWeight(theme.WeightBold)
+				}
+			}).Clicked() {
+				a.navigate(it.id)
+			}
+		}
+		sChosen := sel == settingsItem.id
+		sb := ui.ButtonBase(c.Key("tbnav:"+settingsItem.id)).Size(29, 29).Margin(0, 0, 0, 2).
+			Radius(theme.RadiusFull).Center().Shrink(0).
+			Label(settingsItem.label()).Tooltip(settingsItem.label() + "  " + settingsShortcut)
+		sHot := sb.Hovered() || sb.FocusVisible()
+		sCol := ui.Hex("#59606D")
+		if sChosen || sHot {
+			sCol = theme.LiveCoral
+		}
+		a.styleTopbarNavItem(sb, sChosen)
+		if sb.Children(func() {
+			icons.NavView(c, sb, settingsItem.id, 17, sCol, sChosen)
+		}).Clicked() {
+			a.navigate(settingsItem.id)
+		}
+	})
+}
+
+func (a *App) styleTopbarNavItem(b ui.Element, chosen bool) {
+	if chosen {
+		a.styleElevatedSelectedPill(b)
+		return
+	}
+	targetBG := ui.Transparent
+	switch {
+	case b.Pressed() && a.usesGlassVisual():
+		targetBG = theme.GlassSheenPressed
+	case b.Pressed():
+		targetBG = theme.GlassPressed
+	case b.Hovered() && a.usesGlassVisual():
+		targetBG = theme.GlassSheenHover
+		b.InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
+	case b.Hovered():
+		targetBG = theme.GlassHover
+	}
+	b.Background(b.AnimateColor("nav-bg", targetBG, colorAnimFast()))
+}
+
+// toolbarDeadlines renders the collapsed T2 deadlines pill and its Liquid
+// Glass floating bubble matching the Details drawer.
+func (a *App) toolbarDeadlines(c *ui.Context) {
+	a.deadlinesPillBuilt = true
+	dls := a.upcomingDeadlines(0)
+	amber := theme.StatusWarning.Mix(theme.InkCharcoal, 0.16)
+	pill := a.capsule(c.Key("toolbar-deadlines")).Bind(&a.glassDeadlines).Padding(0)
+	if a.deadlinesOpen {
+		pill.InsetShadow(0, 0, 0, 1.2, theme.LiveCoral.Alpha(0.45))
+	}
+	var anchor ui.Element
+	pill.Children(func() {
+		anchor = ui.ButtonBase(c.Key("deadlines-trigger")).Height(theme.CapsuleH).Padding(0, 11).Gap(6).
+			Radius(theme.RadiusFull).AlignItems(ui.Center).Shrink(0).
+			Label(locales.NavRecentDeadlines()).Tooltip(locales.NavRecentDeadlines())
+		switch {
+		case anchor.Pressed() && a.usesGlassVisual():
+			anchor.Background(theme.GlassSheenPressed)
+		case anchor.Pressed():
+			anchor.Background(theme.GlassPressed)
+		case anchor.Hovered() && a.usesGlassVisual():
+			anchor.Background(theme.GlassSheenHover)
+		case anchor.Hovered():
+			anchor.Background(theme.GlassHover)
+		}
+		hot := anchor.Hovered() || anchor.FocusVisible()
+		icCol := amber
+		txtCol := theme.InkCharcoal
+		if a.deadlinesOpen || hot {
+			icCol = theme.LiveCoral
+		}
+		if a.deadlinesOpen {
+			txtCol = theme.CoralText
+		}
+		if anchor.Children(func() {
+			icons.DrawHot(c, icons.Time, 17, icCol, hot).Shrink(0)
+			ui.Text(c, locales.NavRecentDeadlines()).FontSize(theme.FontBody).
+				FontWeight(theme.WeightSemi).TextColor(txtCol).SingleLine()
+			if len(dls) > 0 {
+				ui.Box(c).Height(19).Padding(0, 6).Radius(theme.RadiusFull).
+					Background(theme.LiveCoral.Alpha(0.12)).Center().Shrink(0).Children(func() {
+					ui.Text(c, strconv.Itoa(len(dls))).Font(theme.FontMono).FontSize(theme.FontMicro).
+						FontWeight(theme.WeightBold).TextColor(theme.CoralText).SingleLine()
+				})
+			}
+		}).Clicked() {
+			a.deadlinesOpen = !a.deadlinesOpen
+			if a.deadlinesOpen {
+				a.filterOpen = false
+			}
+		}
+	})
+	ui.PopoverBase(c.Key("deadlines-popover"), anchor, &a.deadlinesOpen, func(panel ui.Element) {
+		panel.Margin(8, 0, 0, 0).Width(324).MaxHeight(460).Radius(theme.FloatingRadius).
+			Shadow(0, 14, 36, -4, theme.PanelShadow).
+			Shadow(0, 2, 8, 0, theme.GlassShadowTight).Clip().
+			Transition(popoverTransition())
+		if a.usesGlassVisual() {
+			panel.Material(theme.FloatingPanelMaterial()).
+				InsetShadow(0, 0, 0, 0.9, theme.GlassInnerRim).
+				Border(1, theme.FloatingEdge)
+		} else {
+			panel.Background(theme.CloudWhite).Border(1, theme.PaperRim)
+		}
+		ui.Column(c).FillWidth().Gap(0).Children(func() {
+			ui.Row(c).FillWidth().Padding(14, 14, 6, 16).Gap(8).AlignItems(ui.Start).Children(func() {
+				ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(4).Children(func() {
+					ui.Row(c).Gap(7).AlignItems(ui.Center).Children(func() {
+						icons.Draw(c, icons.Time, theme.IconLG, amber).Shrink(0)
+						ui.Text(c, locales.NavRecentDeadlines()).FontSize(18).
+							FontWeight(theme.WeightBold).LineHeight(theme.LineTight).SingleLine()
+					})
+					ui.Row(c).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
+						caption(c, locales.DeadlinesWindow30d()).SingleLine()
+						ui.Spacer(c)
+						ui.Text(c, locales.DeadlinesCount(len(dls))).Font(theme.FontMono).
+							FontSize(theme.FontMicro).TextColor(theme.TextSecondary).SingleLine()
+					})
+				})
+				if iconButton(c, icons.Clear, locales.CommonClose(), false, false).Clicked() {
+					a.deadlinesOpen = false
+				}
+			})
+			if len(dls) == 0 {
+				ui.Box(c).FillWidth().Padding(4, 14, 14, 14).Children(func() {
+					softCard(c).FillWidth().Padding(14, 12).Children(func() {
+						caption(c, locales.NoDeadlines())
+					})
+				})
+				return
+			}
+			type dlGroup struct {
+				date  domain.Date
+				items []domain.Entry
+			}
+			var groups []dlGroup
+			for _, e := range dls {
+				if n := len(groups); n > 0 && groups[n-1].date == e.Date {
+					groups[n-1].items = append(groups[n-1].items, e)
+				} else {
+					groups = append(groups, dlGroup{date: e.Date, items: []domain.Entry{e}})
+				}
+			}
+			today := a.today()
+			groupBG := theme.CloudWhite
+			if a.usesGlassVisual() {
+				groupBG = theme.CloudWhite.Alpha(0.88)
+			}
+			scrollOnMove(c, scrollEdgeFade(ui.Scroll(c.Key("deadlines-scroll")).FillWidth().MaxHeight(360), true), &a.deadlinesScroll).Children(func() {
+				ui.Column(c).FillWidth().Padding(10, 14, 16, 14).Gap(12).Children(func() {
+					for _, g := range groups {
+						c.Key("dlgrp:" + g.date.String())
+						ui.Column(c).FillWidth().Gap(6).Children(func() {
+							ui.Row(c).FillWidth().Padding(0, 4).Gap(8).AlignItems(ui.Center).Children(func() {
+								ui.Text(c, shortDay(g.date)).Font(theme.FontMono).FontSize(theme.FontCaption).
+									FontWeight(theme.WeightSemi).TextColor(theme.InkCharcoal).SingleLine()
+								caption(c, weekdayName(g.date.Weekday())).SingleLine()
+								ui.Spacer(c)
+								headEntry := g.items[0]
+								headEntry.At = nil
+								deadlineCountdown(c, headEntry, today)
+							})
+							ui.Column(c).FillWidth().Background(groupBG).
+								Border(1, theme.InkCharcoal.Alpha(0.03)).
+								Shadow(0, 1, 2, 0, theme.ShadowSubtle).
+								Shadow(0, 4, 14, -2, theme.GlassShadowSoft).
+								Radius(theme.CardRadius).Clip().Children(func() {
+								for i, e := range g.items {
+									if i > 0 {
+										ui.Box(c).FillWidth().Height(1).Margin(0, 14, 0, 52).
+											Background(theme.InkCharcoal.Alpha(0.035))
+									}
+									c.Key("dlpop:" + e.ID)
+									artistID, artistName := a.entryArtist(e)
+									accentBase := theme.StatusWarning
+									if artistID != "" {
+										accentBase = a.artistColor(artistID, artistName)
+									}
+									pal := theme.Artist(accentBase)
+									sub := e.Kind.Label(lang())
+									if r, ok := a.snap.Round(e.RoundID); ok {
+										if r.Name != "" && r.Name != e.Title {
+											sub = r.Name
+										} else {
+											sub = lotteryLabel(r)
+										}
+									}
+									row := ui.ButtonBase(c).FillWidth().Padding(10, 12).Gap(10).
+										Justify(ui.Start).AlignItems(ui.Center).
+										Label(locales.DeadlineItemLabel(e.Title))
+									switch {
+									case row.Pressed():
+										row.LinearGradient(themeLeftFade(pal.Accent, 0.46, 0.22, 0.06))
+									case row.Hovered():
+										row.LinearGradient(themeLeftFade(pal.Accent, 0.38, 0.16, 0.03))
+									default:
+										row.LinearGradient(themeLeftFade(pal.Accent, 0.28, 0.10, 0))
+									}
+									if row.Children(func() {
+										if artistID != "" {
+											a.avatarView(c, artistID, artistName, 30).Shrink(0)
+										} else {
+											ui.Box(c).Size(30, 30).Center().Shrink(0).Children(func() {
+												dot(c, theme.StatusWarning, 8)
+											})
+										}
+										ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(2).Children(func() {
+											ui.Text(c, e.Title).Lang("ja").FontSize(theme.FontBody).
+												FontWeight(theme.WeightSemi).TextColor(theme.InkCharcoal).SingleLine()
+											ui.Text(c, sub).Lang("ja").FontSize(theme.FontCaption).
+												TextColor(theme.TextSecondary).SingleLine()
+										})
+										ui.Row(c).Gap(5).AlignItems(ui.Center).Shrink(0).Children(func() {
+											if e.At != nil {
+												ui.Text(c, e.At.String()).Font(theme.FontMono).FontSize(theme.FontCaption).
+													TextColor(theme.TextSecondary).SingleLine()
+											}
+											icons.Draw(c, icons.Next, theme.IconXS, theme.InkCharcoal.Alpha(0.38)).Shrink(0)
+										})
+									}).Clicked() {
+										a.deadlinesOpen = false
+										a.showEntry(e.ID)
+									}
+								}
+							})
+						})
+					}
+				})
+			})
+		})
+	})
+}
+
+func (a *App) toolbarItems(c *ui.Context, available float32) {
+	compact := a.sideHide && a.hasInspector() && available < toolbarCompactBelow
+	if a.sideHide {
+		a.toolbarNav(c, compact)
+		a.toolbarDeadlines(c)
+	} else {
+		a.tabBrandingSlot(c)
 	}
 	ui.Spacer(c).DragWindow()
-	if cal {
-		a.viewSwitch(c)
+	if !a.hasInspector() {
+		a.actionsBuilt = true
+		a.capsule(c.Key("toolbar-actions")).Bind(&a.glassActions).Padding(3, 4).Gap(2).Children(func() {
+			a.syncAction(c, false)
+			if a.section == SectionSources {
+				if a.barIcon(c, icons.Add, locales.SourcesAdd(), a.sourceForm.open).Clicked() {
+					a.sourceForm.open = !a.sourceForm.open
+					if a.sourceForm.open {
+						a.sourceForm.err = ""
+					}
+				}
+			}
+		})
+		return
 	}
 	a.searchBox(c)
-	capsule(c).Children(func() {
-		f := capsuleIcon(c, icons.Filter, locales.ToolbarFilter(), a.filterOpen || a.filtersActive())
+	a.actionsBuilt = true
+	a.capsule(c.Key("toolbar-actions")).Bind(&a.glassActions).Padding(3, 4).Gap(2).Children(func() {
+		f := a.barIcon(c, icons.Filter, locales.ToolbarFilter(), a.filterOpen || a.filtersActive())
 		if f.Clicked() {
 			a.filterOpen = !a.filterOpen
+			if a.filterOpen {
+				a.inspector = false
+				a.deadlinesOpen = false
+			}
 		}
-		ui.Popover(c, f, &a.filterOpen, func() { a.filterPanel(c) })
-		icon, status, _ := a.syncSummary()
-		running := a.opt.Scheduler.Running()
-		r := capsuleGlyph(c, locales.ToolbarSync(syncShortcut, status), running, func() { a.syncGlyph(c, icon, 17) })
+		a.syncAction(c, compact)
+		label := locales.ToolbarInspectorShow(inspectorShortcut)
+		if a.inspector {
+			label = locales.ToolbarInspectorHide(inspectorShortcut)
+		}
+		prevInsp := a.inspector
+		info := icons.Info
+		if a.inspector {
+			info = icons.InfoActive
+		}
+		a.barToggle(c, info, label, &a.inspector)
+		if a.inspector && !prevInsp {
+			a.filterOpen = false
+			a.deadlinesOpen = false
+		}
+	})
+}
+
+func (a *App) syncAction(c *ui.Context, compact bool) {
+	icon, status, col, last := a.toolSyncSummary()
+	sum := a.opt.Scheduler.Summary()
+	running := sum.Running
+	tip := locales.ToolbarSync(syncShortcut, status)
+	if !a.sideHide || compact {
+		r := a.barGlyph(c, tip, running, func(hot bool) {
+			fg := col
+			if icon == icons.Sync && !running && hot {
+				fg = theme.CoralText
+			}
+			a.syncGlyph(c, icon, theme.IconLG, fg, hot)
+		})
 		if r.Clicked() {
 			a.Refresh()
 		}
-		if a.hasInspector() {
-			label := locales.ToolbarInspectorShow(inspectorShortcut)
-			if a.inspector {
-				label = locales.ToolbarInspectorHide(inspectorShortcut)
-			}
-			capsuleToggle(c, icons.SidebarRight, label, &a.inspector)
+		return
+	}
+	var label string
+	var labelCol ui.Color
+	showZone := false
+	if a.hasInspector() {
+		switch {
+		case running:
+			label, labelCol = locales.SourcesStageSyncing(), theme.StatusInfo
+		case sum.Failed > 0:
+			label, labelCol = locales.SyncFailedShort(sum.Failed), theme.StatusError
+		case !last.IsZero():
+			label, labelCol = clockOf(last), theme.TextSecondary
 		}
-	})
+	} else {
+		label = status
+		switch {
+		case running:
+			labelCol = theme.StatusInfo
+		case sum.Failed > 0:
+			labelCol = theme.StatusError
+		default:
+			labelCol = theme.TextSecondary
+			showZone = !last.IsZero()
+		}
+	}
+	padR := float32(8)
+	if label == "" {
+		padR = 6
+	}
+	b := ui.ButtonBase(c.Key("toolbar-sync-status")).Height(theme.ControlH).Padding(0, padR, 0, 6).
+		Gap(5).Radius(theme.RadiusFull).AlignItems(ui.Center).Shrink(0).Label(tip).Tooltip(tip)
+	switch {
+	case sum.Failed > 0 && !running:
+		b.Background(theme.StatusError.Alpha(0.09))
+	case running:
+		b.Background(theme.GlassSelected)
+	case b.Pressed() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenPressed)
+	case b.Pressed():
+		b.Background(theme.GlassPressed)
+	case b.Hovered() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenHover).InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
+	case b.Hovered():
+		b.Background(theme.GlassHover)
+	}
+	hot := b.Hovered() || b.FocusVisible()
+	fg := col
+	if icon == icons.Sync && !running && hot {
+		fg = theme.CoralText
+	}
+	if b.Children(func() {
+		a.syncGlyph(c, icon, theme.IconMD, fg, hot).Shrink(0)
+		if label != "" {
+			ui.Text(c, label).Font(theme.FontMono).FontSize(theme.FontMicro).
+				FontWeight(theme.WeightSemi).TextColor(labelCol).SingleLine()
+		}
+		if showZone {
+			zone(c)
+		}
+	}).Clicked() {
+		a.Refresh()
+	}
 }
 
-// modeIcons are the views' icons, in the order of Mode.
-var modeIcons = []icons.Name{icons.Month, icons.Week, icons.Day, icons.List}
-
-// viewSwitch is the segmented control of the calendar's views, MyGo's
-// SegmentedBase in a capsule of glass: one icon-and-text segment per view,
-// the arrows choosing among them while it has the focus.
-func (a *App) viewSwitch(c *ui.Context) {
-	seg := ui.SegmentedBase(c, &a.mode, len(modeIcons))
-	seg.Track.Height(theme.CapsuleH).Padding(2).AlignItems(ui.Center).Radius(theme.CapsuleH/2).
-		Material(theme.CapsuleMaterial()).Border(1, theme.CapsuleEdge).Shrink(0).Label(locales.ToolbarView()).Children(func() {
-		for i := range modeIcons {
-			text := modeLabel(Mode(i))
-			s := float32(theme.CapsuleH - 4)
-			label := locales.ToolbarViewLabel(text, viewShortcut(i))
-			seg := seg.Segment(i).Height(s).Padding(0, 11, 0, 9).Gap(5).Radius(s / 2).AlignItems(ui.Center).
-				Label(label).Tooltip(label)
-			switch {
-			case a.mode == i:
-				seg.Background(theme.GlassSelected)
-			case seg.Hovered():
-				seg.Background(theme.GlassHover)
-			}
-			seg.Children(func() {
-				mygoicons.Image(c, modeIcons[i], 15)
-				t := ui.Text(c, text).FontSize(12.5).SingleLine()
-				if a.mode == i {
-					t.Bold()
-				}
-			})
-		}
-	})
-}
-
-// sidebarToggle shows or hides the sidebar, a MyGo toggle pressed while
-// the sidebar shows; it stays in the top band, next to the traffic
-// lights, whether the sidebar shows or not.
+// sidebarToggle hides the expanded sidebar, sitting on the right of the brand row.
 func (a *App) sidebarToggle(c *ui.Context) {
 	label := locales.SidebarHide(sidebarShortcut)
 	if a.sideHide {
 		label = locales.SidebarShow(sidebarShortcut)
 	}
 	shown := !a.sideHide
-	b := ui.ToggleBase(c.Key("sidebar-toggle"), &shown).Size(theme.ToggleButton+4, theme.ToggleButton).Shrink(0).
-		Radius(theme.ToggleButton / 2).Label(label).Tooltip(label)
+	b := ui.ToggleBase(c.Key("sidebar-toggle"), &shown).Size(theme.ToggleButton+2, theme.ToggleButton).Shrink(0).
+		Radius(theme.RadiusFull).Label(label).Tooltip(label)
 	switch {
+	case b.Pressed() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenPressed)
 	case b.Pressed():
 		b.Background(theme.GlassPressed)
+	case b.Hovered() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenHover).InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
 	case b.Hovered():
 		b.Background(theme.GlassHover)
 	}
-	b.Children(func() { mygoicons.Image(c, icons.SidebarLeft, theme.IconSize) })
+	hot := b.Hovered() || b.FocusVisible()
+	fg := theme.InkCharcoal
+	if hot {
+		fg = theme.CoralText
+	}
+	b.Children(func() { icons.DrawHot(c, icons.SidebarLeft, theme.IconSize, fg, hot) })
 	a.sideHide = !shown
+	if a.sideHide {
+		a.deadlinesOpen = false
+	}
 }
 
-// searchBox is the toolbar's search field, a capsule of glass with the
-// library's search icon and its clear button.
+// searchBox is the toolbar's standalone search capsule, carrying native
+// glass on macOS 26+, shader glass elsewhere, and a soft paper pill in paper mode.
 func (a *App) searchBox(c *ui.Context) {
-	box := capsule(c).Width(214).Padding(0, 4, 0, 10).Gap(6).Tooltip(locales.SearchTooltip())
+	a.searchBuilt = true
+	padR := float32(12)
+	if a.query != "" {
+		padR = 5
+	}
+	// Toolbar checks intrinsic widths before flex layout. Advertise a usable
+	// minimum to that check, then let flex start at the preferred width.
+	box := a.capsule(c.Key("toolbar-search")).Bind(&a.glassSearch).
+		Width(toolbarSearchMin).MinWidth(toolbarSearchMin).Basis(toolbarSearchPreferred).Shrink(1).
+		Padding(0, padR, 0, 12).Gap(7).
+		Tooltip(locales.SearchTooltip())
+	var focused bool
 	box.Children(func() {
-		mygoicons.Image(c, icons.Search, 16)
-		in := ui.TextInputBase(c, &a.query).Grow(1).Shrink(1).MinWidth(0).FontSize(12.5).
+		icons.Draw(c, icons.Search, theme.IconMD, theme.InkCharcoal.Alpha(0.65))
+		in := ui.TextInputBase(c.Key("search-input"), &a.query).Bind(&a.searchHandle).Grow(1).Shrink(1).MinWidth(0).FontSize(theme.FontBody).
 			Placeholder(locales.SearchPlaceholder()).Label(locales.SearchLabel())
-		if in.Shortcut(0, ui.KeyEscape) {
-			a.query = ""
-		}
+		in.OnShortcut(0, ui.KeyEscape, func() { a.query = "" })
+		focused = in.Focused()
 		if a.query != "" {
-			if capsuleIcon(c, icons.Clear, locales.SearchClear(), false).Size(24, 24).Clicked() {
+			if a.barIcon(c, icons.Broom, locales.SearchClear(), false).Size(24, 24).Clicked() {
 				a.query = ""
 			}
-		} else {
-			ui.Box(c).Size(24, 24)
 		}
+	})
+	targetRim := theme.FloatingEdge
+	switch {
+	case focused:
+		targetRim = theme.LiveCoral.Alpha(0.45)
+	case box.Hovered():
+		targetRim = theme.ControlBorder
+	}
+	box.Border(1, box.AnimateColor("search-bd", targetRim, colorAnimFast()))
+}
+
+// capsule is a pill container in the toolbar: luminous frosted white sheen
+// over its untinted native NSGlassEffectView on macOS 26+, shader glass on
+// other platforms, or soft Cloud White with whisper-thin rim in warm paper mode.
+func (a *App) capsule(c *ui.Context) ui.Element {
+	e := ui.Row(c).Height(theme.CapsuleH).Padding(3, 4).Gap(2).AlignItems(ui.Center).
+		Radius(theme.RadiusFull).Shrink(0)
+	switch {
+	case a.usesNativeGlass():
+		e.Background(theme.CapsuleGlassFill).
+			InsetShadow(0, 0, 0, 0.85, theme.GlassInnerRim).
+			Shadow(0, 2, 6, 0, theme.GlassShadowTight).
+			Shadow(0, 4, 15, 0, theme.GlassShadowSoft)
+	case a.usesGlassVisual():
+		e.Material(theme.FloatingControlMaterial()).
+			InsetShadow(0, 0, 0, 0.85, theme.GlassInnerRim).
+			Border(1, theme.FloatingEdge).
+			Shadow(0, 2, 6, 0, theme.GlassShadowTight).
+			Shadow(0, 4, 15, 0, theme.GlassShadowSoft)
+	default:
+		e.Background(theme.CloudWhite).Border(1, theme.PaperRim).
+			Shadow(0, 1, 2, 0, theme.ShadowSubtle).
+			Shadow(0, 4, 12, -2, theme.GlassShadowSoft)
+	}
+	return e
+}
+
+func (a *App) barIcon(c *ui.Context, name icons.Name, label string, active bool) ui.Element {
+	return a.barGlyph(c, label, active, func(hot bool) {
+		fg := theme.InkCharcoal
+		if name == icons.Broom || active || hot {
+			fg = theme.CoralText
+		}
+		icons.DrawHot(c, name, theme.IconLG, fg, hot)
 	})
 }
 
-// capsule is a row of glass in the toolbar.
-func capsule(c *ui.Context) ui.Element {
-	return ui.Row(c).Height(theme.CapsuleH).Padding(2, 6).Gap(4).AlignItems(ui.Center).
-		Radius(theme.CapsuleH/2).Material(theme.CapsuleMaterial()).Border(1, theme.CapsuleEdge).Shrink(0)
-}
-
-// capsuleIcon is a round icon button in a capsule. The round background
-// stays inset from the capsule's edge, so a selected button does not crowd
-// the ones next to it.
-func capsuleIcon(c *ui.Context, name icons.Name, label string, active bool) ui.Element {
-	return capsuleGlyph(c, label, active, func() { mygoicons.Image(c, name, 17) })
-}
-
-// capsuleGlyph is capsuleIcon with a glyph drawn by draw.
-func capsuleGlyph(c *ui.Context, label string, active bool, draw func()) ui.Element {
-	s := float32(theme.CapsuleH - 8)
-	b := ui.ButtonBase(c).Size(s, s).Radius(s / 2).Center().Label(label).Tooltip(label)
+func (a *App) barGlyph(c *ui.Context, label string, active bool, draw func(hot bool)) ui.Element {
+	s := float32(theme.ControlH)
+	b := ui.ButtonBase(c).Size(s, s).Radius(theme.RadiusFull).Center().Label(label).Tooltip(label)
 	switch {
 	case active:
-		b.Background(theme.GlassSelected)
+		b.Background(theme.GlassSelected).TextColor(theme.CoralText)
+	case b.Pressed() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenPressed)
 	case b.Pressed():
 		b.Background(theme.GlassPressed)
+	case b.Hovered() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenHover).InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
 	case b.Hovered():
 		b.Background(theme.GlassHover)
 	}
-	return b.Children(draw)
+	hot := b.Hovered() || b.FocusVisible()
+	return b.Children(func() { draw(hot) })
 }
 
-// capsuleToggle is a round toggle in a capsule, pressed while *on.
-func capsuleToggle(c *ui.Context, name icons.Name, label string, on *bool) ui.Element {
-	s := float32(theme.CapsuleH - 8)
-	b := ui.ToggleBase(c, on).Size(s, s).Radius(s / 2).Label(label).Tooltip(label)
+func (a *App) barToggle(c *ui.Context, name icons.Name, label string, on *bool) ui.Element {
+	s := float32(theme.ControlH)
+	b := ui.ToggleBase(c, on).Size(s, s).Radius(theme.RadiusFull).Label(label).Tooltip(label)
 	switch {
 	case *on:
-		b.Background(theme.GlassSelected)
+		b.Background(theme.GlassSelected).TextColor(theme.CoralText)
+	case b.Pressed() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenPressed)
 	case b.Pressed():
 		b.Background(theme.GlassPressed)
+	case b.Hovered() && a.usesGlassVisual():
+		b.Background(theme.GlassSheenHover).InsetShadow(0, 0, 0, 0.5, theme.GlassSheenRim)
 	case b.Hovered():
 		b.Background(theme.GlassHover)
 	}
-	return b.Children(func() { mygoicons.Image(c, name, 17) })
+	hot := b.Hovered() || b.FocusVisible()
+	fg := theme.InkCharcoal
+	if *on || hot {
+		fg = theme.CoralText
+	}
+	return b.Children(func() { icons.DrawHot(c, name, theme.IconLG, fg, hot) })
 }
 
-// filterPanel is the filter's popover, in two columns: the kinds and the
-// other switches on the left, the sources on the right in a scroll of
-// their own, since there are many.
-func (a *App) filterPanel(c *ui.Context) {
-	if a.region == "" {
-		a.region = allRegions
+// capsuleIcon is a round icon button for inspector headers.
+func capsuleIcon(c *ui.Context, name icons.Name, label string, active bool) ui.Element {
+	return pillIconButton(c, name, label, btnGhost, btnMD, active, false)
+}
+
+// filterDrawer is Filter B: a right-docked opaque side drawer for continuous
+// filtering. The date range belongs to the current page; source, place and
+// status filters are shared across calendar and map.
+func (a *App) filterDrawer(c *ui.Context) {
+	scope, label := &a.scope, locales.FilterDateRange()
+	if a.section == SectionMap {
+		scope, label = &a.mapScope, locales.MapDateRange()
 	}
-	if a.city == "" {
-		a.city = allCities
-	}
-	ui.Column(c).Padding(14).Gap(10).Children(func() {
-		ui.Row(c).AlignItems(ui.Center).Children(func() {
-			ui.Text(c, locales.FilterTitle()).Bold()
-			ui.Spacer(c)
-			if ui.Button(c, locales.FilterReset()).Disabled(!a.filtersActive()).Clicked() {
+	ui.Column(c).Grow(1).Shrink(1).MinHeight(0).Children(func() {
+		ui.Row(c).Padding(14, 12, 4, 14).Gap(8).AlignItems(ui.Center).Shrink(0).Children(func() {
+			if actionButton(c, locales.FilterReset(), false, "", !a.filtersActive()).Clicked() {
 				a.resetFilters()
 			}
+			ui.Spacer(c)
+			if iconButton(c, icons.Clear, locales.CommonClose(), false, false).Clicked() {
+				a.filterOpen = false
+			}
 		})
-		ui.Row(c).Gap(14).AlignItems(ui.Start).Children(func() {
-			ui.Column(c).Width(236).Gap(10).Children(func() {
-				caption(c, locales.FilterKinds())
+		scrollEdgeFade(ui.Scroll(c.Key("filter-scroll")).Grow(1).Shrink(1).Label(locales.NavSources()), false).Children(func() {
+			ui.Column(c).FillWidth().Padding(6, 16, 12).Gap(2).Children(func() {
+				filterHeading(c, locales.FilterKinds())
 				for i, k := range domain.Kinds {
-					c.Key("kind:" + string(k))
-					ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-						dot(c, theme.KindColor(k, ""), 7)
-						ui.Checkbox(c, &a.kindOn[i], k.Label(lang()))
-					})
+					if a.section == SectionMap && k != domain.EntryLive {
+						continue
+					}
+					filterCheckbox(c, "kind:"+string(k), &a.kindOn[i], k.Label(lang()), theme.KindColor(k, ""))
 				}
-				ui.Divider(c)
-				ui.Checkbox(c, &a.onlyChanged, locales.FilterChanged())
-				ui.Checkbox(c, &a.onlyReview, locales.FilterReview())
-				caption(c, locales.FilterDateRange())
-				dateScopeChoice(c, &a.scope, scopeLabels(), locales.FilterDateRange())
-				caption(c, locales.FilterRegion())
-				placeSelect(c, &a.region, regionIDs(), regionLabel, locales.FilterRegion(), 236)
-				caption(c, locales.FilterCity())
+				ui.Box(c).Height(4)
+				filterCheckbox(c, "changed", &a.onlyChanged, locales.FilterChanged(), ui.Transparent)
+				filterCheckbox(c, "review", &a.onlyReview, locales.FilterReview(), ui.Transparent)
+				filterHeading(c, label)
+				dateScopeChoice(c, scope, scopeLabels(), label).AlignSelf(ui.Start)
+				filterHeading(c, locales.FilterRegion())
+				a.optionSelect(c, &a.region, regionIDs(), regionLabel, locales.FilterRegion(), 0)
+				filterHeading(c, locales.FilterCity())
 				cities := cityIDs(a.region)
 				if !hasString(cities, a.city) {
 					a.city = allCities
 				}
-				placeSelect(c, &a.city, cities, cityLabel, locales.FilterCityLabel(), 236)
-			})
-			ui.Box(c).Width(1).AlignSelf(ui.Stretch).Background(theme.MistGray)
-			ui.Column(c).Width(250).Gap(8).Children(func() {
+				a.optionSelect(c, &a.city, cities, cityLabel, locales.FilterCityLabel(), 0)
 				sts := a.opt.Scheduler.Statuses()
 				on := 0
 				for _, st := range sts {
@@ -655,25 +1056,54 @@ func (a *App) filterPanel(c *ui.Context) {
 						on++
 					}
 				}
-				caption(c, locales.FilterSources(on, len(sts)))
-				ui.Scroll(c).MaxHeight(390).Label(locales.FilterSourcesLabel()).Children(func() {
-					ui.Column(c).Gap(10).Padding(0, 8, 0, 0).Children(func() {
-						for _, st := range sts {
-							id := st.Config.ID
-							off, ok := a.sourceOff[id]
-							if !ok {
-								off = new(bool)
-								a.sourceOff[id] = off
-							}
-							on := !*off
-							c.Key("src:" + id)
-							ui.Checkbox(c, &on, st.Config.DisplayName(lang()))
-							*off = !on
-						}
-					})
-				})
+				filterHeading(c, locales.FilterSources(on, len(sts))).Padding(6, 0, 2, 0)
+				for _, st := range sts {
+					id := st.Config.ID
+					off := a.sourceOff[id]
+					if off == nil {
+						off = new(bool)
+						a.sourceOff[id] = off
+					}
+					visible := !*off
+					filterCheckbox(c, "src:"+id, &visible, st.Config.DisplayName(lang()), ui.Transparent).OnClick(func() { *off = !visible })
+				}
 			})
 		})
+		ui.Row(c).Padding(10, 16, 14).Gap(10).AlignItems(ui.Center).Shrink(0).Children(func() {
+			caption(c, locales.FilterMatches(a.filterMatchCount())).SingleLine()
+			ui.Spacer(c)
+			if primaryButton(c, locales.FilterDone()).Clicked() {
+				a.filterOpen = false
+			}
+		})
+	})
+}
+
+func (a *App) filterMatchCount() int {
+	if a.section == SectionMap {
+		return a.mapStats().total
+	}
+	first, last := a.visibleRange()
+	return len(a.entries(first, last))
+}
+
+func filterHeading(c *ui.Context, label string) ui.Element {
+	return caption(c, label).FontWeight(theme.WeightSemi).Padding(4, 0, 2, 0)
+}
+
+func filterCheckbox(c *ui.Context, key string, on *bool, label string, marker ui.Color) ui.Element {
+	row := ui.CheckboxBase(c.Key(key), on).Label(label).Tooltip(label)
+	hot := row.Hovered() || row.FocusVisible()
+	return optionRow(row, false, false).Children(func() {
+		if *on {
+			icons.DrawHot(c, icons.Checked, theme.IconMD, theme.Action, hot).Shrink(0)
+		} else {
+			ui.Box(c).Size(14, 14).Margin(0, 1.5).Border(1.4, theme.TextSecondary).Radius(4).Shrink(0)
+		}
+		if marker.A > 0 {
+			dot(c, marker, 6).Shrink(0)
+		}
+		optionText(c, label, false)
 	})
 }
 

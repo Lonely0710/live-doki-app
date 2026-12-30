@@ -1,41 +1,263 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
-<defs><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .22 0"/></filter></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img">
+<title>LiveDoki — 日本のライブカレンダー</title>
+<defs>
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .14 0"/></filter>
+<clipPath id="ticket"><path d="M18 0H840a20 20 0 0 0 40 0H1182a18 18 0 0 1 18 18V402a18 18 0 0 1-18 18H880a20 20 0 0 0-40 0H18A18 18 0 0 1 0 402V18A18 18 0 0 1 18 0Z"/></clipPath>
+<g id="grooves" fill="none" stroke="#ffd8aa">
+  <circle cx="170" cy="170" r="139" stroke-width="14"/>
+  <circle cx="170" cy="170" r="152" stroke-width="2"/>
+  <circle cx="170" cy="170" r="158" stroke-width="1" fill="none"/>
+</g>
+</defs>
 <style>
-.stamp{transform-box:fill-box;transform-origin:center;animation:thump 3.6s ease-in-out infinite}
-@keyframes thump{0%,78%,100%{transform:rotate(8deg) scale(1)}84%{transform:rotate(8deg) scale(1.2)}}
-.shine{animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,60%{transform:translateX(-260px)}90%,100%{transform:translateX(760px)}}
-.tk{animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:16px;letter-spacing:2px}
+@media (prefers-reduced-motion:no-preference){
+ .cheer{animation:cheer 4.5s ease-in-out infinite}
+ @keyframes cheer{0%,72%,85%,100%{transform:translateY(0)}79%{transform:translateY(-9px)}91%{transform:translateY(-4px)}}
+}
 </style>
-<rect width="1200" height="500" rx="18" fill="#F3ECDF"/><rect width="1200" height="500" rx="18" filter="url(#n)"/>
-<g font-family="'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="2" fill="#2E2A28">
-<text x="48" y="46">VOL. 1.2.1 · MACOS / WINDOWS · MIT</text><text x="1152" y="46" text-anchor="end">JAPANESE MUSIC LIVE CALENDAR</text></g>
-<line x1="48" y1="60" x2="1152" y2="60" stroke="#2E2A28"/>
-<g font-family="'Hiragino Mincho ProN','Yu Mincho','Songti SC','Noto Serif CJK SC','Noto Serif SC',serif" font-weight="800">
-<text x="44" y="205" font-size="118" fill="#2E2A28" letter-spacing="-3">Live</text>
-<text x="44" y="330" font-size="118" font-style="italic" fill="#E85A3A" letter-spacing="-3">Calendar</text></g>
-<g font-family="'Hiragino Mincho ProN','Yu Mincho','Songti SC','Noto Serif CJK SC','Noto Serif SC',serif" font-size="19" fill="#2E2A28"><text x="676" y="106" text-anchor="middle">日</text><text x="676" y="133" text-anchor="middle">本</text><text x="676" y="160" text-anchor="middle">音</text><text x="676" y="187" text-anchor="middle">楽</text><text x="676" y="214" text-anchor="middle">ラ</text><text x="676" y="241" text-anchor="middle">イ</text><text x="676" y="268" text-anchor="middle">ブ</text><text x="676" y="295" text-anchor="middle">情</text><text x="676" y="322" text-anchor="middle">報</text><text x="676" y="349" text-anchor="middle">暦</text></g>
-<line x1="698" y1="86" x2="698" y2="356" stroke="#2E2A28"/>
-<text x="48" y="392" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" fill="#5B544F">ライブ公演・抽選 / 先行受付・結果発表・一般発売を、ひとつのネイティブカレンダーに。</text>
-<line x1="48" y1="430" x2="1152" y2="430" stroke="#2E2A28"/><line x1="48" y1="435" x2="1152" y2="435" stroke="#2E2A28"/>
-<g font-family="'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="1.5" fill="#8C847B"><text x="48" y="462">© 2026 LONELY YANG</text><text x="600.0" y="462" text-anchor="middle">BUILT WITH GO &amp; MYGO</text><text x="1152" y="462" text-anchor="end">MADE FOR J-POP FANS</text></g>
-<g class="tk"><g transform="translate(722 128) rotate(-3) scale(.88)">
- <g filter="drop-shadow(0 16px 18px rgba(80,50,30,.25))">
- <rect width="360" height="210" rx="14" fill="#FFFDF8"/><rect x="364" width="120" height="210" rx="14" fill="#FFFDF8"/></g>
- <circle cx="362" cy="0" r="13" fill="#F3ECDF"/><circle cx="362" cy="210" r="13" fill="#F3ECDF"/>
- <line x1="362" y1="16" x2="362" y2="194" stroke="#D8D1C7" stroke-width="2" stroke-dasharray="5 5"/>
- <rect x="10" y="10" width="340" height="190" rx="8" fill="none" stroke="#D8D1C7" stroke-dasharray="3 3"/>
- <clipPath id="tc"><rect width="360" height="210" rx="14"/></clipPath>
- <g clip-path="url(#tc)"><rect class="shine" x="0" y="-40" width="70" height="300" fill="#FFF" opacity=".55" transform="skewX(-20)"/></g>
- <g font-family="'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="9.5" letter-spacing="1.8" fill="#8C847B"><text x="26" y="36">ADMIT ONE · 最速先行抽選</text><text x="26" y="128">DATE</text><text x="132" y="128">OPEN / START</text><text x="262" y="128">VENUE</text><text x="380" y="36">NO.</text><text x="380" y="164">締切まで</text></g>
- <text x="24" y="78" font-family="'Hiragino Mincho ProN','Yu Mincho','Songti SC','Noto Serif CJK SC','Noto Serif SC',serif" font-size="32" font-weight="800" fill="#2E2A28">米津玄師</text>
- <text x="26" y="100" font-family="'Hiragino Mincho ProN','Yu Mincho','Songti SC','Noto Serif CJK SC','Noto Serif SC',serif" font-size="15" fill="#E85A3A">LIVE TOUR 2026</text>
- <g font-family="'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="700" fill="#2E2A28"><text x="26" y="148">11.11 WED</text><text x="132" y="148">17:00 / 18:00</text><text x="380" y="56">LC-0101</text><text x="380" y="184">2d 14:32</text></g>
- <text x="262" y="148" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#2E2A28">東京ドーム</text>
- <text x="26" y="182" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#8C847B">※ サンプルデータ</text>
- <g transform="translate(380 66)"><rect x="0" y="0" width="1" height="86" fill="#2E2A28"/><rect x="2" y="0" width="3" height="86" fill="#2E2A28"/><rect x="6" y="0" width="2" height="86" fill="#2E2A28"/><rect x="11" y="0" width="1" height="86" fill="#2E2A28"/><rect x="13" y="0" width="3" height="86" fill="#2E2A28"/><rect x="20" y="0" width="1" height="86" fill="#2E2A28"/><rect x="24" y="0" width="3" height="86" fill="#2E2A28"/><rect x="33" y="0" width="1" height="86" fill="#2E2A28"/><rect x="35" y="0" width="3" height="86" fill="#2E2A28"/><rect x="39" y="0" width="2" height="86" fill="#2E2A28"/><rect x="42" y="0" width="1" height="86" fill="#2E2A28"/><rect x="44" y="0" width="1" height="86" fill="#2E2A28"/><rect x="46" y="0" width="3" height="86" fill="#2E2A28"/><rect x="50" y="0" width="2" height="86" fill="#2E2A28"/><rect x="53" y="0" width="1" height="86" fill="#2E2A28"/><rect x="55" y="0" width="1" height="86" fill="#2E2A28"/><rect x="61" y="0" width="2" height="86" fill="#2E2A28"/><rect x="64" y="0" width="1" height="86" fill="#2E2A28"/><rect x="66" y="0" width="1" height="86" fill="#2E2A28"/><rect x="72" y="0" width="2" height="86" fill="#2E2A28"/><rect x="75" y="0" width="1" height="86" fill="#2E2A28"/><rect x="77" y="0" width="1" height="86" fill="#2E2A28"/><rect x="79" y="0" width="3" height="86" fill="#2E2A28"/><rect x="83" y="0" width="2" height="86" fill="#2E2A28"/><rect x="86" y="0" width="1" height="86" fill="#2E2A28"/><rect x="88" y="0" width="1" height="86" fill="#2E2A28"/><rect x="97" y="0" width="1" height="86" fill="#2E2A28"/></g>
- <g class="stamp" transform="rotate(8)"><rect x="268" y="18" width="70" height="30" rx="4" fill="none" stroke="#E85A3A" stroke-width="2"/><text x="303" y="38" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#E85A3A">受付中</text></g>
-</g></g>
+<g clip-path="url(#ticket)" fill="#2E2A28">
+<rect width="1200" height="420" fill="#F3ECDF"/>
+<rect x="860" width="340" height="420" fill="#E85A3A"/>
+<use href="#grooves" x="860" y="25" opacity=".22"/>
+<circle cx="1030" cy="195" r="126" fill="#fff2d8"/>
+<rect width="1200" height="420" filter="url(#n)"/>
+<path d="M860 26V394" fill="none" stroke="#713d2c" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M48 67H810 M48 339H810 M48 344H810" stroke="#2E2A28" stroke-width="1.5"/>
+<svg x="48" y="19" width="32" height="32" viewBox="96 96 832 832" fill="none">
+<g id="A-眨眼">
+<g id="图案-824-px" filter="url(#filter0_dd_2_3)">
+<g clip-path="url(#clip0_2_3)">
+<path id="舞台底色" d="M924 100H100V924H924V100Z" fill="url(#paint0_linear_2_3)"/>
+<g id="栗子君" filter="url(#filter1_d_2_3)">
+<path id="背刺" d="M385.747 1247.79L369.472 968.425C333.967 947.428 304.638 928.423 281.486 911.41C261.059 901.885 255.608 886.909 265.133 866.482C275.921 839.539 287.047 805.204 298.511 763.477C260.862 729.935 227.638 693.57 198.839 654.384C189.109 640.965 190.029 628.516 201.6 617.037C233.781 582.306 269.369 553.605 308.362 530.933C285.493 484.742 273.909 449.587 273.611 425.468C267.963 403.295 275.496 389.044 296.21 382.716C334.429 371.229 383.103 360.176 442.232 349.557C458.36 294.019 475.757 251.95 494.422 223.351C506.476 203.215 523.591 196.986 545.768 204.662C587.204 218.655 627.571 239.699 666.872 267.795C715.488 228.294 758.128 200.661 794.789 184.894C814.724 176.427 829.265 181.432 838.413 199.908C857.971 230.343 873.835 270.603 886.007 320.687C930.452 312.991 973.098 312.005 1013.95 317.732C1037.39 318.892 1049.06 330.997 1048.97 354.047C1052.29 396.45 1050.31 442.599 1043.03 492.494C1077.47 527.205 1108.51 562.548 1136.14 598.525C1147.72 613.694 1148.89 630.227 1139.65 648.125C1130.52 669.622 1119.68 688.104 1107.14 703.572L1261.41 952.699L916.057 1301.9L385.747 1247.79Z" fill="url(#paint1_linear_2_3)"/>
+<g id="左耳">
+<path id="Pinna" d="M442.014 598.584C488.981 581.489 513.198 529.557 496.103 482.589C479.008 435.622 427.075 411.405 380.108 428.5C333.14 445.595 308.924 497.527 326.019 544.495C343.113 591.462 395.046 615.679 442.014 598.584Z" fill="#C5BDB5"/>
+<path id="内耳" d="M430.625 567.295C460.312 556.49 475.619 523.664 464.814 493.977C454.009 464.29 421.183 448.984 391.496 459.789C361.809 470.594 346.502 503.419 357.308 533.106C368.113 562.793 400.938 578.1 430.625 567.295Z" fill="url(#paint2_linear_2_3)"/>
+</g>
+<g id="右耳">
+<path id="Pinna_2" d="M827.11 458.42C874.078 441.326 898.294 389.393 881.2 342.425C864.105 295.458 812.172 271.241 765.205 288.336C718.237 305.431 694.02 357.364 711.115 404.331C728.21 451.299 780.143 475.515 827.11 458.42Z" fill="#C5BDB5"/>
+<path id="内耳_2" d="M815.722 427.131C845.409 416.326 860.716 383.501 849.91 353.814C839.105 324.127 806.28 308.82 776.593 319.625C746.906 330.43 731.599 363.256 742.404 392.943C753.209 422.63 786.035 437.936 815.722 427.131Z" fill="url(#paint3_linear_2_3)"/>
+</g>
+<path id="脸" d="M399.345 855.793C324.591 650.408 389.163 463.364 565.377 408.313C580.742 403.932 595.718 398.481 610.305 391.96C780.678 320.864 950.373 422.642 1025.13 628.027L1196.97 1085.18L561.56 1316.45L399.345 855.793Z" fill="url(#paint4_linear_2_3)"/>
+<g id="左眼">
+<path id="眼白" d="M592.595 692.782C614.75 684.718 621.205 646.572 607.013 607.58C592.821 568.588 563.356 543.516 541.202 551.58C519.047 559.643 512.592 597.789 526.784 636.781C540.976 675.773 570.441 700.845 592.595 692.782Z" fill="#FFFDF8"/>
+<path id="瞳孔" d="M563.551 647.931C574.894 643.802 578.206 624.291 570.949 604.352C563.692 584.413 548.613 571.596 537.27 575.725C525.927 579.853 522.615 599.364 529.872 619.303C537.129 639.242 552.208 652.059 563.551 647.931Z" fill="#201D1E"/>
+</g>
+<g id="右眼">
+<path id="眨眼" d="M772.714 523.647C749.279 535.811 729.395 552.74 713.062 574.433C735.526 566.257 759.256 564.888 784.253 570.327" stroke-width="21.3443" stroke-linecap="round" stroke-linejoin="round" stroke="#201D1E"/>
+</g>
+<g id="口鼻">
+<path id="Ivory" d="M743.773 828.557C804.919 806.301 839.846 748.03 821.783 698.404C803.721 648.778 739.509 626.589 678.363 648.845C617.217 671.1 582.29 729.372 600.353 778.998C618.415 828.624 682.626 850.812 743.773 828.557Z" fill="url(#paint5_linear_2_3)"/>
+<path id="鼻子" d="M709.024 733.085C731.178 725.021 744.824 706.631 739.502 692.009C734.18 677.387 711.906 672.07 689.751 680.134C667.597 688.198 653.951 706.588 659.273 721.21C664.595 735.832 686.869 741.148 709.024 733.085Z" fill="#201D1E"/>
+</g>
+<g id="青绿领结">
+<path id="领结两翼" d="M735.614 866.052C693.109 852.448 650.267 852.898 607.089 867.403C599.601 870.128 596.15 875.624 596.736 883.891C598.014 930.671 614.463 972.535 646.083 1009.48C650.948 1016.19 657.464 1017.46 665.632 1013.27C705.405 992.738 735.935 963.454 757.223 925.421L795.732 911.404C836.488 926.856 878.698 929.664 922.364 919.828C931.311 917.783 935.491 912.627 934.905 904.361C935.377 855.732 921.068 813.089 891.977 776.432C887.112 769.722 880.936 767.731 873.448 770.456C831.049 787.099 797.941 814.293 774.124 852.035L735.614 866.052Z" fill="#249C9B"/>
+<path id="结心" d="M769.015 842.992L733.715 855.84C723.08 859.711 717.597 871.469 721.468 882.103L736.068 922.217C739.939 932.852 751.697 938.335 762.331 934.464L797.632 921.616C808.266 917.745 813.749 905.987 809.878 895.353L795.278 855.239C791.408 844.604 779.649 839.121 769.015 842.992Z" fill="#167477"/>
+</g>
+</g>
+<g id="八分音符" filter="url(#filter2_d_2_3)">
+<path id="连音" d="M219.894 293.664L205.514 219.681C203.916 211.461 207.113 205.965 215.105 203.193L296.574 170.904C305.627 167.317 311.123 170.514 313.063 180.495L331.21 273.854C334.634 291.469 321.178 306.881 302.144 312.409C284.871 317.594 270.829 311.184 267.747 295.33C263.981 275.954 280.276 256.334 303.86 255.406L296.669 218.415L233.891 243.414L247.245 312.112C250.669 329.727 237.212 345.139 218.178 350.666C200.906 355.852 186.863 349.441 183.782 333.588C180.016 314.212 196.31 294.592 219.894 293.664Z" fill="url(#paint6_linear_2_3)"/>
+</g>
+</g>
+</g>
+<mask id="stroke0_2_3" fill="white">
+<path d="M100 400.625C100 292.648 100 238.66 121.845 197.792C139.093 165.523 165.523 139.093 197.792 121.845C238.66 100 292.648 100 400.625 100H623.375C731.352 100 785.34 100 826.208 121.845C858.477 139.093 884.907 165.523 902.155 197.792C924 238.66 924 292.648 924 400.625V623.375C924 731.352 924 785.34 902.155 826.208C884.907 858.477 858.477 884.907 826.208 902.155C785.34 924 731.352 924 623.375 924H400.625C292.648 924 238.66 924 197.792 902.155C165.523 884.907 139.093 858.477 121.845 826.208C100 785.34 100 731.352 100 623.375V400.625Z"/>
+</mask>
+<path id="边缘反光" d="M400.625 924H623.375C731.352 924 785.34 924 826.208 902.155C858.477 884.907 884.907 858.477 902.155 826.208C924 785.34 924 731.352 924 623.375V400.625C924 292.648 924 238.66 902.155 197.792C884.907 165.523 858.477 139.093 826.208 121.845C785.34 100 731.352 100 623.375 100H400.625C292.648 100 238.66 100 197.792 121.845C165.523 139.093 139.093 165.523 121.845 197.792C100 238.66 100 292.648 100 400.625V623.375C100 731.352 100 785.34 121.845 826.208C139.093 858.477 165.523 884.907 197.792 902.155C238.66 924 292.648 924 400.625 924Z" stroke-width="9.6" stroke="url(#paint7_linear_2_3)" mask="url(#stroke0_2_3)"/>
+</g>
+<defs>
+<filter id="filter0_dd_2_3" x="78" y="93" width="868" height="868" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="4" operator="erode" in="SourceAlpha" result="effect1_dropShadow_2_3"/>
+<feOffset dy="15"/>
+<feGaussianBlur stdDeviation="13"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.266667 0 0 0 0 0.141176 0 0 0 0 0.109804 0 0 0 0.11 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_3"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1" operator="erode" in="SourceAlpha" result="effect2_dropShadow_2_3"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="3.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.164706 0 0 0 0 0.156863 0 0 0 0.075 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_2_3" result="effect2_dropShadow_2_3"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_2_3" result="shape"/>
+</filter>
+<filter id="filter1_d_2_3" x="183.172" y="176.903" width="1087.24" height="1153.55" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5"/>
+<feGaussianBlur stdDeviation="4.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.32549 0 0 0 0 0.145098 0 0 0 0 0.0745098 0 0 0 0.11 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_3"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2_3" result="shape"/>
+</filter>
+<filter id="filter2_d_2_3" x="179.24" y="168.481" width="156.503" height="190.949" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.470588 0 0 0 0 0.2 0 0 0 0 0.105882 0 0 0 0.095 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_3"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2_3" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2_3" x1="264.8" y1="100" x2="709.76" y2="924" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F35B3E"/>
+<stop offset="0.37" stop-color="#FC7E5D"/>
+<stop offset="0.68" stop-color="#FF9C73"/>
+<stop offset="1" stop-color="#FFD9A8"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2_3" x1="363.224" y1="259.292" x2="1071.44" y2="1207.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#272324"/>
+<stop offset="0.55" stop-color="#39302F"/>
+<stop offset="1" stop-color="#50423D"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2_3" x1="379.671" y1="464.093" x2="436.001" y2="565.339" gradientUnits="userSpaceOnUse">
+<stop stop-color="#554744"/>
+<stop offset="1" stop-color="#79625B"/>
+</linearGradient>
+<linearGradient id="paint3_linear_2_3" x1="764.767" y1="323.929" x2="821.097" y2="425.175" gradientUnits="userSpaceOnUse">
+<stop stop-color="#554744"/>
+<stop offset="1" stop-color="#79625B"/>
+</linearGradient>
+<linearGradient id="paint4_linear_2_3" x1="549.6" y1="413.695" x2="871.731" y2="1110.73" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DCD5CE"/>
+<stop offset="0.46" stop-color="#E8E1D9"/>
+<stop offset="0.79" stop-color="#F5EFE7"/>
+</linearGradient>
+<linearGradient id="paint5_linear_2_3" x1="645.148" y1="660.934" x2="749.109" y2="830.784" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFDF8"/>
+<stop offset="1" stop-color="#FFF3E0"/>
+</linearGradient>
+<linearGradient id="paint6_linear_2_3" x1="210.977" y1="187.131" x2="282.902" y2="337.557" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFDF8"/>
+<stop offset="1" stop-color="#FFF3E0"/>
+</linearGradient>
+<linearGradient id="paint7_linear_2_3" x1="307" y1="87.5056" x2="716.617" y2="933.547" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.73"/>
+<stop offset="0.31" stop-color="#FFFDF8" stop-opacity="0.12"/>
+<stop offset="0.58" stop-color="#FFFDF8" stop-opacity="0.035"/>
+<stop offset="0.87" stop-color="#632B18" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#302119" stop-opacity="0.19"/>
+</linearGradient>
+<clipPath id="clip0_2_3">
+<path d="M100 400.625C100 292.648 100 238.66 121.845 197.792C139.093 165.523 165.523 139.093 197.792 121.845C238.66 100 292.648 100 400.625 100H623.375C731.352 100 785.34 100 826.208 121.845C858.477 139.093 884.907 165.523 902.155 197.792C924 238.66 924 292.648 924 400.625V623.375C924 731.352 924 785.34 902.155 826.208C884.907 858.477 858.477 884.907 826.208 902.155C785.34 924 731.352 924 623.375 924H400.625C292.648 924 238.66 924 197.792 902.155C165.523 884.907 139.093 858.477 121.845 826.208C100 785.34 100 731.352 100 623.375V400.625Z"/>
+</clipPath>
+</defs>
+</svg>
+<g class="mono">
+ <text x="94" y="41">VOL. 2.0.0</text>
+ <text x="810" y="41" text-anchor="end">MACOS / WINDOWS</text>
+ <g fill="#FFF9EE"><text x="897" y="41">ADMIT ONE</text><text x="1163" y="41" text-anchor="end">LD–001</text></g>
+</g>
+<g aria-label="LiveDoki" transform="translate(45 241) scale(1.38)">
+  <path fill="#2E2A28" transform="translate(0.00 0)" d="M58.24 -102.4 L2.18 -102.4 L2.18 -98.69 C13.44 -98.69 16.38 -95.11 16.38 -87.3 L16.38 -15.11 C16.38 -7.3 13.44 -3.71 2.18 -3.71 L2.18 0 L78.85 0 L80.13 -6.14 L86.4 -33.28 L82.05 -34.3 C77.57 -14.59 71.81 -8.32 62.46 -8.32 L54.4 -8.32 C46.08 -8.32 43.9 -9.6 43.9 -18.43 L43.9 -87.3 C43.9 -95.11 46.85 -98.69 58.24 -98.69 ZM58.24 -102.4 "/>
+  <path fill="#2E2A28" transform="translate(82.02 0)" d="M24.06 -78.72 C31.36 -78.72 36.35 -83.33 36.35 -90.11 C36.35 -96.89 31.36 -101.63 24.06 -101.63 C16.64 -101.63 11.65 -96.89 11.65 -90.11 C11.65 -83.33 16.64 -78.72 24.06 -78.72 ZM36.22 -69.25 L32.64 -72.19 L3.59 -60.54 L5.12 -56.83 C12.93 -59.9 13.18 -57.6 13.18 -47.87 L13.31 -15.11 C13.31 -6.27 11.39 -3.71 2.95 -3.71 L2.95 0 L46.46 0 L46.46 -3.71 C38.14 -3.71 36.22 -6.27 36.22 -15.11 ZM36.22 -69.25 "/>
+  <path fill="#2E2A28" transform="translate(121.02 0)" d="M44.03 -27.52 L43.27 -27.52 L35.33 -54.4 C32.77 -62.85 32.89 -65.15 41.09 -65.15 L41.09 -68.86 L0.64 -68.86 L0.64 -65.15 C5.25 -65.15 8.19 -62.98 11.01 -54.53 L29.57 0.89 L42.37 0.89 L60.8 -54.53 C63.62 -62.98 66.82 -65.15 72.06 -65.15 L72.06 -68.86 L48.26 -68.86 L48.26 -65.15 C56.19 -65.15 55.94 -62.98 53.12 -54.53 ZM44.03 -27.52 "/>
+  <path fill="#2E2A28" transform="translate(183.31 0)" d="M57.21 -28.16 C54.02 -16.89 47.36 -13.18 41.86 -13.18 C31.23 -13.18 26.24 -21.25 25.6 -37.12 L60.41 -37.12 C60.41 -55.17 53.25 -71.43 33.02 -71.43 C13.95 -71.43 2.95 -52.99 2.95 -33.15 C2.95 -10.11 14.98 2.05 32 2.05 C47.62 2.05 57.21 -7.04 60.93 -28.16 ZM32.64 -64.13 C38.14 -64.13 38.53 -57.73 38.53 -44.29 L25.47 -44.29 C25.6 -58.11 26.63 -64.13 32.64 -64.13 ZM32.64 -64.13 "/>
+  <path fill="#E85A3A" transform="translate(243.44 0)" d="M53.12 0 C77.31 0 105.6 -10.63 105.6 -51.33 C105.6 -91.65 77.7 -102.4 52.86 -102.4 L2.18 -102.4 L2.18 -98.69 C13.44 -98.69 16.38 -95.11 16.38 -87.3 L16.38 -15.11 C16.38 -7.3 13.44 -3.71 2.18 -3.71 L2.18 0 ZM50.82 -7.17 C45.95 -7.17 43.9 -8.83 43.9 -12.54 L43.9 -91.39 C43.9 -92.93 44.41 -93.82 45.57 -94.46 C46.59 -94.98 48.26 -95.23 50.18 -95.23 C64.13 -95.23 77.05 -80 77.05 -49.79 C77.05 -23.43 67.2 -7.17 50.82 -7.17 ZM50.82 -7.17 "/>
+  <path fill="#E85A3A" transform="translate(349.14 0)" d="M37.5 2.05 C59.01 2.05 72.06 -13.05 72.06 -35.2 C72.06 -57.86 59.01 -71.43 37.5 -71.43 C15.87 -71.43 2.95 -56.45 2.95 -34.3 C2.95 -11.52 15.87 2.05 37.5 2.05 ZM39.94 -6.02 C30.59 -6.02 26.75 -28.54 26.75 -45.95 C26.75 -53.76 28.67 -63.36 35.07 -63.36 C44.41 -63.36 48.26 -40.83 48.26 -23.43 C48.26 -15.62 46.34 -6.02 39.94 -6.02 ZM39.94 -6.02 "/>
+  <path fill="#E85A3A" transform="translate(417.72 0)" d="M35.07 -103.68 L32.13 -106.11 L1.92 -90.63 L3.59 -87.43 C11.9 -91.65 12.03 -89.6 12.03 -80.77 L12.03 -15.11 C12.03 -6.27 10.11 -3.71 1.79 -3.71 L1.79 0 L42.63 0 L42.63 -3.71 C36.35 -3.71 35.07 -6.27 35.07 -15.11 ZM57.6 -48.38 L66.69 -57.98 C72.83 -64.38 78.85 -65.15 86.14 -65.15 L86.14 -68.86 L47.36 -68.86 L47.36 -65.15 C56.96 -65.15 58.37 -62.34 52.22 -55.17 L37.63 -38.02 L51.07 -13.31 C55.3 -5.5 56.32 -3.71 47.74 -3.71 L47.74 0 L91.39 0 L91.39 -3.71 C85.5 -3.71 81.15 -5.5 76.93 -13.31 ZM57.6 -48.38 "/>
+  <path fill="#E85A3A" transform="translate(503.45 0)" d="M24.06 -78.72 C31.36 -78.72 36.35 -83.33 36.35 -90.11 C36.35 -96.89 31.36 -101.63 24.06 -101.63 C16.64 -101.63 11.65 -96.89 11.65 -90.11 C11.65 -83.33 16.64 -78.72 24.06 -78.72 ZM36.22 -69.25 L32.64 -72.19 L3.59 -60.54 L5.12 -56.83 C12.93 -59.9 13.18 -57.6 13.18 -47.87 L13.31 -15.11 C13.31 -6.27 11.39 -3.71 2.95 -3.71 L2.95 0 L46.46 0 L46.46 -3.71 C38.14 -3.71 36.22 -6.27 36.22 -15.11 ZM36.22 -69.25 "/>
+</g>
+<text x="48" y="306" font-family="'Hiragino Mincho ProN','Yu Mincho','Songti SC','Noto Serif CJK SC',serif" font-size="36" font-weight="600" letter-spacing="1">日本のライブカレンダー</text>
+<g transform="translate(626 274) rotate(-5 90 20)" fill="#d64c30">
+ <rect width="180" height="44" fill="none" stroke="#d64c30" stroke-width="2.8" rx="5"/>
+ <rect x="4" y="4" width="172" height="36" fill="none" stroke="#d64c30" rx="2"/>
+ <text x="93" y="30" text-anchor="middle" font-family="'Hiragino Mincho ProN','Yu Mincho',serif" font-size="22" font-weight="bold" letter-spacing="5">ライブどき</text>
+</g>
+<text x="48" y="388" font-family="-apple-system,BlinkMacSystemFont,'Hiragino Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#504842" letter-spacing="1.5">先行受付 / 当落発表 / 一般発売</text>
+<text x="810" y="388" class="mono" text-anchor="end">JST / UTC+9</text>
+<g class="cheer">
+<svg xmlns="http://www.w3.org/2000/svg" x="906" y="74" width="248" height="248" viewBox="-352 -329 704 704" role="img" aria-labelledby="uniguri-cheer">
+<title id="uniguri-cheer">栗子君开心跃起</title>
+<defs>
+<linearGradient id="Coat" gradientUnits="userSpaceOnUse" x1="0" y1="65" x2="0" y2="304">
+  <stop offset="0" stop-color="#D7D3CE"/>
+  <stop offset="1" stop-color="#EFEBE4"/>
+</linearGradient>
+</defs>
+<g id="Jump" transform="translate(0 -27) scale(.947) rotate(7)">
+<path id="Quills" d="M-227 5Q-260 -31 -279 -72Q-287 -90 -271 -98Q-229 -118 -194 -127Q-205 -170 -203 -215Q-202 -232 -184 -232Q-133 -232 -78 -218Q-47 -263 -15 -287Q0 -299 15 -287Q46 -264 78 -218Q134 -236 183 -238Q201 -239 203 -219Q206 -174 194 -127Q237 -117 272 -99Q288 -91 279 -72Q258 -30 227 5Q261 35 284 72Q294 88 279 101Q255 121 238 132Q251 186 256 235Q258 253 240 258Q187 272 124 282Q0 300 -124 282Q-187 272 -240 258Q-258 253 -256 235Q-251 186 -238 132Q-255 121 -279 101Q-294 88 -284 72Q-261 35 -227 5Z" fill="#30292B"/><g id="Ears" transform="translate(0 -4) scale(1.055 1)">
+<g id="Ear-L">
+<circle id="OuterEar-L" cx="-120" cy="-138" r="53" fill="#D7D3CE"/>
+<circle id="InnerEar-L" cx="-120" cy="-138" r="33.5" fill="#584C4B"/>
+</g>
+<g id="Ear-R">
+<circle id="OuterEar-R" cx="120" cy="-138" r="53" fill="#D7D3CE"/>
+<circle id="InnerEar-R" cx="120" cy="-138" r="33.5" fill="#584C4B"/>
+</g></g><g id="Feet">
+<g id="Foot-L" transform="rotate(26 -85 259)">
+<path id="Sole-L" d="M-113 260C-138 273 -150 290 -150 309C-150 330 -130 339 -98 339C-62 339 -33 327 -33 307C-33 290 -82 246 -113 260Z" fill="#EFEBE4"/>
+<path id="FootShade-L" d="M-113 260C-131.8236 269.7883 -143.2772 281.8442 -147.7876 295.3142C-118.1059 307.0879 -83.0484 306.004 -40.0064 291.9599C-54.659 272.7796 -89.1546 249.2311 -113 260Z" fill="#483A33" opacity="0.12"/>
+<path id="Toe-L" d="M-129 334.15C-133 326 -131 315 -126 309C-125 308 -124 309 -124.5 310C-128 317 -129 327 -124.5 335.75Z" fill="#A49991"/>
+</g>
+<g id="Foot-R" transform="scale(-1 1) rotate(42 -85 259)">
+<path id="Sole-R" d="M-113 260C-138 273 -150 290 -150 309C-150 330 -130 339 -98 339C-62 339 -33 327 -33 307C-33 290 -82 246 -113 260Z" fill="#EFEBE4"/>
+<path id="FootShade-R" d="M-113 260C-137.8967 272.9463 -149.9006 289.8596 -149.9994 308.7646C-117.2725 316.4968 -83.1934 309.2677 -44.937 286.1457C-61.4151 268.435 -91.5261 250.3021 -113 260Z" fill="#483A33" opacity="0.12"/>
+<path id="Toe-R" d="M-129 334.15C-133 326 -131 315 -126 309C-125 308 -124 309 -124.5 310C-128 317 -129 327 -124.5 335.75Z" fill="#A49991"/>
+</g></g><path id="Body" d="M-195 48C-195 -80 -122 -170 -14 -165Q0 -164 14 -165C122 -170 195 -80 195 48C195 94 199 136 190 182C176 267 121 304 0 304C-121 304 -176 267 -190 182C-199 136 -195 94 -195 48Z" fill="url(#Coat)"/><g id="Arms">
+<g id="Arm-L">
+<path id="Paw-L" d="M-150 102C-179 133 -219 126 -251 88C-276 58 -293 24 -293 0C-293 -14 -287 -24 -275 -27C-268 -40 -248 -40 -239 -32C-226 -35 -216 -24 -213 -10C-208 12 -199 24 -180 34C-155 47 -136 80 -150 102Z" fill="url(#Coat)"/>
+<path id="ArmLine-L" d="M-144 92C-151 109 -171 120 -194 119" fill="none" stroke="#A49991" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Fingers-L" d="M-275 -27Q-278 -22 -278 -15M-239 -32Q-233 -29 -231 -23" fill="none" stroke="#A49991" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+<g id="Arm-R" transform="scale(-1 1)">
+<path id="Paw-R" d="M-150 102C-179 133 -219 126 -251 88C-276 58 -293 24 -293 0C-293 -14 -287 -24 -275 -27C-268 -40 -248 -40 -239 -32C-226 -35 -216 -24 -213 -10C-208 12 -199 24 -180 34C-155 47 -136 80 -150 102Z" fill="url(#Coat)"/>
+<path id="ArmLine-R" d="M-144 92C-151 109 -171 120 -194 119" fill="none" stroke="#A49991" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Fingers-R" d="M-275 -27Q-278 -22 -278 -15M-239 -32Q-233 -29 -231 -23" fill="none" stroke="#A49991" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+
+</g>
+<g id="Expression" transform="translate(0 -9)">
+<g id="Eyes" transform="translate(0 -26) scale(0.9)">
+<g id="Eye-L" transform="translate(-55 -47)">
+<path id="Lid-L" d="M-19 3Q0 -13 19 3" fill="none" stroke="#19191B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+<g id="Eye-R" transform="translate(55 -47)">
+<path id="Lid-R" d="M-19 3Q0 -13 19 3" fill="none" stroke="#19191B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+
+</g>
+<g id="Muzzle" transform="translate(0 -32) scale(0.93)">
+<ellipse id="Snout" cx="0" cy="46" rx="69" ry="56" fill="#FFF9EF"/>
+<ellipse id="Nose" cx="0" cy="26" rx="25" ry="16.5" fill="#1B1B1C"/>
+</g>
+</g>
+<g id="Collar" transform="rotate(-7 0 111)">
+<g id="Bow" transform="translate(0 -15) scale(0.865)">
+<path id="Ribbon" fill="#249C9B" d="M-12 121Q-43 97 -83 96Q-90 96 -92 103Q-105 142 -90 182Q-88 189 -80 188Q-41 183 -12 158H12Q41 183 80 188Q88 189 90 182Q105 142 92 103Q90 96 83 96Q43 97 12 121Z"/>
+<rect id="Knot" x="-23" y="115" width="46" height="49" rx="12" fill="#167477"/>
+</g>
+</g>
+
+</g>
+<g id="Motion">
+<g id="Spark-L" transform="translate(-294 -162) scale(0.54)">
+<path id="Spark-L-Path" d="M-4 -45Q0 -56 4 -45C11 -15 15 -11 44 -4Q56 0 44 4C15 11 11 15 4 45Q0 56 -4 45C-11 15 -15 11 -44 4Q-56 0 -44 -4C-15 -11 -11 -15 -4 -45Z" fill="#FFBF34"/>
+
+</g>
+<g id="Spark-R" transform="translate(286 -129) scale(0.76)">
+<path id="Spark-R-Path" d="M-4 -45Q0 -56 4 -45C11 -15 15 -11 44 -4Q56 0 44 4C15 11 11 15 4 45Q0 56 -4 45C-11 15 -15 11 -44 4Q-56 0 -44 -4C-15 -11 -11 -15 -4 -45Z" fill="#FFBF34"/>
+
+</g>
+<g id="Glimmer" transform="translate(244 -177) scale(0.26)">
+<path id="Glimmer-Path" d="M-4 -45Q0 -56 4 -45C11 -15 15 -11 44 -4Q56 0 44 4C15 11 11 15 4 45Q0 56 -4 45C-11 15 -15 11 -44 4Q-56 0 -44 -4C-15 -11 -11 -15 -4 -45Z" fill="#249C9B"/>
+
+</g>
+<path id="Jump-L" d="M-128 308L-125 330" fill="none" stroke="#249C9B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Jump-R" d="M41 320L39 342" fill="none" stroke="#249C9B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leap-L" d="M-152 301L-155 315" fill="none" stroke="#249C9B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leap-R" d="M67 318L70 332" fill="none" stroke="#249C9B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+
+</svg>
+</g>
+<g transform="translate(905 345) scale(2.55 .52)"><rect x="0" y="0" width="1" height="86" fill="#fff6e7"/><rect x="2" y="0" width="3" height="86" fill="#fff6e7"/><rect x="6" y="0" width="2" height="86" fill="#fff6e7"/><rect x="11" y="0" width="1" height="86" fill="#fff6e7"/><rect x="13" y="0" width="3" height="86" fill="#fff6e7"/><rect x="20" y="0" width="1" height="86" fill="#fff6e7"/><rect x="24" y="0" width="3" height="86" fill="#fff6e7"/><rect x="33" y="0" width="1" height="86" fill="#fff6e7"/><rect x="35" y="0" width="3" height="86" fill="#fff6e7"/><rect x="39" y="0" width="2" height="86" fill="#fff6e7"/><rect x="42" y="0" width="1" height="86" fill="#fff6e7"/><rect x="44" y="0" width="1" height="86" fill="#fff6e7"/><rect x="46" y="0" width="3" height="86" fill="#fff6e7"/><rect x="50" y="0" width="2" height="86" fill="#fff6e7"/><rect x="53" y="0" width="1" height="86" fill="#fff6e7"/><rect x="55" y="0" width="1" height="86" fill="#fff6e7"/><rect x="61" y="0" width="2" height="86" fill="#fff6e7"/><rect x="64" y="0" width="1" height="86" fill="#fff6e7"/><rect x="66" y="0" width="1" height="86" fill="#fff6e7"/><rect x="72" y="0" width="2" height="86" fill="#fff6e7"/><rect x="75" y="0" width="1" height="86" fill="#fff6e7"/><rect x="77" y="0" width="1" height="86" fill="#fff6e7"/><rect x="79" y="0" width="3" height="86" fill="#fff6e7"/><rect x="83" y="0" width="2" height="86" fill="#fff6e7"/><rect x="86" y="0" width="1" height="86" fill="#fff6e7"/><rect x="88" y="0" width="1" height="86" fill="#fff6e7"/><rect x="97" y="0" width="1" height="86" fill="#fff6e7"/></g>
+</g>
 </svg>

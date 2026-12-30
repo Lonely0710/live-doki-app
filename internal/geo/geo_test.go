@@ -3,7 +3,7 @@ package geo
 import (
 	"testing"
 
-	"jpop-live-calendar/internal/normalize"
+	"livedoki/internal/normalize"
 )
 
 func TestJapan(t *testing.T) {

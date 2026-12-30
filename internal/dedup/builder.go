@@ -1,14 +1,13 @@
 package dedup
 
 import (
+	"slices"
 	"sort"
-	"strings"
-	"time"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/normalize"
-	"jpop-live-calendar/internal/parser"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/internal/normalize"
+	"livedoki/internal/parser"
+	"livedoki/locales"
 )
 
 // Options configure a build.
@@ -30,12 +29,16 @@ type Result struct {
 }
 
 type builder struct {
-	opt     Options
-	artists *normalize.Artists
-	events  []*domain.PublicEvent
-	rounds  []*domain.PublicTicketRound
-	roundBy map[string]*domain.PublicTicketRound
-	venues  map[string]*domain.Venue
+	confirmedSlots map[*domain.PublicEvent]*domain.Clock
+	parsed         ParseCache
+	opt            Options
+	artists        *normalize.Artists
+	events         []*domain.PublicEvent
+	eventsByDate   map[domain.Date][]*domain.PublicEvent
+	eventsByID     map[string]*domain.PublicEvent
+	rounds         []*domain.PublicTicketRound
+	roundBy        map[string][]*domain.PublicTicketRound
+	venues         map[string]*domain.Venue
 }
 
 // Build reads every announcement oldest first and merges what they say.
@@ -43,11 +46,42 @@ type builder struct {
 // contradict an earlier one the newer value wins and the old one stays in
 // the record's Changes.
 func Build(anns []domain.PublicAnnouncement, opt Options) Result {
+	return ParseCache(nil).Build(anns, opt)
+}
+
+// ParseCache keeps one read-only parse per announcement across successive
+// snapshots. The owning catalog serializes builds. A nil cache disables reuse.
+type ParseCache map[string]struct {
+	input  parser.Input
+	result parser.Result
+}
+
+func (c ParseCache) parse(id string, in parser.Input) parser.Result {
+	if c == nil || in.Published.IsZero() {
+		return parser.Parse(in)
+	}
+	entry, ok := c[id]
+	prev := entry.input
+	if ok && prev.Title == in.Title && prev.Text == in.Text && prev.Published == in.Published &&
+		prev.Schedule == in.Schedule && prev.Locale == in.Locale && slices.Equal(prev.ArtistHints, in.ArtistHints) {
+		return entry.result
+	}
+	entry.input, entry.result = in, parser.Parse(in)
+	c[id] = entry
+	return entry.result
+}
+
+// Build always merges in publication order, including after source changes.
+func (c ParseCache) Build(anns []domain.PublicAnnouncement, opt Options) Result {
 	b := &builder{
-		opt:     opt,
-		artists: normalize.NewArtists(opt.Artists),
-		roundBy: map[string]*domain.PublicTicketRound{},
-		venues:  map[string]*domain.Venue{},
+		confirmedSlots: make(map[*domain.PublicEvent]*domain.Clock),
+		parsed:         c,
+		opt:            opt,
+		artists:        normalize.NewArtists(opt.Artists),
+		eventsByDate:   map[domain.Date][]*domain.PublicEvent{},
+		eventsByID:     map[string]*domain.PublicEvent{},
+		roundBy:        map[string][]*domain.PublicTicketRound{},
+		venues:         map[string]*domain.Venue{},
 	}
 	var used []domain.PublicAnnouncement
 	sorted := append([]domain.PublicAnnouncement(nil), anns...)
@@ -62,10 +96,12 @@ func Build(anns []domain.PublicAnnouncement, opt Options) Result {
 		used = append(used, a)
 		b.read(a)
 	}
-	b.linkRounds()
+	b.linkRounds(used)
 
 	var res Result
-	res.Announcements = used
+	res.Announcements = append(used, b.applyChecks(used)...)
+	b.trimResolvedNotes()
+	res.Announcements = append(res.Announcements, b.linkPosts(res.Announcements)...)
 	for _, e := range b.events {
 		res.Events = append(res.Events, *e)
 	}
@@ -86,7 +122,7 @@ func (b *builder) msgs() locales.Messages { return locales.In(b.opt.Locale) }
 
 func (b *builder) read(a domain.PublicAnnouncement) {
 	when := published(a)
-	res := parser.Parse(parser.Input{Title: a.Title, Text: a.RawText, ArtistHints: a.ArtistHints, Published: when, Schedule: a.Schedule, Locale: b.opt.Locale})
+	res := b.parsed.parse(a.ID, parser.Input{Title: a.Title, Text: a.RawText, ArtistHints: a.ArtistHints, Published: when, Schedule: a.Schedule, Locale: b.opt.Locale})
 	if len(res.Events) == 0 && len(res.Rounds) == 0 {
 		return
 	}
@@ -116,306 +152,53 @@ func (b *builder) read(a domain.PublicAnnouncement) {
 	annNotes = append(annNotes, res.Notes...)
 
 	var touched []string
+	only := confirmedAppearance(a.Checks, res.Events)
 	for _, pe := range res.Events {
-		e := b.mergeEvent(a, when, pe, artistIDs, annNotes)
+		if only != nil && pe.Date != only.Date && pe.Venue == only.Venue {
+			continue
+		}
+		if shared := b.sharedListing(a, pe, artistIDs); len(shared) > 0 {
+			touched = appendUnique(touched, shared...)
+			continue
+		}
+		// A notice containing multiple distinct performances is not a
+		// correction to a previously seen evening-only notice.
+		multi := pe.StartAt != nil && slices.ContainsFunc(res.Events, func(other parser.Event) bool {
+			return other.Date == pe.Date && other.StartAt != nil && *other.StartAt != *pe.StartAt && venueMatch(pe.Venue, other.Venue)
+		})
+		e := b.mergeEvent(a, when, pe, artistIDs, annNotes, multi)
+		if a.Schedule && pe.Venue != "" && !multi && len(artistIDs) == 1 && len(annNotes) == 0 && len(pe.Notes) == 0 && venueMatch(pe.Venue, e.VenueName) {
+			if pe.StartAt != nil || b.confirmedSlots[e] == nil {
+				b.confirmedSlots[e] = pe.StartAt
+			}
+		}
+		if len(a.Edits) > 0 {
+			e.Changes = append(e.Changes, b.edits(a, eventKey(pe))...)
+		}
 		touched = appendUnique(touched, e.ID)
 	}
 	for _, pr := range res.Rounds {
-		r := b.mergeRound(a, when, pr, res.Tour, artistIDs, annNotes)
-		for _, id := range touched {
+		scope := b.roundScope(pr.Name, touched)
+		if len(pr.ShowDates) > 0 {
+			var filtered []string
+			for _, id := range scope {
+				if slices.Contains(pr.ShowDates, b.eventsByID[id].StartDate) {
+					filtered = append(filtered, id)
+				}
+			}
+			if len(filtered) > 0 {
+				scope = filtered
+			}
+		}
+		r := b.mergeRound(a, when, pr, res.Tour, artistIDs, annNotes, scope)
+		if len(a.Edits) > 0 {
+			r.Changes = append(r.Changes, b.edits(a, ticketKey(pr))...)
+		}
+		if b.sameStopSale(r, pr, scope) && len(scope) > len(r.EventIDs) {
+			continue
+		}
+		for _, id := range scope {
 			r.EventIDs = appendUnique(r.EventIDs, id)
 		}
 	}
-}
-
-func venueMatch(a, b string) bool {
-	ka, kb := normalize.Key(a), normalize.Key(b)
-	if ka == "" || kb == "" {
-		return false
-	}
-	return ka == kb || strings.Contains(ka, kb) || strings.Contains(kb, ka)
-}
-
-func overlap(a, b []string) bool {
-	for _, x := range a {
-		for _, y := range b {
-			if x == y {
-				return true
-			}
-		}
-	}
-	return false
-}
-
-func (b *builder) mergeEvent(a domain.PublicAnnouncement, when time.Time, pe parser.Event, artistIDs, annNotes []string) *domain.PublicEvent {
-	var same, unsure []*domain.PublicEvent
-	for _, e := range b.events {
-		if e.StartDate != pe.Date || !overlap(e.ArtistIDs, artistIDs) {
-			continue
-		}
-		switch {
-		case venueMatch(e.VenueName, pe.Venue):
-			same = append(same, e)
-		case e.VenueName == "" || pe.Venue == "":
-			unsure = append(unsure, e)
-		case e.StartAt != nil && pe.StartAt != nil && *e.StartAt != *pe.StartAt:
-			// Another venue at another time: a day and a night show.
-		default:
-			// Another venue, times unknown: a moved venue, a typo or a
-			// second show. Kept apart and flagged for review.
-			unsure = append(unsure, e)
-		}
-	}
-	var e *domain.PublicEvent
-	switch {
-	case len(same) > 0:
-		e = same[0]
-	case len(unsure) == 1 && (unsure[0].VenueName == "" || pe.Venue == ""):
-		e = unsure[0]
-		addNote(e, b.msgs().NoteVenueIncomplete())
-	}
-	if e == nil {
-		e = b.newEvent(a, when, pe, artistIDs)
-		for _, o := range unsure {
-			addNote(e, b.msgs().NotePossibleSame(o.Title, o.VenueName))
-			addNote(o, b.msgs().NotePossibleSame(e.Title, e.VenueName))
-		}
-	} else {
-		b.update(e, a, when, pe)
-	}
-	for _, id := range artistIDs {
-		e.ArtistIDs = appendUnique(e.ArtistIDs, id)
-	}
-	for _, n := range append(append([]string(nil), annNotes...), pe.Notes...) {
-		if n == b.msgs().NoteNoVenue() && e.VenueName != "" {
-			continue
-		}
-		addNote(e, n)
-	}
-	for _, n := range pe.Info {
-		e.Notes = appendUnique(e.Notes, n)
-	}
-	e.AnnouncementIDs = appendUnique(e.AnnouncementIDs, a.ID)
-	e.SourceIDs = appendUnique(e.SourceIDs, a.SourceID)
-	return e
-}
-
-func (b *builder) newEvent(a domain.PublicAnnouncement, when time.Time, pe parser.Event, artistIDs []string) *domain.PublicEvent {
-	title := pe.Tour
-	if title == "" {
-		title = strings.TrimSpace(a.Title)
-	}
-	e := &domain.PublicEvent{
-		ID:         normalize.ID("e-", pe.Date.String(), strings.Join(artistIDs, ","), normalize.Key(pe.Venue), a.ID),
-		Title:      title,
-		Tour:       pe.Tour,
-		Type:       pe.Type,
-		Status:     domain.StatusAnnounced,
-		Timezone:   domain.TokyoName,
-		StartDate:  pe.Date,
-		OpenAt:     pe.OpenAt,
-		StartAt:    pe.StartAt,
-		VenueName:  pe.Venue,
-		Prefecture: pe.Prefecture,
-		TicketURL:  pe.TicketURL,
-		FirstSeen:  when,
-		UpdatedAt:  when,
-	}
-	if pe.Status != "" {
-		e.Status = pe.Status
-	}
-	b.setVenue(e)
-	b.events = append(b.events, e)
-	return e
-}
-
-func (b *builder) setVenue(e *domain.PublicEvent) {
-	if e.VenueName == "" {
-		return
-	}
-	k := normalize.Key(e.VenueName)
-	for vk, v := range b.venues {
-		if venueMatch(vk, k) {
-			e.VenueID = v.ID
-			if v.Prefecture == "" {
-				v.Prefecture = e.Prefecture
-			}
-			return
-		}
-	}
-	v := &domain.Venue{ID: normalize.ID("v-", k), Name: e.VenueName, Prefecture: e.Prefecture}
-	b.venues[k] = v
-	e.VenueID = v.ID
-}
-
-func change(field, old, new string, a domain.PublicAnnouncement, when time.Time) domain.Change {
-	return domain.Change{Field: field, Old: old, New: new, At: when, Source: a.URL}
-}
-
-func (b *builder) clockText(c *domain.Clock) string {
-	if c == nil {
-		return b.msgs().CommonTba()
-	}
-	return c.String()
-}
-
-func (b *builder) update(e *domain.PublicEvent, a domain.PublicAnnouncement, when time.Time, pe parser.Event) {
-	setClock := func(field string, cur **domain.Clock, v *domain.Clock) {
-		if v == nil || (*cur != nil && **cur == *v) {
-			return
-		}
-		e.Changes = append(e.Changes, change(field, b.clockText(*cur), v.String(), a, when))
-		*cur = v
-	}
-	setClock(b.msgs().ChangeFieldOpenTime(), &e.OpenAt, pe.OpenAt)
-	setClock(b.msgs().ChangeFieldStartTime(), &e.StartAt, pe.StartAt)
-	if e.VenueName == "" && pe.Venue != "" {
-		e.Changes = append(e.Changes, change(b.msgs().ChangeFieldVenue(), b.msgs().CommonTba(), pe.Venue, a, when))
-		e.VenueName, e.Prefecture = pe.Venue, pe.Prefecture
-		b.setVenue(e)
-		removeNote(e, b.msgs().NoteNoVenue())
-	}
-	if e.TicketURL == "" && pe.TicketURL != "" {
-		e.TicketURL = pe.TicketURL
-	}
-	if e.Prefecture == "" && pe.Prefecture != "" {
-		e.Prefecture = pe.Prefecture
-	}
-	if e.Tour == "" && pe.Tour != "" {
-		e.Tour = pe.Tour
-		e.Title = pe.Tour
-	}
-	if pe.Status != "" && pe.Status != e.Status {
-		e.Changes = append(e.Changes, change(b.msgs().ChangeFieldStatus(), e.Status.Label(b.opt.Locale), pe.Status.Label(b.opt.Locale), a, when))
-		e.Status = pe.Status
-	}
-	if when.After(e.UpdatedAt) {
-		e.UpdatedAt = when
-	}
-}
-
-func roundKey(artistIDs []string, tour string, r parser.Round) string {
-	ids := append([]string(nil), artistIDs...)
-	sort.Strings(ids)
-	return strings.Join(ids, ",") + "|" + normalize.Key(tour) + "|" + string(r.Type) + "|" + normalize.Key(r.Name)
-}
-
-func (b *builder) momentText(m *domain.Moment) string {
-	if m == nil {
-		return b.msgs().CommonTba()
-	}
-	return m.String()
-}
-
-func (b *builder) mergeRound(a domain.PublicAnnouncement, when time.Time, pr parser.Round, tour string, artistIDs, annNotes []string) *domain.PublicTicketRound {
-	k := roundKey(artistIDs, tour, pr)
-	r, ok := b.roundBy[k]
-	if !ok {
-		r = &domain.PublicTicketRound{
-			ID:          normalize.ID("r-", k),
-			Name:        pr.Name,
-			Type:        pr.Type,
-			Lottery:     pr.Lottery,
-			ArtistIDs:   artistIDs,
-			Tour:        tour,
-			OpensAt:     pr.OpensAt,
-			ClosesAt:    pr.ClosesAt,
-			ResultAt:    pr.ResultAt,
-			PurchaseURL: pr.URL,
-			SourceURL:   a.URL,
-		}
-		b.roundBy[k] = r
-		b.rounds = append(b.rounds, r)
-	} else {
-		set := func(field string, cur **domain.Moment, v *domain.Moment) {
-			if v == nil || (*cur != nil && (*cur).Equal(*v)) {
-				return
-			}
-			r.Changes = append(r.Changes, change(field, b.momentText(*cur), v.String(), a, when))
-			*cur = v
-		}
-		set(b.msgs().ChangeFieldOpens(), &r.OpensAt, pr.OpensAt)
-		set(b.msgs().ChangeFieldCloses(), &r.ClosesAt, pr.ClosesAt)
-		set(b.msgs().ChangeFieldResults(), &r.ResultAt, pr.ResultAt)
-		if pr.URL != "" && pr.URL != r.PurchaseURL {
-			if r.PurchaseURL != "" {
-				r.Changes = append(r.Changes, change(b.msgs().ChangeFieldTicketUrl(), r.PurchaseURL, pr.URL, a, when))
-			}
-			r.PurchaseURL = pr.URL
-		}
-		r.SourceURL = a.URL
-	}
-	for _, n := range append(append([]string(nil), annNotes...), pr.Notes...) {
-		if !contains(r.ReviewNotes, n) {
-			r.ReviewNotes = append(r.ReviewNotes, n)
-			r.NeedsReview = true
-		}
-	}
-	r.AnnouncementIDs = appendUnique(r.AnnouncementIDs, a.ID)
-	r.SourceIDs = appendUnique(r.SourceIDs, a.SourceID)
-	return r
-}
-
-// linkRounds connects rounds announced without shows to the shows of the
-// same artist and tour.
-func (b *builder) linkRounds() {
-	for _, r := range b.rounds {
-		if len(r.EventIDs) == 0 {
-			for _, e := range b.events {
-				if overlap(e.ArtistIDs, r.ArtistIDs) && r.Tour != "" && normalize.Key(e.Tour) == normalize.Key(r.Tour) {
-					r.EventIDs = append(r.EventIDs, e.ID)
-				}
-			}
-		}
-		if len(r.EventIDs) == 0 {
-			if note := b.msgs().NoteUnlinkedRound(); !contains(r.ReviewNotes, note) {
-				r.ReviewNotes = append(r.ReviewNotes, note)
-			}
-			r.NeedsReview = true
-		}
-		for _, id := range r.EventIDs {
-			for _, e := range b.events {
-				if e.ID == id && e.TicketURL == "" && r.PurchaseURL != "" {
-					e.TicketURL = r.PurchaseURL
-				}
-			}
-		}
-	}
-}
-
-func removeNote(e *domain.PublicEvent, n string) {
-	var keep []string
-	for _, x := range e.ReviewNotes {
-		if x != n {
-			keep = append(keep, x)
-		}
-	}
-	e.ReviewNotes = keep
-	e.NeedsReview = len(keep) > 0
-}
-
-func addNote(e *domain.PublicEvent, n string) {
-	if n == "" || contains(e.ReviewNotes, n) {
-		return
-	}
-	e.ReviewNotes = append(e.ReviewNotes, n)
-	e.NeedsReview = true
-}
-
-func contains(xs []string, s string) bool {
-	for _, x := range xs {
-		if x == s {
-			return true
-		}
-	}
-	return false
-}
-
-func appendUnique(xs []string, ys ...string) []string {
-	for _, y := range ys {
-		if y != "" && !contains(xs, y) {
-			xs = append(xs, y)
-		}
-	}
-	return xs
 }

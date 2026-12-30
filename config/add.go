@@ -1,18 +1,16 @@
 package config
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
 	"gopkg.in/yaml.v3"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/locales"
 )
 
 // AddSource appends a source to the configuration file at path, keeping
@@ -20,50 +18,13 @@ import (
 // file it wrote. A configuration read from the built-in copy is written,
 // with the source, to UserPath, which Load then reads.
 func AddSource(path string, src domain.SourceConfig) (string, error) {
-	var data []byte
-	target := path
-	switch {
-	case path == Embedded:
-		data = embedded
-		p, err := UserPath()
-		if err != nil {
-			return "", err
-		}
-		target = p
-	case strings.HasPrefix(path, Embedded):
-		// The user's file is broken and the app runs on the defaults:
-		// writing would replace the file being fixed.
-		return "", errors.New(locales.ConfigBadFile())
-	default:
-		b, err := os.ReadFile(path)
-		if err != nil {
-			return "", err
-		}
-		data = b
-	}
-	out, err := addSource(data, src)
-	if err != nil {
-		return "", err
-	}
-	if _, err := Parse(out); err != nil {
-		return "", fmt.Errorf("%s", locales.ConfigInvalidAfterAdd(err.Error()))
-	}
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return "", err
-	}
-	tmp := target + ".tmp"
-	if err := os.WriteFile(tmp, out, 0o644); err != nil {
-		return "", err
-	}
-	if err := os.Rename(tmp, target); err != nil {
-		os.Remove(tmp)
-		return "", err
-	}
-	return target, nil
+	return editSources(path, func(data []byte) ([]byte, error) {
+		return addSource(data, src)
+	}, locales.ConfigInvalidAfterAdd)
 }
 
 // addedSource is what AddSource writes: the fields an in-app source form
-// sets, in the file's order. Pointers and omitempty keep the rest out.
+// sets, in the file's order. The omitempty tags keep the rest out.
 type addedSource struct {
 	ID       string `yaml:"id"`
 	Name     string `yaml:"name"`
@@ -87,7 +48,7 @@ func addSource(b []byte, src domain.SourceConfig) ([]byte, error) {
 	}
 	for _, s := range cur.Sources {
 		if s.ID == src.ID {
-			return nil, fmt.Errorf("%s", locales.ConfigSourceDupId(src.ID))
+			return nil, errors.New(locales.ConfigSourceDupId(src.ID))
 		}
 	}
 	f := addedSource{
@@ -99,24 +60,10 @@ func addSource(b []byte, src domain.SourceConfig) ([]byte, error) {
 		return nil, err
 	}
 
-	var doc yaml.Node
-	if err := yaml.Unmarshal(b, &doc); err != nil {
+	key, seq, next, err := sourceList(b)
+	if err != nil {
 		return nil, err
 	}
-	if len(doc.Content) == 0 || doc.Content[0].Kind != yaml.MappingNode {
-		return nil, errors.New(locales.ConfigNotMapping())
-	}
-	root := doc.Content[0]
-	at := -1
-	for i := 0; i+1 < len(root.Content); i += 2 {
-		if root.Content[i].Value == "sources" {
-			at = i
-		}
-	}
-	if at < 0 {
-		return nil, errors.New(locales.ConfigNoSources())
-	}
-	key, seq := root.Content[at], root.Content[at+1]
 	if seq.Kind == yaml.SequenceNode && seq.Style&yaml.FlowStyle != 0 && len(seq.Content) > 0 {
 		return nil, errors.New(locales.ConfigInlineSources())
 	}
@@ -135,33 +82,27 @@ func addSource(b []byte, src domain.SourceConfig) ([]byte, error) {
 			return nil, errors.New(locales.ConfigCannotLocate())
 		}
 		head := strings.TrimRight(lines[line], "\r\n")
-		// sources: [] carries no item; keep only the key.
-		if i := strings.Index(head, "[]"); i >= 0 {
-			head = strings.TrimRight(head[:i], " ")
+		// Preserve a trailing comment when expanding an empty inline list.
+		if seq.Kind == yaml.SequenceNode && seq.Style&yaml.FlowStyle != 0 {
+			head = strings.TrimRight(strings.Replace(head, "[]", "", 1), " ")
 		}
 		lines[line] = head + "\n"
-		lines = insertLines(lines, line+1, item)
-		return joinLines(lines), nil
+		lines = slices.Insert(lines, line+1, item...)
+		return []byte(strings.Join(lines, "")), nil
 	}
 
 	// The new item goes after the last one, before the blank lines and
 	// comments above the next top-level key (or at the end of the file).
 	end := len(lines)
 	last := seq.Content[len(seq.Content)-1].Line
-	for i := at + 2; i+1 < len(root.Content); i += 2 {
-		end = root.Content[i].Line - 1
-		break
+	if next > 0 {
+		end = next - 1
 	}
-	if end > last {
-		for end > last && isBlankOrComment(lines[end-1]) {
-			end--
-		}
-	}
-	if end == len(lines) && len(lines) > 0 && lines[len(lines)-1] == "" {
+	for end > last && isBlankOrComment(lines[end-1]) {
 		end--
 	}
 	item = prependBlankIfNeeded(lines, end, item)
-	return joinLines(insertLines(lines, end, item)), nil
+	return []byte(strings.Join(slices.Insert(lines, end, item...), "")), nil
 }
 
 // nodeLine returns the text of a 1-based YAML line, or "".
@@ -193,21 +134,6 @@ func prependBlankIfNeeded(lines []string, at int, item []string) []string {
 		return item
 	}
 	return append([]string{"\n"}, item...)
-}
-
-func insertLines(lines []string, at int, add []string) []string {
-	out := make([]string, 0, len(lines)+len(add))
-	out = append(out, lines[:at]...)
-	out = append(out, add...)
-	return append(out, lines[at:]...)
-}
-
-func joinLines(lines []string) []byte {
-	var out bytes.Buffer
-	for _, l := range lines {
-		out.WriteString(l)
-	}
-	return out.Bytes()
 }
 
 // intervalText writes a duration as the configuration writes it: 6h, 30m,

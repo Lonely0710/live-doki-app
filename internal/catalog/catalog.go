@@ -7,19 +7,24 @@
 package catalog
 
 import (
+	"slices"
 	"sort"
 	"sync"
 	"sync/atomic"
 	"time"
 
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
+	"livedoki/internal/normalize"
 )
 
 // Catalog is safe for use from the crawler goroutines and the UI thread.
 type Catalog struct {
 	store *dedup.Store
 	snap  atomic.Pointer[Snapshot]
+
+	buildMu sync.Mutex // serializes snapshot publication and parse reuse
+	parsed  dedup.ParseCache
 
 	mu        sync.Mutex
 	opts      dedup.Options
@@ -28,13 +33,16 @@ type Catalog struct {
 
 // New returns an empty catalog.
 func New(opts dedup.Options) *Catalog {
-	c := &Catalog{store: dedup.NewStore(), opts: opts}
+	c := &Catalog{store: dedup.NewStore(), opts: opts, parsed: make(dedup.ParseCache)}
 	c.snap.Store(&Snapshot{})
 	return c
 }
 
 // IngestStats counts what an ingest did.
-type IngestStats struct{ Fetched, New, Updated int }
+type IngestStats struct {
+	Fetched, New, Updated int
+	Unreadable            []domain.PublicAnnouncement
+}
 
 // Ingest stores announcements; call Rebuild afterwards.
 func (c *Catalog) Ingest(anns []domain.PublicAnnouncement) IngestStats {
@@ -45,9 +53,16 @@ func (c *Catalog) Ingest(anns []domain.PublicAnnouncement) IngestStats {
 			st.New++
 		case dedup.Updated:
 			st.Updated++
+		case dedup.Unreadable:
+			st.Unreadable = append(st.Unreadable, a)
 		}
 	}
 	return st
+}
+
+// Confirm applies external evidence without replacing the source body.
+func (c *Catalog) Confirm(a domain.PublicAnnouncement, check domain.ScheduleCheck) bool {
+	return c.store.Confirm(a, check)
 }
 
 // Has reports whether the full text of an announcement URL is stored, so
@@ -66,6 +81,16 @@ func (c *Catalog) Restore(anns []domain.PublicAnnouncement) {
 		c.store.Put(a)
 	}
 	c.Rebuild()
+}
+
+// PruneSources removes announcements whose source is rejected by keep and
+// rebuilds the snapshot if anything was dropped.
+func (c *Catalog) PruneSources(keep func(sourceID string) bool) int {
+	dropped := c.store.PruneSources(keep)
+	if dropped > 0 {
+		c.Rebuild()
+	}
+	return dropped
 }
 
 // SetInclude changes which sources are shown and rebuilds.
@@ -88,11 +113,13 @@ func (c *Catalog) SetLocale(tag string) {
 
 // Rebuild merges every stored announcement into a new snapshot.
 func (c *Catalog) Rebuild() *Snapshot {
+	c.buildMu.Lock()
+	defer c.buildMu.Unlock()
 	c.mu.Lock()
 	opts := c.opts
 	gen := c.localeGen
 	c.mu.Unlock()
-	res := dedup.Build(c.store.All(), opts)
+	res := c.parsed.Build(c.store.All(), opts)
 	s := newSnapshot(res, c.store.Count())
 	c.mu.Lock()
 	if gen == c.localeGen {
@@ -355,4 +382,21 @@ func has(xs []string, s string) bool {
 		}
 	}
 	return false
+}
+
+// ArtistConfig works before the first snapshot of a cold sync.
+func (c *Catalog) ArtistConfig(name string) domain.Artist {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	key := normalize.Key(name)
+	for _, a := range c.opts.Artists {
+		if normalize.Key(a.Name) == key || slices.ContainsFunc(a.Aliases, func(s string) bool { return normalize.Key(s) == key }) {
+			return a
+		}
+	}
+	return domain.Artist{Name: name}
+}
+
+func (c *Catalog) RecordLookup(parent domain.PublicAnnouncement, result domain.SocialLookup) bool {
+	return c.store.RecordLookup(parent, result)
 }

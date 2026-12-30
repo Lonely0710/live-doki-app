@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/sources"
+	"livedoki/config"
+	"livedoki/internal/domain"
+	"livedoki/internal/sources"
 )
 
 func fill(img *image.RGBA, r image.Rectangle, c color.RGBA) {
@@ -98,7 +98,7 @@ func TestRevalidateKeepsUnchanged(t *testing.T) {
 	id := ArtistID(ar)
 	s := NewStore()
 	s.Restore(map[string]Avatar{id: {
-		ArtistID: id, URL: ar.AvatarURL, Source: "配置", Image: img,
+		ArtistID: id, URL: ar.AvatarURL, Source: SourceConfig, Image: img,
 		Color: color.RGBA{200, 40, 40, 255}, Hash: hashBytes(body),
 		ETag: `"v1"`, LastModified: "yesterday",
 	}})
@@ -121,7 +121,7 @@ func TestRevalidateReplacesChanged(t *testing.T) {
 	id := ArtistID(ar)
 	s := NewStore()
 	s.Restore(map[string]Avatar{id: {
-		ArtistID: id, URL: ar.AvatarURL, Source: "配置", Image: img,
+		ArtistID: id, URL: ar.AvatarURL, Source: SourceConfig, Image: img,
 		Color: color.RGBA{200, 40, 40, 255}, Hash: hashBytes(oldBody), ETag: `"v1"`,
 	}})
 	g := &fakePictureGetter{body: newBody, etag: `"v2"`}
@@ -143,16 +143,16 @@ func TestDeezerPicksBestKnown(t *testing.T) {
 		return "https://api.deezer.com/search/artist?limit=10&q=" + url.QueryEscape(s)
 	}
 	g := deezerGetter{
-		q("Official髭男dism"):        `{"data":[{"name":"Official髭男dism","nb_fan":184,"picture_medium":"https://img.example/small.jpg","picture_big":"https://img.example/small-big.jpg"}]}`,
-		q("Official HIGE DANdism"): `{"data":[{"name":"OFFICIAL HIGE DANDISM","nb_fan":22808,"picture_medium":"https://img.example/big.jpg","picture_big":"https://img.example/big-big.jpg"}]}`,
+		q("Official髭男dism"):        `{"data":[{"name":"Official髭男dism","nb_fan":184,"picture_medium":"https://img.example/small.jpg","picture_big":"https://img.example/small-big.jpg","picture_xl":"https://img.example/small-xl.jpg"}]}`,
+		q("Official HIGE DANdism"): `{"data":[{"name":"OFFICIAL HIGE DANDISM","nb_fan":22808,"picture_medium":"https://img.example/big.jpg","picture_big":"https://img.example/big-big.jpg","picture_xl":"https://img.example/big-xl.jpg"}]}`,
 	}
 	ar := domain.Artist{Name: "Official髭男dism", Aliases: []string{"Official HIGE DANdism"}}
 	got, unreachable, err := deezer(context.Background(), g, ar)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != "https://img.example/big.jpg" {
-		t.Errorf("picked %q, want the best-known alias", got)
+	if got != "https://img.example/big-xl.jpg" {
+		t.Errorf("picked %q, want the best-known alias XL photo", got)
 	}
 	if unreachable {
 		t.Error("an answer from Deezer was called unreachable")
@@ -196,8 +196,8 @@ func TestFallsBackToITunes(t *testing.T) {
 	if !ok || av.Image == nil || av.Source != "iTunes" {
 		t.Fatalf("no cover from iTunes: %+v", av)
 	}
-	if av.URL != "https://img.example/a/600x600bb.jpg" {
-		t.Errorf("picture = %q, want the 600 px cover", av.URL)
+	if av.URL != "https://img.example/a/1200x1200bb.jpg" {
+		t.Errorf("picture = %q, want the 1200 px cover", av.URL)
 	}
 	if !strings.Contains(itunes.calls[0], "country=jp") {
 		t.Errorf("iTunes was asked %q, want Japan's storefront first", itunes.calls[0])
@@ -247,8 +247,8 @@ func TestAlbumsPicksTheBestCover(t *testing.T) {
 	if unreachable {
 		t.Error("an answer from iTunes was called unreachable")
 	}
-	if got != "https://img.example/album/600x600bb.jpg" {
-		t.Errorf("picked %q, want the longest album's cover at 600 px", got)
+	if got != "https://img.example/album/1200x1200bb.jpg" {
+		t.Errorf("picked %q, want the longest album's cover at 1200 px", got)
 	}
 }
 
@@ -266,15 +266,15 @@ func TestAlbumsMissingAndUnreachable(t *testing.T) {
 	}
 }
 
-func TestCover600(t *testing.T) {
+func TestCoverHD(t *testing.T) {
 	for raw, want := range map[string]string{
-		"https://img.example/a/100x100bb.jpg":  "https://img.example/a/600x600bb.jpg",
-		"https://img.example/a/100x100bb.png":  "https://img.example/a/600x600bb.png",
+		"https://img.example/a/100x100bb.jpg":  "https://img.example/a/1200x1200bb.jpg",
+		"https://img.example/a/600x600bb.png":  "https://img.example/a/1200x1200bb.png",
 		"https://img.example/a/100x100-60.jpg": "https://img.example/a/100x100-60.jpg",
 		"https://img.example/a/cover.jpg":      "https://img.example/a/cover.jpg",
 	} {
-		if got := cover600(raw); got != want {
-			t.Errorf("cover600(%q) = %q, want %q", raw, got, want)
+		if got := coverHD(raw); got != want {
+			t.Errorf("coverHD(%q) = %q, want %q", raw, got, want)
 		}
 	}
 }
@@ -307,8 +307,8 @@ func TestQQMusicPicksTheSameName(t *testing.T) {
 	if unreachable {
 		t.Error("an answer from QQ Music was called unreachable")
 	}
-	if got != "https://y.gtimg.cn/music/photo_new/T001R300x300M000002D5FGW4Ckwyy.jpg" {
-		t.Errorf("picture = %q, want the singer's photo", got)
+	if got != "https://y.gtimg.cn/music/photo_new/T001R1200x1200M000002D5FGW4Ckwyy.jpg" {
+		t.Errorf("picture = %q, want the singer's HD photo", got)
 	}
 	if !strings.Contains(get.terms[0], "key=Ado") {
 		t.Errorf("asked %q", get.terms[0])
@@ -382,10 +382,88 @@ func TestPhotoBeforeCover(t *testing.T) {
 	if av.Source != "QQ" {
 		t.Errorf("source = %q, want QQ: a photo comes before a cover", av.Source)
 	}
-	if av.URL != "https://y.gtimg.cn/music/photo_new/T001R300x300M000002D5FGW4Ckwyy.jpg" {
+	if av.URL != "https://y.gtimg.cn/music/photo_new/T001R1200x1200M000002D5FGW4Ckwyy.jpg" {
 		t.Errorf("picture = %q", av.URL)
 	}
 	if len(itunes.calls) != 0 {
 		t.Errorf("iTunes was asked %d times, want 0", len(itunes.calls))
+	}
+}
+
+func TestRepresentativeHue(t *testing.T) {
+	img := image.NewRGBA(image.Rect(30, 40, 130, 140))
+	fill(img, img.Bounds(), color.RGBA{131, 128, 126, 255})
+	fill(img, image.Rect(30, 40, 130, 75), color.RGBA{9, 10, 10, 255})
+	fill(img, image.Rect(30, 75, 130, 105), color.RGBA{250, 246, 241, 255})
+	// One teal motif in shadows and light, on 96% neutral background.
+	fill(img, image.Rect(30, 120, 40, 140), color.RGBA{32, 114, 125, 255})
+	fill(img, image.Rect(40, 120, 50, 140), color.RGBA{84, 174, 189, 255})
+	fill(img, image.Rect(60, 110, 61, 130), color.RGBA{255, 0, 0, 255})
+	col, share := Dominant(img)
+	if share != 0.04 || col.G <= col.R+50 || col.B <= col.G {
+		t.Fatalf("teal motif lost: %v %.3f", col, share)
+	}
+	if again, s := Dominant(img); again != col || s != share {
+		t.Fatal("unstable hue")
+	}
+}
+
+func TestNoColorFromNoiseOrTransparency(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 100, 100))
+	fill(img, img.Bounds(), color.RGBA{122, 123, 120, 255})
+	fill(img, image.Rect(0, 0, 1, 20), color.RGBA{240, 0, 0, 255})
+	fill(img, image.Rect(0, 10, 100, 50), color.RGBA{0, 99, 0, 99})
+	if _, share := Dominant(img); share != 0 {
+		t.Fatal("picked a speck or a transparent fringe")
+	}
+}
+
+func TestRestoredColors(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 100, 100))
+	gray := color.RGBA{92, 92, 92, 255}
+	fill(img, img.Bounds(), gray)
+	fill(img, image.Rect(0, 0, 100, 10), color.RGBA{45, 81, 162, 255})
+	store := NewStore()
+	store.Restore(map[string]Avatar{
+		"auto":   {Image: img, Color: gray, Hash: "old", ETag: "v1"},
+		"manual": {Image: img, Color: gray, Manual: true},
+	})
+	auto, _ := store.Get("auto")
+	manual, _ := store.Get("manual")
+	if auto.Color.B <= auto.Color.R || auto.Share != 0.1 || auto.Hash != "old" || auto.ETag != "v1" || auto.Image != img {
+		t.Fatalf("cached color not refreshed in place: %v", auto.Color)
+	}
+	if manual.Color != gray || !manual.Manual {
+		t.Fatal("manual color was replaced")
+	}
+}
+
+func TestHueWrapAndTone(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 20, 20))
+	fill(img, img.Bounds(), color.RGBA{205, 30, 51, 255})
+	fill(img, image.Rect(0, 0, 10, 20), color.RGBA{205, 51, 30, 255})
+	col, share := Dominant(img)
+	if col.R < 200 || share != 1 {
+		t.Fatalf("red split at hue wrap: %v %.2f", col, share)
+	}
+	for _, c := range []color.RGBA{{7, 26, 46, 255}, {171, 191, 232, 255}, {0, 70, 255, 255}} {
+		got := themeColor(c)
+		if got.R >= got.G || got.G >= got.B || got.B-got.R < 77 || got.B-got.R > 159 {
+			t.Fatalf("unexpected tone %v from %v", got, c)
+		}
+	}
+}
+
+func TestMutedFallback(t *testing.T) {
+	img := image.NewGray(image.Rect(0, 0, 4, 4))
+	a := Avatar{Image: img}
+	a.extractColor()
+	c := a.ThemeColor("A")
+	if c != a.ThemeColor("A") || c == a.ThemeColor("B") || c.R == c.G && c.G == c.B {
+		t.Fatal("missing stable artist fallback")
+	}
+	a.Manual = true
+	if a.ThemeColor("A") != a.Color {
+		t.Fatal("manual neutral ignored")
 	}
 }

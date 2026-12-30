@@ -26,7 +26,9 @@ func TestNormalize(t *testing.T) {
 	if got := Normalize(""); got != Default {
 		t.Fatalf("Normalize(\"\") = %q", got)
 	}
-	if got := Normalize(TicketSquare); got != TicketSquare {
-		t.Fatalf("Normalize(%q) = %q", TicketSquare, got)
+	for _, key := range []string{"default", "spotlight-live10", "ticket-square", "spotlight-calendar"} {
+		if got := Normalize(key); got != key {
+			t.Errorf("Normalize(%q) = %q", key, got)
+		}
 	}
 }

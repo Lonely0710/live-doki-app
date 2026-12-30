@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/theme"
+	"livedoki/locales"
 )
 
 // The interface writes a shortcut with its glyphs set apart; Windows spells

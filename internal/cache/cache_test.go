@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/catalog"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
 )
 
 func sample() domain.PublicAnnouncement {

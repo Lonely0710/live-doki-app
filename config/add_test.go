@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 const addTestYAML = `# a comment above the list
@@ -87,15 +87,15 @@ func TestAddSourceDuplicate(t *testing.T) {
 func TestAddSourceToEmptyList(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "sources.yaml")
-	if err := os.WriteFile(path, []byte("avatars: off\nsources: []\n"), 0o644); err != nil {
+	if err := os.WriteFile(path, []byte("avatars: off\nsources: [] # keep this comment\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := AddSource(path, domain.SourceConfig{ID: "one", Name: "一", Kind: domain.SourceOfficialSite, URL: "https://example.com"}); err != nil {
 		t.Fatalf("AddSource: %v", err)
 	}
 	b, _ := os.ReadFile(path)
-	if strings.Contains(string(b), "sources: []") {
-		t.Errorf("empty list was kept:\n%s", b)
+	if strings.Contains(string(b), "sources: []") || !strings.Contains(string(b), "# keep this comment") {
+		t.Errorf("empty list was kept or its comment was lost:\n%s", b)
 	}
 	c, err := Parse(b)
 	if err != nil {
@@ -106,7 +106,7 @@ func TestAddSourceToEmptyList(t *testing.T) {
 	}
 }
 
-// TestAddSourceEmbedded adds to a copy of the real configuration: its 35
+// TestAddSourceEmbedded adds to a copy of the real configuration: its
 // sources, its comments and the artists list after the sources must all
 // survive.
 func TestAddSourceEmbedded(t *testing.T) {
@@ -129,7 +129,7 @@ func TestAddSourceEmbedded(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"# Live Calendar — 公开数据源与艺人别名", "  # ── 米津玄師 ──", "\nartists:\n"} {
+	for _, want := range []string{"# LiveDoki — 公开数据源与艺人别名", "  # ── 米津玄師 ──", "\nartists:\n"} {
 		if !strings.Contains(string(b), want) {
 			t.Errorf("file lost %q", want)
 		}

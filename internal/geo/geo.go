@@ -15,7 +15,7 @@ import (
 	"fmt"
 	"sync"
 
-	"jpop-live-calendar/internal/normalize"
+	"livedoki/internal/normalize"
 )
 
 //go:embed japan.bin

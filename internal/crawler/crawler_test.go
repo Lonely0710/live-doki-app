@@ -13,10 +13,11 @@ import (
 
 	"golang.org/x/text/encoding/japanese"
 
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/sources"
+	"livedoki/internal/buildinfo"
+	"livedoki/internal/catalog"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
+	"livedoki/internal/sources"
 )
 
 func TestFetcherPoliteness(t *testing.T) {
@@ -24,7 +25,7 @@ func TestFetcherPoliteness(t *testing.T) {
 	sjis, _ := japanese.ShiftJIS.NewEncoder().String("<html><head><meta charset=\"Shift_JIS\"></head>ライヴ情報</html>")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		hits.Add(1)
-		if r.Header.Get("User-Agent") == "" || !strings.HasPrefix(r.Header.Get("User-Agent"), "LiveCalendar/") {
+		if !strings.HasPrefix(r.UserAgent(), "LiveCalendar/"+buildinfo.Version+" ") {
 			t.Errorf("user agent = %q", r.Header.Get("User-Agent"))
 		}
 		switch r.URL.Path {

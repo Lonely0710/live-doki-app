@@ -1,4 +1,4 @@
-// Package domain holds the public data model of Live Calendar.
+// Package domain holds the public data model of LiveDoki.
 //
 // Everything here describes public information only: official
 // announcements, lives and ticket rounds. There is no user data, no login
@@ -10,7 +10,7 @@ import (
 	"time"
 	_ "time/tzdata" // Asia/Tokyo must work even without a system zoneinfo.
 
-	"jpop-live-calendar/locales"
+	"livedoki/locales"
 )
 
 // Tokyo is the zone every Japanese live and ticket time is given in.
@@ -62,6 +62,7 @@ type Artist struct {
 	Name        string
 	Aliases     []string
 	OfficialURL string
+	XAccounts   []string `json:",omitempty"`
 	// AvatarURL, when set, is the picture to show in place of the one
 	// looked up by name; Color ("#RRGGBB"), the theme color in place of
 	// the one taken from the picture.
@@ -150,6 +151,32 @@ type PublicTicketRound struct {
 	Changes         []Change
 }
 
+// ScheduleCheck records public venue or promoter evidence for a single
+// revision. Date and Venue refer to the original listing. Instants retain
+// the published UTC offset, including on a daylight saving boundary.
+type ScheduleCheck struct {
+	Date             Date
+	Venue, URL, Text string
+	FetchedAt        time.Time
+	Open, Start      *time.Time
+	OnlyAppearance   bool
+	NeedsReview      bool `json:",omitempty"`
+	// DateOnly preserves the verified listing and its references while
+	// waiting for a start time. It must never clear an existing clock.
+	DateOnly bool `json:",omitempty"`
+	// Publication time of an explicit cancellation for this stop.
+	CancelledAt time.Time `json:",omitzero"`
+}
+
+// SocialLookup records only the matched official post and public destination.
+// A successful empty search also has a timestamp to avoid polling on refresh.
+type SocialLookup struct {
+	Query        string
+	CheckedAt    time.Time
+	Post, Target string
+	PublishedAt  time.Time
+}
+
 // PublicAnnouncement is the evidence an event comes from.
 type PublicAnnouncement struct {
 	ID       string
@@ -174,6 +201,17 @@ type PublicAnnouncement struct {
 	// dated line of it is a show.
 	Schedule bool
 	Revision int
+	Checks   []ScheduleCheck `json:",omitempty"`
+	Social   *SocialLookup   `json:",omitempty"`
+	Edits    []RevisionEdit  `json:",omitempty"`
+}
+
+// RevisionEdit preserves a public field change at the same URL. Field
+// names and status values are localized when building the calendar.
+type RevisionEdit struct {
+	Key, Field string
+	Old, New   string
+	At         time.Time
 }
 
 // EntryKind is a node on the calendar.
@@ -218,7 +256,7 @@ func (k EntryKind) Short(locale string) string {
 	case EntryResult:
 		return msgs.EntryKindResultShort()
 	case EntrySaleOpen:
-		return msgs.EntryKindSaleShort()
+		return msgs.LegendSale()
 	}
 	return ""
 }

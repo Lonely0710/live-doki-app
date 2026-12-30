@@ -1,0 +1,336 @@
+# Inspector drawer, ticket timeline, change log, and parser review notes.
+
+inspector_back_day:
+  zh-Hans: "返回当天列表"
+  ja: "当日のリストに戻る"
+  en: "Back to day"
+
+inspector_back_region:
+  zh-Hans: "返回地区列表"
+  ja: "地域リストに戻る"
+  en: "Back to regions"
+
+inspector_back_national:
+  zh-Hans: "返回日本全国"
+  ja: "日本全国に戻る"
+  en: "Back to all of Japan"
+
+inspector_title:
+  zh-Hans: "详情"
+  ja: "詳細"
+  en: "Details"
+
+inspector_empty_title:
+  zh-Hans: "当天暂无日程"
+  ja: "この日の予定はありません"
+  en: "No events on this day"
+
+inspector_empty_body:
+  zh-Hans: "选择日期或演出查看详情。"
+  ja: "日付や公演を選ぶと詳細が表示されます。"
+  en: "Select a date or show to see details."
+
+inspector_artist_label:
+  args:
+    name: String
+  zh-Hans: "艺人 {name}"
+  ja: "アーティスト {name}"
+  en: "Artist {name}"
+
+inspector_artist_all:
+  zh-Hans: "全部巡演"
+  ja: "全ツアー"
+  en: "All tours"
+
+inspector_field_date:
+  zh-Hans: "日期"
+  ja: "日付"
+  en: "Date"
+
+inspector_field_times:
+  zh-Hans: "开场 / 开演"
+  ja: "開場 / 開演"
+  en: "Doors / start"
+
+inspector_times:
+  args:
+    open: String
+    start: String
+  zh-Hans: "{open} / {start}"
+  ja: "{open} / {start}"
+  en: "{open} / {start}"
+
+inspector_field_type_status:
+  zh-Hans: "类型 / 状态"
+  ja: "種類 / ステータス"
+  en: "Type / status"
+
+inspector_field_tour:
+  zh-Hans: "巡演"
+  ja: "ツアー"
+  en: "Tour"
+
+inspector_field_notes:
+  zh-Hans: "备注"
+  ja: "備考"
+  en: "Notes"
+
+inspector_rounds:
+  args:
+    n: int
+  zh-Hans: "票务节点（{n}）"
+  ja: "チケット情報（{n}）"
+  en: "Ticket dates ({n})"
+
+inspector_ticket_page:
+  zh-Hans: "购票页面"
+  ja: "チケットページ"
+  en: "Ticket page"
+
+inspector_round_label:
+  args:
+    name: String
+  zh-Hans: "票务 {name}"
+  ja: "チケット {name}"
+  en: "Ticket {name}"
+
+inspector_deadline:
+  zh-Hans: "截止"
+  ja: "締切"
+  en: "Deadline"
+
+inspector_lottery_suffix:
+  zh-Hans: "  抽选"
+  ja: "  抽選"
+  en: "  lottery"
+
+inspector_firstcome_suffix:
+  zh-Hans: "  先到先得"
+  ja: "  先着"
+  en: "  first come, first served"
+
+inspector_purchase_page:
+  zh-Hans: "购票或申请"
+  ja: "購入・申し込みページ"
+  en: "Buy tickets or apply"
+
+inspector_events:
+  args:
+    n: int
+  zh-Hans: "对应场次（{n}）"
+  ja: "対象公演（{n}）"
+  en: "Events ({n})"
+
+inspector_no_events:
+  zh-Hans: "公告没有写明对应哪些场次"
+  ja: "発表に対象公演の記載はありません"
+  en: "The announcement doesn’t specify which shows are included."
+
+inspector_unknown:
+  zh-Hans: "未识别"
+  ja: "不明"
+  en: "Unknown"
+
+inspector_review_title:
+  zh-Hans: "需要确认"
+  ja: "要確認"
+  en: "Needs review"
+
+inspector_review_hint:
+  zh-Hans: "请以原文为准"
+  ja: "原文をご確認ください"
+  en: "Check the announcement"
+
+inspector_copy_link:
+  args:
+    label: String
+  zh-Hans: "复制链接 {label}"
+  ja: "リンクをコピー {label}"
+  en: "Copy link: {label}"
+
+inspector_changes:
+  args:
+    n: int
+  zh-Hans: "变更记录（{n}）"
+  ja: "変更履歴（{n}）"
+  en: "Change log ({n})"
+
+inspector_announced_at:
+  args:
+    time: String
+  zh-Hans: "公告发布于 {time}"
+  ja: "発表日時 {time}"
+  en: "Announced {time}"
+
+inspector_parse_text:
+  zh-Hans: "解析文本"
+  ja: "解析テキスト"
+  en: "Raw text"
+
+inspector_source_announcements:
+  args:
+    n: int
+  zh-Hans: "来源公告（{n}）"
+  ja: "元の告知（{n}）"
+  en: "Announcements ({n})"
+
+inspector_published:
+  args:
+    time: String
+  zh-Hans: "发布 {time}"
+  ja: "公開 {time}"
+  en: "Published {time}"
+
+inspector_fetched:
+  args:
+    time: String
+    rev: int
+  zh-Hans: "抓取 {time}  第 {rev} 版"
+  ja: "取得 {time}  第{rev}版"
+  en: "Fetched {time}  revision {rev}"
+
+inspector_demo:
+  zh-Hans: "演示数据：内容为虚构，没有原文页面"
+  ja: "デモデータ：内容は架空で、元ページはありません"
+  en: "Demo data: content is fictional and has no source page"
+
+inspector_open_source:
+  zh-Hans: "打开原文"
+  ja: "原文を開く"
+  en: "Open original"
+
+inspector_copy_source:
+  zh-Hans: "复制原文链接"
+  ja: "原文リンクをコピー"
+  en: "Copy original link"
+
+note_clock_conflict:
+  args:
+    field: String
+    times: String
+  zh-Hans: "公告中的{field}不一致（{times}），请核对原文"
+  ja: "公式情報の「{field}」が異なります（{times}）。原文をご確認ください"
+  en: "Sources disagree on {field} ({times}). Check the original posts."
+
+inspector_resizer_label:
+  zh-Hans: "调整详情面板宽度"
+  ja: "詳細パネルの幅を調整"
+  en: "Resize details panel"
+
+inspector_resizer_tooltip:
+  zh-Hans: "拖动调整详情面板宽度，聚焦后也可按 ←/→"
+  ja: "ドラッグで詳細パネルの幅を調整。フォーカス時は ←/→ も使えます"
+  en: "Drag to resize the details panel or press ←/→ when focused"
+
+note_prose_dates:
+  zh-Hans: "公告没有结构化的日程段落，日期取自正文，需确认"
+  ja: "日程表がないため、本文から日付を取得しました。原文をご確認ください。"
+  en: "No schedule was listed. Check the dates extracted from the text."
+
+note_no_venue:
+  zh-Hans: "场地未公布"
+  ja: "会場未定"
+  en: "Venue not announced"
+
+note_weekday_mismatch:
+  zh-Hans: "星期与日期不一致，需确认"
+  ja: "曜日と日付が一致しません。原文をご確認ください。"
+  en: "The weekday and date don’t match. Check the announcement."
+
+note_artist_guessed:
+  zh-Hans: "艺人名由标题推断，需确认"
+  ja: "タイトルからアーティスト名を推定しました。原文をご確認ください。"
+  en: "Check the artist name inferred from the title."
+
+note_artist_unknown:
+  zh-Hans: "未识别到艺人"
+  ja: "アーティストを特定できませんでした"
+  en: "No artist identified"
+
+note_venue_incomplete:
+  zh-Hans: "场地信息不完整，按艺人与日期合并，需确认"
+  ja: "会場情報が不完全なため、アーティストと日付で統合しました。原文をご確認ください。"
+  en: "Venue details are incomplete. Check the entries merged by artist and date."
+
+note_possible_same:
+  args:
+    title: String
+    venue: String
+  zh-Hans: "可能与「{title}」({venue}) 为同一场演出"
+  ja: "「{title}」({venue}) と同じ公演の可能性があります"
+  en: "May be the same show as “{title}” ({venue})"
+
+note_unlinked_round:
+  zh-Hans: "未关联到具体场次"
+  ja: "具体的な公演に紐づいていません"
+  en: "Not linked to specific events"
+
+change_field_open_time:
+  zh-Hans: "开场时间"
+  ja: "開場時間"
+  en: "Doors open"
+
+change_field_start_time:
+  zh-Hans: "开演时间"
+  ja: "開演時間"
+  en: "Start time"
+
+change_field_status:
+  zh-Hans: "状态"
+  ja: "ステータス"
+  en: "Status"
+
+change_field_ticket_url:
+  zh-Hans: "购票链接"
+  ja: "チケットURL"
+  en: "Ticket link"
+
+inspector_copy_raw:
+  zh-Hans: "复制原文"
+  ja: "本文をコピー"
+  en: "Copy text"
+
+inspector_copied_short:
+  zh-Hans: "已复制"
+  ja: "コピー済み"
+  en: "Copied"
+
+inspector_updated_just_now:
+  zh-Hans: "刚刚更新"
+  ja: "たった今更新"
+  en: "Updated just now"
+
+inspector_updated_minutes:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 分钟前更新}}"
+  ja: "{n, plural, other {#分前に更新}}"
+  en: "{n, plural, one {Updated #m ago} other {Updated #m ago}}"
+
+inspector_updated_hours:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 小时前更新}}"
+  ja: "{n, plural, other {#時間前に更新}}"
+  en: "{n, plural, one {Updated #h ago} other {Updated #h ago}}"
+
+inspector_updated_days:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 天前更新}}"
+  ja: "{n, plural, other {#日前に更新}}"
+  en: "{n, plural, one {Updated #d ago} other {Updated #d ago}}"
+
+inspector_day_lives:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 场 Live}}"
+  ja: "{n, plural, other {#公演}}"
+  en: "{n, plural, one {# show} other {# shows}}"
+
+inspector_day_tickets:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 项票务}}"
+  ja: "{n, plural, other {チケット#件}}"
+  en: "{n, plural, one {# ticket date} other {# ticket dates}}"

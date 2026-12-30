@@ -1,12 +1,7 @@
 package config
 
 import (
-	"encoding/json"
-	"errors"
 	"fmt"
-	"io/fs"
-	"os"
-	"path/filepath"
 	"slices"
 )
 
@@ -18,11 +13,7 @@ var Locales = []string{"zh-Hans", "ja", "en"}
 // the user's sources.yaml; MyGo keeps its own copy of the locale too, but
 // cannot tell whether the user chose a language or the system.
 func LocalePath() (string, error) {
-	p, err := UserPath()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(filepath.Dir(p), "locale.json"), nil
+	return dataPath("locale.json")
 }
 
 type localeFile struct {
@@ -36,15 +27,8 @@ func LoadLocale() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	b, err := os.ReadFile(p)
-	if errors.Is(err, fs.ErrNotExist) {
-		return "", nil
-	}
-	if err != nil {
-		return "", err
-	}
 	var f localeFile
-	if err := json.Unmarshal(b, &f); err != nil {
+	if err := readJSON(p, &f); err != nil {
 		return "", err
 	}
 	if f.Locale != "" && !ValidLocale(f.Locale) {
@@ -62,23 +46,7 @@ func SaveLocale(tag string) error {
 	if err != nil {
 		return err
 	}
-	b, err := json.MarshalIndent(localeFile{Locale: tag}, "", "  ")
-	if err != nil {
-		return err
-	}
-	b = append(b, '\n')
-	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-		return err
-	}
-	tmp := p + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, p); err != nil {
-		os.Remove(tmp)
-		return err
-	}
-	return nil
+	return writeJSON(p, localeFile{Locale: tag})
 }
 
 // ValidLocale reports whether tag is one of the app's interface languages.

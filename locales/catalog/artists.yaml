@@ -1,0 +1,250 @@
+# Artists directory, tour grouping, and pinning.
+
+artists_empty_title:
+  zh-Hans: "还没有艺人"
+  ja: "アーティストはまだいません"
+  en: "No artists yet"
+
+artists_empty_body:
+  zh-Hans: "同步数据源后可查看艺人和巡演。"
+  ja: "データソースを同期するとアーティストとツアーが表示されます。"
+  en: "Sync sources to see artists and tours."
+
+artists_list_label:
+  zh-Hans: "艺人列表"
+  ja: "アーティスト一覧"
+  en: "Artist list"
+
+artist_no_upcoming:
+  zh-Hans: "暂无后续演出"
+  ja: "今後の公演なし"
+  en: "No upcoming shows"
+
+artist_next:
+  args:
+    date: String
+  zh-Hans: "下一场 {date}"
+  ja: "次回 {date}"
+  en: "Next {date}"
+
+artist_detail_label:
+  zh-Hans: "艺人详情"
+  ja: "アーティスト詳細"
+  en: "Artist details"
+
+artist_empty_body:
+  zh-Hans: "暂未找到公开演出或票务信息。"
+  ja: "公演やチケットの公開情報はまだありません。"
+  en: "No shows or ticket information found."
+
+artist_toggle:
+  args:
+    name: String
+  zh-Hans: "展开或折叠 {name}"
+  ja: "{name} を展開/折りたたむ"
+  en: "Expand or collapse {name}"
+
+artist_opens:
+  args:
+    time: String
+  zh-Hans: "开始 {time}"
+  ja: "開始 {time}"
+  en: "Opens {time}"
+
+artist_closes:
+  args:
+    time: String
+  zh-Hans: "截止 {time}"
+  ja: "締切 {time}"
+  en: "Closes {time}"
+
+artist_hidden_ended:
+  args:
+    n: int
+  zh-Hans: "已隐藏 {n, plural, other {# 个已结束的巡演}}"
+  ja: "{n, plural, other {終了したツアー#件を非表示にしています}}"
+  en: "{n, plural, one {# past tour hidden} other {# past tours hidden}}"
+
+artist_hide_ended:
+  zh-Hans: "隐藏已结束的巡演"
+  ja: "終了したツアーを隠す"
+  en: "Hide past tours"
+
+artist_show_ended:
+  zh-Hans: "显示已结束的巡演"
+  ja: "終了したツアーを表示"
+  en: "Show past tours"
+
+artist_all_tours:
+  zh-Hans: "全部巡演"
+  ja: "すべてのツアー"
+  en: "All tours"
+
+artist_tour_filter:
+  args:
+    label: String
+  zh-Hans: "巡演主题：{label}"
+  ja: "ツアー：{label}"
+  en: "Tour: {label}"
+
+artist_tour_filter_tooltip:
+  zh-Hans: "按巡演主题筛选"
+  ja: "ツアーで絞り込む"
+  en: "Filter by tour"
+
+artist_tour_title:
+  zh-Hans: "巡演主题"
+  ja: "ツアー"
+  en: "Tour"
+
+artist_only:
+  args:
+    label: String
+  zh-Hans: "只看{label}"
+  ja: "{label}のみ"
+  en: "Only {label}"
+
+artist_solo:
+  zh-Hans: "单场演出 / 活动"
+  ja: "単独公演 / イベント出演"
+  en: "Solo show / event"
+
+artist_avatar_role:
+  args:
+    name: String
+  zh-Hans: "{name} 的头像"
+  ja: "{name}のアイコン"
+  en: "{name}'s avatar"
+
+artist_pin:
+  args:
+    name: String
+  zh-Hans: "置顶 {name}"
+  ja: "{name} をピン留め"
+  en: "Pin {name}"
+
+artist_unpin:
+  args:
+    name: String
+  zh-Hans: "取消置顶 {name}"
+  ja: "{name} のピン留めを解除"
+  en: "Unpin {name}"
+
+artist_pin_save_failed:
+  args:
+    err: String
+  zh-Hans: "置顶状态未能保存：{err}"
+  ja: "ピン留めを保存できませんでした：{err}"
+  en: "Could not save the pin: {err}"
+
+artist_legend_both:
+  zh-Hans: "演出和票务"
+  ja: "ライブとチケット"
+  en: "Show & ticket date"
+
+artist_month_clear:
+  args:
+    month: String
+  zh-Hans: "清除 {month} 筛选"
+  ja: "{month} の絞り込みを解除"
+  en: "Clear {month} filter"
+
+artist_month_select:
+  args:
+    month: String
+  zh-Hans: "按 {month} 筛选演出与票务"
+  ja: "{month} の公演とチケットで絞り込む"
+  en: "Filter shows and tickets by {month}"
+
+artist_tour_ended:
+  zh-Hans: "已结束"
+  ja: "終了"
+  en: "Ended"
+
+artist_months_more:
+  args:
+    n: int
+  zh-Hans: "展开全部 {n} 个月"
+  ja: "全 {n} か月を表示"
+  en: "Show all {n} months"
+
+artist_months_less:
+  zh-Hans: "收起历史月份"
+  ja: "過去の月を折りたたむ"
+  en: "Collapse older months"
+
+artist_tab_tours:
+  zh-Hans: "巡演"
+  ja: "ツアー"
+  en: "Tours"
+
+artist_tab_lotteries:
+  zh-Hans: "抽选"
+  ja: "抽選"
+  en: "Lotteries"
+
+artist_tab_switch_label:
+  zh-Hans: "切换巡演与抽选视图"
+  ja: "ツアーと抽選を切り替え"
+  en: "Switch between tours and lotteries"
+
+artist_lotteries_active:
+  zh-Hans: "进行中"
+  ja: "受付中"
+  en: "Open"
+
+artist_lotteries_upcoming:
+  zh-Hans: "即将开始"
+  ja: "開始前"
+  en: "Upcoming"
+
+artist_round_lottery:
+  zh-Hans: "抽选"
+  ja: "抽選"
+  en: "Lottery"
+
+artist_round_fcfs:
+  zh-Hans: "先到先得"
+  ja: "先着"
+  en: "First come, first served"
+
+artist_lotteries_ended_toggle:
+  args:
+    n: int
+  zh-Hans: "已结束 {n, plural, other {# 轮}}"
+  ja: "{n, plural, other {受付終了 #件}}"
+  en: "{n, plural, one {# closed round} other {# closed rounds}}"
+
+artist_tickets_empty_title:
+  zh-Hans: "暂无公开票务信息"
+  ja: "チケット情報はまだありません"
+  en: "No ticket information yet"
+
+artist_tickets_empty_body:
+  zh-Hans: "官方公布抽选或一般发售时间后，日程会自动显示在这里。"
+  ja: "先行受付や一般発売の日程が発表されると、ここに表示されます。"
+  en: "Lottery and general sale dates will appear here once announced."
+
+artist_month_empty_title:
+  zh-Hans: "本月暂无演出"
+  ja: "この月の公演はありません"
+  en: "No shows this month"
+
+artist_month_empty_body:
+  zh-Hans: "可切换到「抽选」查看本月票务节点，或清除月份筛选查看全部演出。"
+  ja: "「抽選」タブでこの月のチケット日程を見るか、月の絞り込みを解除してください。"
+  en: "Switch to Lotteries to check ticket dates this month, or clear the month filter."
+
+artists_heading_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 位艺人}}"
+  ja: "{n, plural, other {#組}}"
+  en: "{n, plural, one {# artist} other {# artists}}"
+
+artists_heading_pinned:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 位已置顶}}"
+  ja: "ピン留め {n, plural, other {#}}"
+  en: "{n, plural, one {# pinned} other {# pinned}}"

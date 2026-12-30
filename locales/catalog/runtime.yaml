@@ -1,0 +1,491 @@
+# Runtime errors and diagnostics from config, crawler, sources, avatar, and cache.
+
+api_invalid_items:
+  zh-Hans: "接口缺少有效的 items 列表，请检查数据格式"
+  ja: "API の items 配列が見つかりません。データ形式を確認してください"
+  en: "Missing or invalid items array. Check the feed format."
+
+api_invalid_entry:
+  zh-Hans: "部分条目缺少标题、链接或正文，请检查接口格式"
+  ja: "タイトル、リンク、本文が欠けた項目があります。形式を確認してください"
+  en: "Some entries lack a title, link or body. Check the feed format."
+
+api_empty_after_data:
+  zh-Hans: "接口原有数据，本次返回空列表，已保留上次记录"
+  ja: "API の一覧が空になりました。前回のデータを保持しています"
+  en: "The feed returned no items. Previous data was kept."
+
+site_missing_titles:
+  zh-Hans: "列表缺少可读的标题，请检查页面结构"
+  ja: "一覧のタイトルを読み取れません。ページ構造を確認してください"
+  en: "Could not read list titles. Check the page layout."
+
+crawl_robots_denied:
+  zh-Hans: "robots.txt 不允许抓取该页面"
+  ja: "robots.txt により取得が許可されていません"
+  en: "robots.txt disallows this page"
+
+crawl_robots_unavailable:
+  zh-Hans: "robots.txt 暂时不可用"
+  ja: "robots.txt を一時的に利用できません"
+  en: "robots.txt is temporarily unavailable"
+
+crawl_bad_url:
+  args:
+    url: String
+  zh-Hans: "无效的地址 {url}"
+  ja: "無効なURL {url}"
+  en: "Invalid URL {url}"
+
+crawl_unreadable:
+  zh-Hans: "无法读取"
+  ja: "読み取れません"
+  en: "Cannot read"
+
+crawl_retry:
+  args:
+    err: String
+    status: String
+    body: String
+  zh-Hans: "{err}（{status}，站点可能维护中，稍后重试）：{body}"
+  ja: "{err}（{status}、サイトがメンテナンス中の可能性があります。後で再試行してください）：{body}"
+  en: "{err} ({status}). The site may be under maintenance. Try again later. {body}"
+
+crawl_network:
+  args:
+    err: String
+  zh-Hans: "网络错误：{err}"
+  ja: "ネットワークエラー：{err}"
+  en: "Network error: {err}"
+
+crawl_status:
+  args:
+    status: String
+  zh-Hans: "服务器返回 {status}"
+  ja: "サーバーが {status} を返しました"
+  en: "Server returned {status}"
+
+crawl_read_failed:
+  args:
+    err: String
+  zh-Hans: "读取失败：{err}"
+  ja: "読み取りに失敗しました：{err}"
+  en: "Could not read: {err}"
+
+crawl_too_large:
+  args:
+    mb: int
+  zh-Hans: "页面超过 {mb} MB 上限"
+  ja: "ページが上限の {mb} MB を超えています"
+  en: "The page exceeds the {mb} MB limit"
+
+crawl_internal:
+  args:
+    err: String
+  zh-Hans: "内部错误：{err}"
+  ja: "内部エラー：{err}"
+  en: "Internal error: {err}"
+
+crawl_unsupported:
+  args:
+    kind: String
+  zh-Hans: "不支持的数据源类型 {kind}"
+  ja: "未対応のデータソース種別 {kind}"
+  en: "Unsupported source type {kind}"
+
+crawl_timeout:
+  zh-Hans: "同步超时"
+  ja: "同期がタイムアウトしました"
+  en: "Sync timed out"
+
+api_unknown:
+  args:
+    api: String
+  zh-Hans: "不认识的数据接口 {api}（目前支持 Sony Music 艺人 Live 接口）"
+  ja: "不明なデータAPI {api}（現在は Sony Music アーティストライブAPIに対応）"
+  en: "Unknown data API {api} (Sony Music artist Live API is supported)"
+
+api_bad_json:
+  args:
+    err: String
+  zh-Hans: "接口返回的不是预期的 JSON：{err}"
+  ja: "APIが想定外のJSONを返しました：{err}"
+  en: "The API returned unexpected JSON: {err}"
+
+rss_no_time:
+  args:
+    title: String
+  zh-Hans: "「{title}」没有发布时间，按抓取时间处理"
+  ja: "「{title}」に公開日時がないため、取得日時を使用します"
+  en: "No publication date for “{title}”. Using the fetch time."
+
+rss_limit:
+  args:
+    n: int
+  zh-Hans: "已达到每次同步最多打开 {n} 篇的上限，其余下次同步"
+  ja: "1回の同期で開ける記事の上限 {n} 件に達しました。残りは次回同期します"
+  en: "Reached the limit of {n} articles per sync. Remaining articles will sync next time."
+
+rss_body_failed:
+  args:
+    title: String
+    err: String
+  zh-Hans: "「{title}」正文抓取失败：{err}"
+  ja: "「{title}」の本文取得に失敗しました：{err}"
+  en: "Could not fetch the body of “{title}”: {err}"
+
+rss_no_marker:
+  args:
+    title: String
+  zh-Hans: "「{title}」没有找到正文标记，页面结构可能已变化"
+  ja: "「{title}」に本文の目印が見つかりません。ページ構造が変わった可能性があります"
+  en: "Couldn’t find the body of “{title}”. The page layout may have changed."
+
+site_no_marker:
+  zh-Hans: "无法读取公告正文，请检查页面结构"
+  ja: "記事本文を読み取れません。ページ構造をご確認ください"
+  en: "Could not read the article body. Check the page layout."
+
+site_bad_follow:
+  args:
+    err: String
+  zh-Hans: "follow 正则无效：{err}"
+  ja: "follow の正規表現が無効です：{err}"
+  en: "Invalid follow pattern: {err}"
+
+site_item_failed:
+  args:
+    title: String
+    err: String
+  zh-Hans: "「{title}」抓取失败：{err}"
+  ja: "「{title}」の取得に失敗しました：{err}"
+  en: "Could not fetch “{title}”: {err}"
+
+site_no_links:
+  zh-Hans: "列表中没有匹配的详情链接，请检查页面结构或链接规则"
+  ja: "詳細リンクが見つかりません。ページ構造とリンク条件を確認してください"
+  en: "No detail links matched. Check the page layout and link pattern."
+
+site_no_items:
+  zh-Hans: "列表页里没有找到内联的公告条目（页面结构可能已变化）"
+  ja: "一覧ページに埋め込みの告知が見つかりません（ページ構造が変わった可能性があります）"
+  en: "No inline announcements on the list page (its markup may have changed)"
+
+site_bad_feature:
+  args:
+    err: String
+  zh-Hans: "feature 正则无效：{err}"
+  ja: "feature の正規表現が無効です：{err}"
+  en: "Invalid feature pattern: {err}"
+
+site_feature_failed:
+  args:
+    name: String
+    err: String
+  zh-Hans: "巡演专题「{name}」抓取失败：{err}"
+  ja: "ツアー特集「{name}」の取得に失敗しました：{err}"
+  en: "Could not fetch tour page “{name}”: {err}"
+
+config_bad_file:
+  zh-Hans: "配置文件有错误，未写入"
+  ja: "設定ファイルにエラーがあるため書き込みませんでした"
+  en: "Configuration errors prevented saving."
+
+config_invalid_after_add:
+  args:
+    err: String
+  zh-Hans: "添加后配置无效：{err}"
+  ja: "追加後の設定が無効です：{err}"
+  en: "The config is invalid after adding: {err}"
+
+config_invalid_after_remove:
+  args:
+    err: String
+  zh-Hans: "删除后配置无效：{err}"
+  ja: "削除後の設定が無効です：{err}"
+  en: "The config is invalid after removing: {err}"
+
+config_source_no_id:
+  zh-Hans: "数据源缺少 id"
+  ja: "データソースに id がありません"
+  en: "A source has no id"
+
+config_source_dup_id:
+  args:
+    id: String
+  zh-Hans: "数据源 id {id} 已存在"
+  ja: "データソース id {id} は既に存在します"
+  en: "Source id {id} already exists"
+
+config_not_mapping:
+  zh-Hans: "配置文件不是映射"
+  ja: "設定ファイルがマッピングではありません"
+  en: "The config file is not a mapping"
+
+config_no_sources:
+  zh-Hans: "配置文件没有 sources 列表"
+  ja: "設定ファイルに sources リストがありません"
+  en: "The config file has no sources list"
+
+config_inline_sources:
+  zh-Hans: "配置文件的 sources 是行内格式，请在 sources.yaml 中手动添加"
+  ja: "設定ファイルの sources はインライン形式です。sources.yaml に手動で追加してください"
+  en: "The sources list uses inline formatting. Add the source manually in sources.yaml."
+
+config_cannot_locate:
+  zh-Hans: "无法定位 sources 列表"
+  ja: "sources リストの位置を特定できません"
+  en: "Could not locate the sources list"
+
+config_avatars_invalid:
+  args:
+    value: String
+  zh-Hans: "avatars 应为 deezer、qq、itunes 或 off，而不是 {value}"
+  ja: "avatars は deezer・qq・itunes・off のいずれかである必要があります（{value} は無効）"
+  en: "avatars must be deezer, qq, itunes or off, not {value}"
+
+config_source_n_no_id:
+  args:
+    n: int
+  zh-Hans: "第 {n} 个数据源缺少 id"
+  ja: "{n} 番目のデータソースに id がありません"
+  en: "Source {n} has no id"
+
+config_source_dup:
+  args:
+    id: String
+  zh-Hans: "数据源 id {id} 重复"
+  ja: "データソース id {id} が重複しています"
+  en: "Duplicate source id {id}"
+
+config_source_unknown_kind:
+  args:
+    id: String
+    kind: String
+  zh-Hans: "数据源 {id}：未知类型 {kind}（可用 demo / rss / website / api）"
+  ja: "データソース {id}：不明な種別 {kind}（demo / rss / website / api が使用可能）"
+  en: "Source {id}: unknown kind {kind} (use demo / rss / website / api)"
+
+config_source_url:
+  args:
+    id: String
+  zh-Hans: "数据源 {id} 的 url 必须以 https:// 或 http:// 开头"
+  ja: "データソース {id} の url は https:// または http:// で始まる必要があります"
+  en: "Source {id} requires a URL starting with https:// or http://"
+
+config_source_interval:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：interval {err}"
+  ja: "データソース {id}：interval {err}"
+  en: "Source {id}: interval {err}"
+
+config_source_delay:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：delay {err}"
+  ja: "データソース {id}：delay {err}"
+  en: "Source {id}: delay {err}"
+
+config_source_follow:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：follow 不是有效的正则表达式：{err}"
+  ja: "データソース {id}：follow が有効な正規表現ではありません：{err}"
+  en: "Source {id}: follow is not a valid regular expression: {err}"
+
+config_source_feature:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：feature 不是有效的正则表达式：{err}"
+  ja: "データソース {id}：feature が有効な正規表現ではありません：{err}"
+  en: "Source {id}: feature is not a valid regular expression: {err}"
+
+config_source_include:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：article.include 不是有效的正则表达式：{err}"
+  ja: "データソース {id}：article.include が有効な正規表現ではありません：{err}"
+  en: "Source {id}: article.include is not a valid regular expression: {err}"
+
+config_source_max_age:
+  args:
+    id: String
+    err: String
+  zh-Hans: "数据源 {id}：article.max_age {err}"
+  ja: "データソース {id}：article.max_age {err}"
+  en: "Source {id}: article.max_age {err}"
+
+config_source_max_age_neg:
+  args:
+    id: String
+  zh-Hans: "数据源 {id}：article.max_age 不能为负数"
+  ja: "データソース {id}：article.max_age は負にできません"
+  en: "Source {id}: article.max_age cannot be negative"
+
+config_source_layer:
+  args:
+    id: String
+  zh-Hans: "数据源 {id}：layer 应为 live 或 news"
+  ja: "データソース {id}：layer は live または news である必要があります"
+  en: "Source {id}: layer must be live or news"
+
+config_artist_avatar:
+  args:
+    name: String
+  zh-Hans: "艺人 {name} 的 avatar_url 必须以 https:// 或 http:// 开头，或填 none"
+  ja: "アーティスト {name} の avatar_url には https:// または http:// で始まる URL か none を指定してください"
+  en: "For {name}, set avatar_url to none or a URL starting with https:// or http://"
+
+config_artist_color:
+  args:
+    name: String
+  zh-Hans: "艺人 {name}：color 应为 #RRGGBB"
+  ja: "アーティスト {name}：color は #RRGGBB である必要があります"
+  en: "Artist {name}: color must be #RRGGBB"
+
+config_bad_duration:
+  zh-Hans: "格式不正确（例：30m、2h、90d）"
+  ja: "形式が正しくありません（例：30m、2h、90d）"
+  en: "Invalid format (e.g. 30m, 2h, 90d)"
+
+config_no_source_id:
+  args:
+    id: String
+  zh-Hans: "没有数据源 {id}"
+  ja: "データソース {id} はありません"
+  en: "No source {id}"
+
+avatar_disabled:
+  zh-Hans: "配置为不使用头像"
+  ja: "設定で画像を無効にしています"
+  en: "Avatar disabled in configuration"
+
+avatar_off:
+  zh-Hans: "未配置头像（avatars: off）"
+  ja: "アイコン未設定（avatars: off）"
+  en: "Avatars disabled (avatars: off)"
+
+avatar_download_failed:
+  args:
+    err: String
+  zh-Hans: "头像下载失败：{err}"
+  ja: "アイコンのダウンロードに失敗しました：{err}"
+  en: "Failed to download avatar: {err}"
+
+avatar_empty:
+  zh-Hans: "头像下载失败：内容为空"
+  ja: "アイコンのダウンロードに失敗しました：内容が空です"
+  en: "Failed to download avatar: empty response"
+
+avatar_decode_failed:
+  args:
+    err: String
+  zh-Hans: "头像无法解码：{err}"
+  ja: "アイコン画像を読み込めませんでした：{err}"
+  en: "Failed to decode avatar image: {err}"
+
+avatar_all_unreachable:
+  zh-Hans: "头像来源都连不上"
+  ja: "すべてのアイコン取得先に接続できませんでした"
+  en: "All avatar catalogs are unreachable"
+
+avatar_lookup_failed:
+  args:
+    err: String
+  zh-Hans: "头像查询失败：{err}"
+  ja: "アイコンの検索に失敗しました：{err}"
+  en: "Avatar lookup failed: {err}"
+
+avatar_lookup_parse_failed:
+  args:
+    err: String
+  zh-Hans: "头像查询结果无法读取：{err}"
+  ja: "アイコンの検索結果を読み取れませんでした：{err}"
+  en: "Failed to read avatar lookup response: {err}"
+
+avatar_not_found:
+  args:
+    provider: String
+  zh-Hans: "{provider} 上没有找到同名艺人"
+  ja: "{provider} に同名のアーティストが見つかりませんでした"
+  en: "Artist not found on {provider}"
+
+avatar_provider_qq:
+  zh-Hans: "QQ 音乐"
+  ja: "QQ Music"
+  en: "QQ Music"
+
+cache_kind_main:
+  zh-Hans: "缓存"
+  ja: "キャッシュ"
+  en: "cache"
+
+cache_kind_avatars:
+  zh-Hans: "头像缓存"
+  ja: "アイコンキャッシュ"
+  en: "avatar cache"
+
+cache_kind_brands:
+  zh-Hans: "官网视觉缓存"
+  ja: "公式ビジュアルキャッシュ"
+  en: "official brand cache"
+
+cache_kind_wall_art:
+  zh-Hans: "音乐墙图片缓存"
+  ja: "ミュージックウォールの画像キャッシュ"
+  en: "music wall artwork cache"
+
+cache_version_unsupported:
+  args:
+    kind: String
+    got: int
+    want: int
+  zh-Hans: "{kind}版本为 {got}，当前只支持 {want}，已忽略"
+  ja: "{kind}のバージョンは {got} です（対応バージョン: {want}）。無視します"
+  en: "Skipped {kind} version {got}. Only version {want} is supported."
+
+cache_read_failed:
+  args:
+    kind: String
+    path: String
+  zh-Hans: "读取{kind} {path}"
+  ja: "{kind}の読み込みに失敗しました ({path})"
+  en: "read {kind} {path}"
+
+cache_corrupt_move_failed:
+  args:
+    kind: String
+    path: String
+    err: String
+  zh-Hans: "{kind}损坏（未能移到 {path}：{err}）"
+  ja: "{kind}が破損しています（{path} への移動に失敗：{err}）"
+  en: "{kind} is corrupt (could not move to {path}: {err})"
+
+cache_corrupt_moved:
+  args:
+    kind: String
+    path: String
+  zh-Hans: "{kind}损坏（已移到 {path}）"
+  ja: "{kind}が破損しています（{path} へ退避しました）"
+  en: "{kind} is corrupt (moved to {path})"
+
+cache_encode_failed:
+  args:
+    kind: String
+  zh-Hans: "编码{kind}"
+  ja: "{kind}のエンコードに失敗しました"
+  en: "encode {kind}"
+
+cache_write_failed:
+  args:
+    kind: String
+    path: String
+  zh-Hans: "写入{kind} {path}"
+  ja: "{kind}の書き込みに失敗しました ({path})"
+  en: "write {kind} {path}"

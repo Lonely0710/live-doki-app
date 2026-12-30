@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/normalize"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/internal/normalize"
+	"livedoki/locales"
 )
 
 // RSS reads an RSS 2.0, RSS 1.0 (RDF) or Atom feed. Each item becomes an
@@ -240,10 +240,26 @@ func (RSS) Fetch(ctx context.Context, src domain.SourceConfig, env Env) (Result,
 	return res, nil
 }
 
-// wanted reports whether a title has one of the keywords and none of the
-// excluded words.
+var statusChangeRe = regexp.MustCompile(`(?i)中止|延期|振替|CANCELLED|POSTPONED`) // i18n:ignore Japanese announcement pattern
+
+func statusChangeTitle(title string) bool {
+	return statusChangeRe.MatchString(strings.ReplaceAll(normalize.Text(title), "振替放送", "")) // i18n:ignore Japanese source text
+}
+
+func excludedByPolicy(title string, opt domain.ArticleOptions) bool {
+	return len(opt.Exclude) > 0 && matchesKeywords(title, opt.Exclude) && !statusChangeTitle(title)
+}
+
+// wanted reports whether a title matches Include (when set), has one of the
+// keywords and none of the excluded words.
 func wanted(title string, opt domain.ArticleOptions) bool {
-	return matchesKeywords(title, opt.Keywords) && (len(opt.Exclude) == 0 || !matchesKeywords(title, opt.Exclude))
+	if opt.Include != "" {
+		re, err := regexp.Compile("(?i)" + opt.Include)
+		if err != nil || !re.MatchString(normalize.Text(title)) {
+			return false
+		}
+	}
+	return matchesKeywords(title, opt.Keywords) && !excludedByPolicy(title, opt)
 }
 
 func matchesKeywords(title string, kws []string) bool {

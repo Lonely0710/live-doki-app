@@ -1,0 +1,203 @@
+# Software update window copy (custom native Liquid Glass updater).
+
+updater_title:
+  zh-Hans: "软件更新"
+  ja: "ソフトウェア・アップデート"
+  en: "Software Update"
+
+updater_menu_item:
+  zh-Hans: "检查更新…"
+  ja: "アップデートを確認…"
+  en: "Check for Updates…"
+
+updater_ok:
+  zh-Hans: "好"
+  ja: "OK"
+  en: "OK"
+
+updater_checking:
+  zh-Hans: "正在检查更新…"
+  ja: "アップデートを確認中…"
+  en: "Checking for Updates…"
+
+updater_current_version:
+  zh-Hans: "当前版本"
+  ja: "現在のバージョン"
+  en: "Current version"
+
+updater_up_to_date:
+  zh-Hans: "已是最新版本"
+  ja: "最新の状態です"
+  en: "You’re Up to Date"
+
+updater_up_to_date_badge:
+  zh-Hans: "最新"
+  ja: "最新"
+  en: "Latest"
+
+updater_up_to_date_body:
+  args:
+    app: String
+    version: String
+  zh-Hans: "{app} {version} 是最新版本。"
+  ja: "{app} {version} は最新バージョンです。"
+  en: "{app} {version} is the latest version."
+
+updater_available:
+  zh-Hans: "发现新版本"
+  ja: "新しいバージョンがあります"
+  en: "New Version Available"
+
+updater_available_body:
+  args:
+    app: String
+    version: String
+  zh-Hans: "{app} {version} 现已推出，可立即下载安装并重启应用。"
+  ja: "{app} {version} が利用可能です。今すぐダウンロードして再起動できます。"
+  en: "{app} {version} is now available to download and install."
+
+updater_release_notes:
+  zh-Hans: "更新说明"
+  ja: "リリースノート"
+  en: "Release Notes"
+
+updater_auto_download:
+  zh-Hans: "以后自动下载并安装更新"
+  ja: "今後のアップデートを自動でダウンロードしてインストール"
+  en: "Automatically download and install future updates"
+
+updater_skip:
+  zh-Hans: "跳过此版本"
+  ja: "このバージョンをスキップ"
+  en: "Skip This Version"
+
+updater_remind_later:
+  zh-Hans: "稍后提醒"
+  ja: "後で通知"
+  en: "Remind Me Later"
+
+updater_install_relaunch:
+  zh-Hans: "立即更新并重启"
+  ja: "今すぐ更新して再起動"
+  en: "Update & Relaunch"
+
+updater_downloading:
+  zh-Hans: "正在下载更新…"
+  ja: "アップデートをダウンロード中…"
+  en: "Downloading Update…"
+
+updater_connecting:
+  zh-Hans: "正在连接更新服务器…"
+  ja: "更新サーバーに接続中…"
+  en: "Connecting…"
+
+updater_progress_mb:
+  args:
+    done: String
+    total: String
+  zh-Hans: "{done} MB / {total} MB"
+  ja: "{done} MB / {total} MB"
+  en: "{done} MB / {total} MB"
+
+updater_installing:
+  zh-Hans: "正在验证并安装更新…"
+  ja: "アップデートを検証してインストール中…"
+  en: "Verifying & Installing…"
+
+updater_installing_body:
+  zh-Hans: "正在校验签名并准备替换应用，请稍候。"
+  ja: "署名を検証し、アプリを置き換える準備をしています。"
+  en: "Verifying the signature and preparing the new version…"
+
+updater_ready:
+  zh-Hans: "新版本已就绪"
+  ja: "再起動の準備ができました"
+  en: "Ready to Relaunch"
+
+updater_ready_badge:
+  zh-Hans: "已下载"
+  ja: "準備完了"
+  en: "Ready"
+
+updater_ready_body:
+  args:
+    app: String
+    version: String
+  zh-Hans: "{app} {version} 已下载并校验完成，立即重启即可使用。"
+  ja: "{app} {version} のインストールが完了しました。今すぐ再起動すると使い始められます。"
+  en: "{app} {version} is verified and installed. Relaunch now to start using it."
+
+updater_later:
+  zh-Hans: "稍后"
+  ja: "後で"
+  en: "Later"
+
+updater_relaunch:
+  zh-Hans: "立即重新启动"
+  ja: "今すぐ再起動"
+  en: "Relaunch Now"
+
+updater_unavailable:
+  zh-Hans: "无法检查自动更新"
+  ja: "自動アップデートを利用できません"
+  en: "Updates Unavailable"
+
+updater_unavailable_dev:
+  zh-Hans: "当前为开发构建，不会自行更新。"
+  ja: "開発用ビルドのため自動アップデートは無効です。"
+  en: "Automatic updates are disabled in development builds."
+
+updater_unavailable_readonly:
+  args:
+    app: String
+  zh-Hans: "{app} 无法在当前安装位置写入更新文件。"
+  ja: "{app} は現在のインストール先では自動アップデートできません。"
+  en: "{app} cannot write updates at its current install location."
+
+updater_error:
+  zh-Hans: "更新出错"
+  ja: "アップデートエラー"
+  en: "Update Error"
+
+updater_error_check:
+  zh-Hans: "检查更新时出现问题，请稍后重试。"
+  ja: "アップデートの確認中にエラーが発生しました。"
+  en: "Could not check for updates. Please try again later."
+
+updater_error_install:
+  zh-Hans: "下载或安装更新时出现问题，请稍后重试。"
+  ja: "アップデートのインストール中にエラーが発生しました。"
+  en: "Could not install the update. Please try again later."
+
+updater_retry:
+  zh-Hans: "重新检查"
+  ja: "再確認"
+  en: "Check Again"
+
+updater_invalid_redirect:
+  zh-Hans: "更新地址重定向异常"
+  ja: "更新先のリダイレクトが無効です。"
+  en: "Invalid update redirect."
+
+updater_resource_unavailable:
+  args:
+    url: String
+    status: String
+  zh-Hans: "更新资源不可用 {url}（{status}）"
+  ja: "更新ファイルを取得できません {url}（{status}）"
+  en: "Update resource unavailable at {url} ({status})"
+
+updater_invalid_manifest:
+  zh-Hans: "更新清单无效"
+  ja: "更新マニフェストが無効です。"
+  en: "Invalid update manifest."
+
+updater_invalid_delta_manifest:
+  zh-Hans: "增量更新清单无效"
+  ja: "差分更新マニフェストが無効です。"
+  en: "Invalid delta update manifest."
+
+updater_invalid_package_url:
+  zh-Hans: "更新包地址无效"
+  ja: "更新パッケージの URL が無効です。"
+  en: "Invalid update package URL."

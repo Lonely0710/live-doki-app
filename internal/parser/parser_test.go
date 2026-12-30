@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 var published = time.Date(2026, 10, 15, 12, 0, 0, 0, domain.Tokyo)
@@ -598,5 +598,809 @@ func TestEnglishWeekdayGroupInVenue(t *testing.T) {
 		if e.Venue != "KYOCERA DOME OSAKA" {
 			t.Errorf("%s venue = %q", e.Date, e.Venue)
 		}
+	}
+}
+
+func TestInlineLiveFieldLabels(t *testing.T) {
+	text := `【OFFICIAL HIGE DANDISM DOME TOUR 2027-2028】
+▼ツアートレーラー
+▼公演日時2027年11月13日(土) 開場16:00 / 開演18:00
+▼会場福岡・みずほPayPayドーム福岡
+▼ツアー特設サイト`
+	res := Parse(Input{Schedule: true, Title: "福岡・みずほPayPayドーム福岡", Text: text, Published: published})
+	if len(res.Events) != 1 || !strings.Contains(res.Tour, "DOME TOUR 2027-2028") {
+		t.Fatal(res)
+	}
+	e := res.Events[0]
+	if e.Date.String() != "2027-11-13" || e.Venue != "みずほPayPayドーム福岡" || e.Prefecture != "福岡" || clock(e.OpenAt) != "16:00" || clock(e.StartAt) != "18:00" {
+		t.Fatal(e)
+	}
+}
+
+func TestSchedulePlaceholderIsNotVenue(t *testing.T) {
+	r := Parse(Input{Schedule: true, Title: "DOME TOUR", Text: "2026.12.21\nテキストが入りますテキストが入ります\n2027.11.13(土) 福岡 みずほPayPayドーム福岡", Published: published})
+	if len(r.Events) != 1 || r.Events[0].Date.String() != "2027-11-13" {
+		t.Fatal(r.Events)
+	}
+}
+
+func TestTicketTableSeparatesResultFromOpening(t *testing.T) {
+	text := `▼チケット受付情報
+≪年・月会員先行≫
+受付期間：2027年1月28日(木)12:00～2027年2月19日(金)23:59
+券売スケジュール
+先行名
+受付期間
+当落発表
+W会員先行
+2026年12月21日(月)20:00～2027年1月12日(火)23:59
+2027年1月27日(水)18:00～
+詳細
+年月会員
+2027年1月28日(木)12:00～2027年2月19日(金)23:59
+2027年3月6日(土)18:00～
+詳細
+電子チケット発券・チケットトレード
+4月4日(土)
+仙台サンプラザホール`
+	r := Parse(Input{Text: text, Schedule: true, Published: published})
+	if len(r.Rounds) != 2 || len(r.Events) != 0 {
+		t.Fatalf("%+v", r)
+	}
+	for _, round := range r.Rounds {
+		want := []string{"2027-01-28 12:00", "2027-02-19 23:59", "2027-03-06 18:00"}
+		if strings.Contains(round.Name, "W会員") {
+			want = []string{"2026-12-21 20:00", "2027-01-12 23:59", "2027-01-27 18:00"}
+		}
+		if moment(round.OpensAt) != want[0] || moment(round.ClosesAt) != want[1] || moment(round.ResultAt) != want[2] {
+			t.Fatalf("%+v", round)
+		}
+	}
+}
+
+func TestVaundyTicketSectionAndNotice(t *testing.T) {
+	text := `TICKETチケット
+指定席
+9,900円(税込)
+【立見/ステージサイドバック立見についての注意事項】
+※会場によっては立ち位置指定でのご観覧となります。
+Vaundy JAPAN ARENA TOUR 2027-2028
+ぴあ最速抽選先行＜東京公演＞
+受付期間
+2026年12月28日（月）12:00 〜 2027年1月5日（火）23:59
+当落発表・入金期間
+2027年1月12日（火）18:00 〜 2027年1月14日（木）23:59
+終了した＜東京公演＞チケット先行はこちら
+【日本在住の方】Vaundy JAPAN ARENA TOUR 2027-2028
+VAWS先行＜東京公演＞ ※受付は終了しました
+受付期間
+2026年12月21日（月）12:00 〜 2026年12月27日（日）23:59
+当落発表・入金期間
+2027年1月9日（土）18:00 〜 2027年1月11日（月・祝）23:59`
+	r := Parse(Input{Title: "Vaundy JAPAN ARENA TOUR 2027-2028", Text: text, Schedule: true, Published: published})
+	if len(r.Rounds) != 2 {
+		t.Fatalf("rounds = %+v", r.Rounds)
+	}
+	pia, vaws := r.Rounds[0], r.Rounds[1]
+	if pia.Name != "ぴあ最速抽選先行東京公演" || moment(pia.OpensAt) != "2026-12-28 12:00" || moment(pia.ClosesAt) != "2027-01-05 23:59" || moment(pia.ResultAt) != "2027-01-12 18:00" {
+		t.Fatalf("pia = %+v", pia)
+	}
+	if strings.Contains(vaws.Name, "受付は終了") || moment(vaws.OpensAt) != "2026-12-21 12:00" || moment(vaws.ClosesAt) != "2026-12-27 23:59" || moment(vaws.ResultAt) != "2027-01-09 18:00" {
+		t.Fatalf("vaws = %+v", vaws)
+	}
+}
+
+func TestVaundyNewsAndDetailVenue(t *testing.T) {
+	news := `【追加公演VAWS先行受付開始！】Vaundy JAPAN ARENA TOUR 2027-2028 開催決定！
+2026/12/21
+VAWS先行受付開始！
+追加公演詳細
+東京・国立代々木競技場 第一体育館
+2028年2月11日(金・祝) 開場17:00 / 開演18:00
+2028年2月12日(土) 開場15:00 / 開演16:00
+VAWS先行
+12月21日(月)12:00～12月27日(日)23:59
+https://member.vaundy.jp/news/detail/11363
+公演詳細
+Vaundy JAPAN ARENA TOUR 2027-2028
+兵庫・GLION ARENA KOBE
+2027年8月14日(土) 開場17:00 / 開演18:00`
+	ref := time.Date(2026, 12, 21, 12, 0, 0, 0, domain.Tokyo)
+	r := Parse(Input{Title: "【追加公演VAWS先行受付開始！】Vaundy JAPAN ARENA TOUR 2027-2028 開催決定！", Text: news, Schedule: true, Published: ref})
+	if len(r.Events) != 3 {
+		t.Fatalf("events = %+v", r.Events)
+	}
+	if len(r.Rounds) != 1 || r.Rounds[0].Name != "VAWS先行" || moment(r.Rounds[0].OpensAt) != "2026-12-21 12:00" || moment(r.Rounds[0].ClosesAt) != "2026-12-27 23:59" {
+		t.Fatalf("rounds = %+v", r.Rounds)
+	}
+
+	detail := `＜公演詳細＞
+Vaundy JAPAN ARENA TOUR 2027-2028
+会場 : GLION ARENA KOBE（兵庫県）
+日時 : 2027年8月14日(土) 17:00 開場 / 18:00 開演`
+	dr := Parse(Input{Title: "GLION ARENA KOBE（兵庫県）", Text: detail, Schedule: true, Published: ref})
+	if len(dr.Events) != 1 || dr.Events[0].Prefecture != "兵庫" || dr.Events[0].Venue != "GLION ARENA KOBE" || clock(dr.Events[0].OpenAt) != "17:00" || clock(dr.Events[0].StartAt) != "18:00" {
+		t.Fatalf("detail = %+v", dr.Events)
+	}
+
+	// Trailing-paren promoter name like iYUMEBANCHI(広島) must not become a venue heading,
+	// and 【追加公演】 on a pref・venue heading must still update venueHead.
+	mix := `公演詳細
+Vaundy JAPAN ARENA TOUR 2027-2028
+202710.16土
+17:00 / 18:00
+広島
+広島グリーンアリーナ
+iYUMEBANCHI(広島)
+202710.17日
+15:00 / 16:00
+広島
+広島グリーンアリーナ
+千葉・LaLa arena TOKYO-BAY【追加公演】
+2027年12月4日(土) 開場17:00 / 開演18:00`
+	mr := Parse(Input{Title: "Vaundy JAPAN ARENA TOUR 2027-2028", Text: mix, Schedule: true, Published: ref})
+	if len(mr.Events) != 3 {
+		t.Fatalf("mix events = %+v", mr.Events)
+	}
+	if mr.Events[1].Venue != "広島グリーンアリーナ" || mr.Events[1].Prefecture != "広島" {
+		t.Fatalf("promoter poisoned venue: %+v", mr.Events[1])
+	}
+	if mr.Events[2].Venue != "LaLa arena TOKYO-BAY" || mr.Events[2].Prefecture != "千葉" {
+		t.Fatalf("追加公演 venueHead failed: %+v", mr.Events[2])
+	}
+}
+
+func TestBackNumberDetailAndMultilineTicket(t *testing.T) {
+	detail := `one room party vol.8【東京】（＊FC会員限定ライブ）
+2027.09.03［fri］
+＜会場＞
+豊洲PIT
+＜出演＞
+back numberワンマン`
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	dr := Parse(Input{Title: "one room party vol.8【東京】（＊FC会員限定ライブ）", Text: detail, Schedule: true, Published: ref})
+	if len(dr.Events) != 1 || dr.Events[0].Venue != "豊洲PIT" || dr.Events[0].Date.String() != "2027-09-03" {
+		t.Fatalf("detail = %+v", dr.Events)
+	}
+
+	ticket := `◆チケット情報 ※今後のチケット受付スケジュールは未定です。
+FC会員様限定受付（抽選制）
+※受付は終了しました
+受付期間
+2026年11月24日（火）18:00 ～
+2026年12月4日（金）18:59
+当選発表
+2026年12月24日（木）12:00
+入金期間
+2026年12月24日（木）12:00 ～
+2026年12月27日（日）23:59`
+	tr := Parse(Input{Title: "back number fanclub tour 2027 one room party vol.8", Text: ticket, Schedule: true, Published: ref})
+	if len(tr.Rounds) != 1 {
+		t.Fatalf("rounds = %+v", tr.Rounds)
+	}
+	rd := tr.Rounds[0]
+	if moment(rd.OpensAt) != "2026-11-24 18:00" || moment(rd.ClosesAt) != "2026-12-04 18:59" || moment(rd.ResultAt) != "2026-12-24 12:00" {
+		t.Fatalf("round = %+v", rd)
+	}
+}
+
+func TestZutomayoFeaturePageAndPaymentPeriod(t *testing.T) {
+	ref := time.Date(2026, 12, 29, 3, 29, 0, 0, domain.Tokyo)
+	text := `「文禍伝雷」
+10/10(土)・11(日)の会場内での落とし物は、10/14(水)以降に奈良警察署 会計課にお問い合わせください。
+奈良警察署 会計課：0742-20-0110
+※衛生上の観点から、警察への届け出は貴重品のみとさせていただきます。
+参戦心得
+ご来場前に必ずご確認ください
+2026.10.01vol.1奈良の名巧の声を
+お届けします。
+最新号：10/9 配信
+文禍伝雷 準備通信 vol.1｜10/1(木)
+◆宴の小皿料理
+■グッズ・チケット
+2026年10月10日(土)・10月11日(日)
+開場15:30 / 開演17:30
+※雨天決行・荒天中止
+平城宮跡歴史公園 中央区朝堂院 特設野外会場
+〒630-8003
+奈良県奈良市佐紀町528-1
+10/10(土)
+10/11(日)
+SOLD OUT
+Premium Area
+＋¥3,000(TAX inc)
+● チケットに関する注意事項
+ZUTOMAYO PREMIUM会員限定最速先行
+受付期間
+6/17(水)21:30〜7/5(日)23:59
+当落発表・支払期間
+7/8(水)18:00〜7/11(土)23:59
+● ZUTOMAYO PREMIUM Member-Exclusive Fastest Pre-sale (Overseas reception)
+Application acceptance period
+17 June 2026 (Wed) 21:30 to 5 July 2026 (Sun) 23:59 (JST)
+ZUTOMAYO PREMIUM会員限定2次先行
+受付期間
+7/8(水)18:00〜7/12(日)23:59
+当落発表・支払期間
+7/16(木)18:00〜7/19(日)23:59
+● Overseas reception
+Application acceptance period
+8 July 2026 (Wed) 18:00 to 12 July 2026 (Sun) 23:59 (JST)
+一般最速先行
+受付期間
+7/16(木)18:00〜7/26(日)23:59
+当落発表・支払期間
+7/30(木)18:00〜8/2(日)23:59
+● Overseas reception
+Application acceptance period
+16 July 2026 (Thu) 18:00 to 26 July 2026 (Sun) 23:59 (JST)
+一般発売
+発売期間
+9/19(土)10:00〜先着
+▼キョードーインフォメーション
+2026年10月10日(土)・10月11日(日)
+「文禍伝雷」祭Area 10:00〜17:30(予定)
+名巧シリーズ 抽選販売
+10/9(金)20:00〜10/14(水)23:59`
+
+	res := Parse(Input{
+		Title:       "LEGACY ZOMBIE LABO 「文禍伝雷」奈良・平城京",
+		Text:        text,
+		Published:   ref,
+		Schedule:    true,
+		ArtistHints: []string{"ZUTOMAYO"},
+	})
+	if len(res.Events) != 2 {
+		t.Fatalf("events = %d: %+v", len(res.Events), res.Events)
+	}
+	wantDates := []string{"2026-10-10", "2026-10-11"}
+	for i, e := range res.Events {
+		if e.Date.String() != wantDates[i] || clock(e.OpenAt) != "15:30" || clock(e.StartAt) != "17:30" ||
+			e.Prefecture != "奈良" || e.Venue != "平城宮跡歴史公園 中央区朝堂院 特設野外会場" || e.Tour != "文禍伝雷" {
+			t.Errorf("event[%d] = %+v open=%s start=%s", i, e, clock(e.OpenAt), clock(e.StartAt))
+		}
+	}
+	if len(res.Rounds) != 4 {
+		t.Fatalf("rounds = %d: %+v", len(res.Rounds), res.Rounds)
+	}
+	wantRounds := []struct {
+		name    string
+		typ     domain.RoundType
+		lottery bool
+		opens   string
+		closes  string
+		result  string
+	}{
+		{"ZUTOMAYO PREMIUM会員限定最速先行", domain.RoundFanClub, true, "2026-06-17 21:30", "2026-07-05 23:59", "2026-07-08 18:00"},
+		{"ZUTOMAYO PREMIUM会員限定2次先行", domain.RoundFanClub, true, "2026-07-08 18:00", "2026-07-12 23:59", "2026-07-16 18:00"},
+		{"一般最速先行", domain.RoundOfficial, true, "2026-07-16 18:00", "2026-07-26 23:59", "2026-07-30 18:00"},
+		{"一般発売", domain.RoundGeneral, false, "2026-09-19 10:00", "-", "-"},
+	}
+	for i, w := range wantRounds {
+		r := res.Rounds[i]
+		if r.Name != w.name || r.Type != w.typ || r.Lottery != w.lottery ||
+			moment(r.OpensAt) != w.opens || moment(r.ClosesAt) != w.closes || moment(r.ResultAt) != w.result {
+			t.Errorf("round[%d] = %+v (%s ~ %s, res %s), want %+v", i, r, moment(r.OpensAt), moment(r.ClosesAt), moment(r.ResultAt), w)
+		}
+	}
+}
+
+func TestExtraDayRepeatedMonth(t *testing.T) {
+	ref := time.Date(2026, 10, 1, 12, 0, 0, 0, domain.Tokyo)
+	cases := []struct {
+		text string
+		want []string
+	}{
+		{
+			text: "2026年10月10日(土)・10月11日(日) 奈良 平城宮跡歴史公園",
+			want: []string{"2026-10-10", "2026-10-11"},
+		},
+		{
+			text: "2026年12月31日(木)・1月1日(金) 東京 日本武道館",
+			want: []string{"2026-12-31", "2027-01-01"},
+		},
+	}
+	for _, tc := range cases {
+		res := Parse(Input{Title: "TEST LIVE", Text: tc.text, Published: ref, Schedule: true})
+		if len(res.Events) != len(tc.want) {
+			t.Fatalf("%q: got %d events: %+v", tc.text, len(res.Events), res.Events)
+		}
+		for i, w := range tc.want {
+			if got := res.Events[i].Date.String(); got != w {
+				t.Errorf("%q event[%d] = %s, want %s", tc.text, i, got, w)
+			}
+		}
+	}
+}
+
+func TestArchivedYearsAndUSTourDateVenue(t *testing.T) {
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	// Explicit year in title keeps 2022 festival in 2022 and strips 終演(予定).
+	kg22 := Parse(Input{
+		Title: "音楽と髭達2022-My Home Town-", Published: ref, Schedule: true, ArtistHints: []string{"King Gnu"},
+		Text: `日程:8/27(土)開場8:30 開演11:00 終演20:00(予定)
+会場:HARD OFF ECO スタジアム新潟(新潟県新潟市中央区長潟570)`,
+	})
+	if len(kg22.Events) != 1 || kg22.Events[0].Date.String() != "2022-08-27" || kg22.Events[0].Prefecture != "新潟" || kg22.Events[0].Venue != "HARD OFF ECO スタジアム新潟" {
+		t.Fatalf("kg22 = %+v", kg22.Events)
+	}
+	// Undated multi-event tour recovers 2024 from matching weekdays.
+	kg24 := Parse(Input{
+		Title: "King Gnu Dome Tour「THE GREATEST UNKNOWN」", Published: ref, Schedule: true, ArtistHints: []string{"King Gnu"},
+		Text: `1月13日(土)大阪・京セラドーム大阪 開場 15:00 / 開演 17:00
+1月14日(日)大阪・京セラドーム大阪 開場 14:00 / 開演 16:00
+1月20日(土)名古屋・バンテリンドーム ナゴヤ 開場 15:00 / 開演 17:00`,
+	})
+	if len(kg24.Events) != 3 {
+		t.Fatalf("kg24 len = %d: %+v", len(kg24.Events), kg24.Events)
+	}
+	for _, e := range kg24.Events {
+		if e.Date.Year != 2024 {
+			t.Errorf("kg24 expected year 2024, got %s", e.Date)
+		}
+	}
+	// <Date/Venue> switches to secLive.
+	us := Parse(Input{
+		Title: "King Gnu US TOUR '27", Published: ref, Schedule: true, ArtistHints: []string{"King Gnu"},
+		Text: `<Date/Venue>
+2027
+3/26(Fri) Los Angeles The Wiltern <Open 18:30 / Start 20:00> ※SOLD OUT
+3/27(Sat) Los Angeles The Wiltern <Open 18:30 / Start 20:00> ※ADDITIONAL SHOW`,
+	})
+	if len(us.Events) != 2 || us.Events[0].Date.String() != "2027-03-26" || us.Events[1].Date.String() != "2027-03-27" {
+		t.Fatalf("us = %+v", us.Events)
+	}
+}
+
+func TestHoshinoGenSpaceDateAndEntryPeriod(t *testing.T) {
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	res := Parse(Input{
+		Title: "『星野源のオールナイトニッポン in 日本武道館』YELLOW MAGAZINE＋チケット抽選受付",
+		Text: `2026 01 15
+星野源のオールナイトニッポン in 日本武道館
+日程・会場
+3月8日(日) 17:00開場／18:00開演
+日本武道館
+YELLOW MAGAZINE＋チケット抽選受付
+●エントリー期間
+2026年1月27日(火)27:00〜2026年2月9日(月)23:59
+抽選結果発表・入金期間：2026年2月14日(土)15:00〜2026年2月17日(火)23:00`,
+		Published: ref, Schedule: true, ArtistHints: []string{"星野源"},
+	})
+	if len(res.Events) != 1 || res.Events[0].Date.String() != "2026-03-08" {
+		t.Fatalf("events = %+v", res.Events)
+	}
+	if len(res.Rounds) != 1 || moment(res.Rounds[0].OpensAt) != "2026-01-27 27:00" || moment(res.Rounds[0].ClosesAt) != "2026-02-09 23:59" || moment(res.Rounds[0].ResultAt) != "2026-02-14 15:00" {
+		t.Fatalf("rounds = %+v", res.Rounds)
+	}
+}
+
+func TestMiletEndTimeAndTaipeiAfterTicket(t *testing.T) {
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	matsuri := Parse(Input{
+		Title: "matsuri '27", Published: ref, Schedule: true, ArtistHints: []string{"milet"},
+		Text: `日時:2027年2月13日(土)開演18:00〜終演22:00(予定)
+会場:UOB LIVE`,
+	})
+	if len(matsuri.Events) != 1 || matsuri.Events[0].Venue != "UOB LIVE" {
+		t.Fatalf("matsuri = %+v", matsuri.Events)
+	}
+	asia := Parse(Input{
+		Title: "milet Asia Tour 2027", Published: ref, Schedule: true, ArtistHints: []string{"milet"},
+		Text: `milet Asia Tour 2027 in Singapore
+2027年2月27日(土) シンガポール The Star Theatre
+<チケット>
+2026年9月18日(金) 12:00よりチケット発売開始!
+milet Asia Tour 2027 in Taipei
+2027年4月10日(土)、11日(日) 台北 Taipei Arena`,
+	})
+	if len(asia.Events) != 3 || asia.Events[1].Date.String() != "2027-04-10" || asia.Events[2].Date.String() != "2027-04-11" {
+		t.Fatalf("asia = %+v", asia.Events)
+	}
+}
+
+func TestRyokushakaAndNatoriAndYoasobiCleanups(t *testing.T) {
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	cs := Parse(Input{
+		Title: "Cross-stage Vol.4: ももいろクローバーZ × 緑黄色社会", Published: ref, ArtistHints: []string{"緑黄色社会"},
+		Text: `<最速先行受付 (チケットぴあ・抽選)>
+受付期間:12月22日(火)18:00〜1月4日(月)23:59
+【Cross-stage Vol.4: ももいろクローバーZ × 緑黄色社会】
+日程:2027年2月20日(土)
+時間:OPEN 17:00/START 18:00
+会場:豊洲PIT`,
+	})
+	if len(cs.Rounds) != 1 || moment(cs.Rounds[0].OpensAt) != "2026-12-22 18:00" || moment(cs.Rounds[0].ClosesAt) != "2027-01-04 23:59" {
+		t.Fatalf("cross-stage rounds = %+v", cs.Rounds)
+	}
+	br := Parse(Input{
+		Title: "「BARIYOKA ROCK」出演決定!", Published: ref, ArtistHints: []string{"緑黄色社会"},
+		Text: `2027年3月28日(日)に福岡国際センターにて開催される「BARIYOKA ROCK」への出演が決定いたしました。
+<「BARIYOKA ROCK」オフィシャル最速先行>受付期間:12月25日(金)18:00〜1月5日(月)23:59受付URL:https://eplus.jp/bariyokarock/
+【BARIYOKA ROCK】日程:2027年3月28日(日)時間:OPEN 15:00/START 16:00会場:福岡国際センター`,
+	})
+	if len(br.Rounds) != 1 || moment(br.Rounds[0].OpensAt) != "2026-12-25 18:00" || moment(br.Rounds[0].ClosesAt) != "2027-01-05 23:59" {
+		t.Fatalf("bariyoka rounds = %+v", br.Rounds)
+	}
+	for _, e := range br.Events {
+		if strings.Contains(e.Venue, "開催される") {
+			t.Fatalf("prose leaked into venue: %+v", e)
+		}
+	}
+	nat := Parse(Input{
+		Title: "なとり Zepp TOUR 2027", Published: ref, ArtistHints: []string{"なとり"},
+		Text: `【2F指定席が受付対象外となる公演】
+2027年7月2日(金)公演
+7/1(木)2(金) 東京 Zepp DiverCity(TOKYO)チケットは現在、札幌公演のみ2F後方立見席を販売中です。https://eplus.jp/natori27/`,
+	})
+	if len(nat.Rounds) != 0 {
+		t.Fatalf("fake round kept: %+v", nat.Rounds)
+	}
+	for _, e := range nat.Events {
+		if strings.Contains(e.Venue, "チケット") || strings.Contains(e.Venue, "https://") {
+			t.Fatalf("venue trailer leaked: %+v", e)
+		}
+	}
+	yo := Parse(Input{
+		Title: "YOASOBI 2027", Published: ref, Schedule: true, ArtistHints: []string{"YOASOBI"},
+		Text: `2027年4月17日(土) 会場後日発表予定`,
+	})
+	if len(yo.Events) != 1 || yo.Events[0].Venue != "" {
+		t.Fatalf("TBA placeholder kept as venue: %+v", yo.Events)
+	}
+}
+
+func TestFujiiKazeHigedanVaundyZutomayoAdoMinamiMGA(t *testing.T) {
+	ref := time.Date(2026, 12, 28, 12, 0, 0, 0, domain.Tokyo)
+	// Fujii Kaze: 2027/4/14-15 range, <Gocheok Sky Dome> venue header, [整理券受付日程] ignored.
+	fk := Parse(Input{
+		Title: "Fujii Kaze Prema World Tour", Published: ref, Schedule: true, ArtistHints: []string{"藤井風"},
+		Text: `＜Gocheok Sky Dome＞
+2027/1/9(Sat)
+[整理券受付日程]
+2026/12/10(Thu) 18:00〜2026/12/13(Sun) 23:59
+▼追加公演
+2027/4/14-15 東京ドーム`,
+	})
+	if len(fk.Events) != 3 {
+		t.Fatalf("fk events = %+v", fk.Events)
+	}
+	if fk.Events[0].Venue != "Gocheok Sky Dome" || fk.Events[1].Date.String() != "2027-04-14" || fk.Events[2].Date.String() != "2027-04-15" || fk.Events[1].Venue != "東京ドーム" {
+		t.Fatalf("fk unexpected: %+v", fk.Events)
+	}
+	// Higedan consecutive bare dates share venue & times.
+	hg := Parse(Input{
+		Title: "OFFICIAL HIGE DANDISM DOME TOUR 2027-2028", Published: ref, Schedule: true, ArtistHints: []string{"Official髭男dism"},
+		Text: `SCHEDULE
+2027
+11.13SAT
+11.14SUN
+福岡
+みずほPayPayドーム福岡
+OPEN / START
+16:00 / 18:00`,
+	})
+	if len(hg.Events) != 2 || hg.Events[0].Venue != "みずほPayPayドーム福岡" || hg.Events[1].Venue != "みずほPayPayドーム福岡" || hg.Events[0].StartAt == nil || hg.Events[1].StartAt == nil {
+		t.Fatalf("hg = %+v", hg.Events)
+	}
+	// Vaundy: NEW badge stripped, VAWS先行受付開始! rejected, NEWS/2026/12/21 updates ref.
+	vn := Parse(Input{
+		Title: "Vaundy JAPAN ARENA TOUR 2027-2028", Published: ref, Schedule: true, ArtistHints: []string{"Vaundy"},
+		Text: `NEWS
+2026/12/21
+VAWS先行受付開始!
+2028年2月11日(金・祝) 東京・国立代々木競技場 第一体育館 NEW
+2028年2月12日(土) 東京・国立代々木競技場 第一体育館 NEW`,
+	})
+	if len(vn.Rounds) != 0 {
+		t.Fatalf("vn fake round: %+v", vn.Rounds)
+	}
+	if len(vn.Events) != 2 || vn.Events[0].Venue != "国立代々木競技場 第一体育館" {
+		t.Fatalf("vn events: %+v", vn.Events)
+	}
+	// Zutomayo wrapped packed line (Iwaki).
+	zt := Parse(Input{
+		Title: "ZUTOMAYO Hall Tour 2027 「アピクラ電機」", Published: ref, Schedule: true, ArtistHints: []string{"ZUTOMAYO"},
+		Text: `02.27SATいわき芸術文化交流館アリオス
+アルパイン大ホール福島県OPEN 17:00 / START 18:00キョードー東北022-217-7788`,
+	})
+	if len(zt.Events) != 1 || zt.Events[0].Date.String() != "2027-02-27" || zt.Events[0].Prefecture != "福島" || zt.Events[0].Venue != "いわき芸術文化交流館アリオス アルパイン大ホール" {
+		t.Fatalf("zt = %+v", zt.Events)
+	}
+	// Ado slash multi-day separator.
+	ado := Parse(Input{
+		Title: "「Adoの歌ってみたツアー2027」一般発売", Published: ref, Schedule: true, ArtistHints: []string{"Ado"},
+		Text: `2027年1月10日(日) / 11日(月・祝)
+東京・有明アリーナ`,
+	})
+	if len(ado.Events) != 2 || ado.Events[0].Date.String() != "2027-01-10" || ado.Events[1].Date.String() != "2027-01-11" {
+		t.Fatalf("ado = %+v", ado.Events)
+	}
+	// Minami: Japan + Asia 12-hour times & recovery after 【チケット詳細】.
+	mn := Parse(Input{
+		Title: "美波「Timesick Traveler 2027」", Published: ref, Schedule: true, ArtistHints: []string{"美波"},
+		Text: `【国内公演日程】
+1月23日(土)愛知 / Niterra日本特殊陶業市民会館ビレッジホール
+【THANK YOU! SOLD OUT】
+OPEN 17:00 / START 18:00
+【海外公演日程】
+3月5日(金)シンガポール / The Theatre at Mediacorp
+OPEN: 7:00PM START: 8:00PM
+【チケット詳細】
+販売:2026年12月11日(金)12:00~
+3月7日(日)バンコク / SiamPic Hall
+START: 6:00PM`,
+	})
+	if len(mn.Events) != 3 {
+		t.Fatalf("mn events = %+v", mn.Events)
+	}
+	if clock(mn.Events[1].OpenAt) != "19:00" || clock(mn.Events[1].StartAt) != "20:00" || clock(mn.Events[2].StartAt) != "18:00" {
+		t.Fatalf("mn 12h clocks wrong: %+v", mn.Events)
+	}
+	// MGA Harmony2: 落選対象例 does not overwrite round window.
+	mga := Parse(Input{
+		Title: "Mrs. GREEN APPLE on Harmony2", Published: ref, Schedule: true, ArtistHints: []string{"Mrs. GREEN APPLE"},
+		Text: `Ticket
+CD購入者限定先行
+受付期間
+2026年12月16日(水)21:00 ~2027年1月5日(火)23:59
+当落発表・入金期間
+2027年1月23日(土)20:00 ~2027年1月27日(水)23:59
+落選対象例:2027年2月20日(土) Kアリーナ横浜`,
+	})
+	if len(mga.Rounds) != 1 || moment(mga.Rounds[0].OpensAt) != "2026-12-16 21:00" || moment(mga.Rounds[0].ClosesAt) != "2027-01-05 23:59" || moment(mga.Rounds[0].ResultAt) != "2027-01-23 20:00" {
+		t.Fatalf("mga = %+v", mga.Rounds)
+	}
+}
+
+func TestLiveProbeRegressions(t *testing.T) {
+	ref := time.Date(2026, 12, 30, 12, 0, 0, 0, domain.Tokyo)
+
+	// MGA Harmony2: doubled ScheduleSchedule after nav Ticket, 5-line show block,
+	// and FAQ/inquiry ▼ headers inside Ticket must preserve all rounds.
+	mga := Parse(Input{
+		Title: "Mrs. GREEN APPLE on Harmony2", Published: ref, Schedule: true, ArtistHints: []string{"Mrs. GREEN APPLE"},
+		Text: `Ticket
+ScheduleSchedule
+2027.
+2.20
+Sat
+神奈川
+Kアリーナ横浜
+OPEN 16:30 / START 18:00
+Ticket
+CD購入者限定先行
+受付期間
+2026年12月16日(水)21:00 ~2027年1月5日(火)23:59
+▼Pontaパスに関するよくある質問はこちら
+▼Pontaパスに関するお問い合わせはこちら
+OFFICIAL FAN CLUB「Ringo Jam」
+全会員先行
+受付期間
+2026年11月11日(水)20:00 ~2026年11月23日(月・祝)23:59`,
+	})
+	if len(mga.Events) != 1 || mga.Events[0].Date.String() != "2027-02-20" || mga.Events[0].Venue != "Kアリーナ横浜" || clock(mga.Events[0].StartAt) != "18:00" {
+		t.Fatalf("mga events = %+v", mga.Events)
+	}
+	if len(mga.Rounds) != 2 || moment(mga.Rounds[1].OpensAt) != "2026-11-11 20:00" {
+		t.Fatalf("mga rounds = %+v", mga.Rounds)
+	}
+
+	// Aimer 15th: SOLD OUT stripped from venue, FC限定追加公演 prefix, -TICKET- trailer,
+	// word joiner \u2060, -ATTENTION- flushing round before merch store line.
+	aimer := Parse(Input{
+		Title: "Aimer 15th Anniversary PROJECT NORANEKO", Published: ref, Schedule: true, ArtistHints: []string{"Aimer"},
+		Text: `LIVE
+2026.11.3（火・祝） SOLD OUT 横浜BUNTAI open 16:30 / start 17:30
+FC限定追加公演 2027.1.23（土） SOLD OUT 東京国際フォーラム ホールA open 16:30 / start 17:30 -TICKET- 指定席 ¥9,500（税込）
+NIGHT OWLS 二次先行
+12月1日（火）18:00〜` + "\u2060" + `12月6日（日）23:59 【受付終了】
+NIGHT OWLS 先着
+12月12日（土）12:00` + "\u2060" + `〜 【Sold Out】
+-ATTENTION-
+注意事項
+オンラインストア販売開始:2026年11月4日（水）20:00〜`,
+	})
+	if len(aimer.Events) != 2 {
+		t.Fatalf("aimer events = %+v", aimer.Events)
+	}
+	if aimer.Events[0].Venue != "横浜BUNTAI" || aimer.Events[0].Status != domain.StatusSoldOut {
+		t.Fatalf("aimer[0] = %+v", aimer.Events[0])
+	}
+	if aimer.Events[1].Date.String() != "2027-01-23" || aimer.Events[1].Venue != "東京国際フォーラム ホールA" || aimer.Events[1].Status != domain.StatusSoldOut {
+		t.Fatalf("aimer[1] = %+v", aimer.Events[1])
+	}
+	if len(aimer.Rounds) != 2 || moment(aimer.Rounds[0].ClosesAt) != "2026-12-06 23:59" || moment(aimer.Rounds[1].OpensAt) != "2026-12-12 12:00" {
+		t.Fatalf("aimer rounds = %+v", aimer.Rounds)
+	}
+
+	// Minami: NEW badge not parsed as venue, 【THANK YOU! SOLD OUT】 keeps times & sets sold_out,
+	// Taipei added show recovers after 【チケット詳細】.
+	mn := Parse(Input{
+		Title: "美波「Timesick Traveler 2027」", Published: ref, Schedule: true, ArtistHints: []string{"美波"},
+		Text: `2026.12.19 07:20
+NEW
+【国内公演日程】
+1月23日（土）愛知 / Niterra日本特殊陶業市民会館ビレッジホール
+【THANK YOU! SOLD OUT】
+OPEN 17:00 / START 18:00
+【チケット詳細】
+販売:2026年12月11日(金)12:00~
+3月21日（日）台北 /` + "\u00a0" + `Taipei Music Center（＊追加公演）
+【THANK YOU! SOLD OUT】
+START 18:00`,
+	})
+	if len(mn.Events) != 2 {
+		t.Fatalf("mn events = %+v", mn.Events)
+	}
+	if mn.Events[0].Date.String() != "2027-01-23" || mn.Events[0].Status != domain.StatusSoldOut || clock(mn.Events[0].OpenAt) != "17:00" || clock(mn.Events[0].StartAt) != "18:00" {
+		t.Fatalf("mn[0] = %+v", mn.Events[0])
+	}
+	if mn.Events[1].Date.String() != "2027-03-21" || mn.Events[1].Venue != "台北 / Taipei Music Center" || mn.Events[1].Status != domain.StatusSoldOut {
+		t.Fatalf("mn[1] = %+v", mn.Events[1])
+	}
+
+	// Fujii Kaze goods numbered-ticket mapping line ignored.
+	fk := Parse(Input{
+		Title: "Fujii Kaze Prema World Tour", Published: ref, Schedule: true, ArtistHints: []string{"藤井風"},
+		Text: `12/10(木)公演：12/3(木)18:00〜
+12/19(土)：12/12(土)18:00〜`,
+	})
+	if len(fk.Events) != 0 {
+		t.Fatalf("fk goods mapping emitted events: %+v", fk.Events)
+	}
+
+	// Bare article publication date dropped when no event has venue or time.
+	ado := Parse(Input{
+		Title: "Ado お知らせ", Published: ref, Schedule: true, ArtistHints: []string{"Ado"},
+		Text: `2026.12.28
+お知らせ本文です。`,
+	})
+	if len(ado.Events) != 0 {
+		t.Fatalf("ado bare dateline emitted events: %+v", ado.Events)
+	}
+
+	// Vaundy: slash-separated full-year second date must not match "/ 20" as day 20.
+	vn := Parse(Input{
+		Title: "Vaundy JAPAN ARENA TOUR 2027-2028", Published: ref, Schedule: true, ArtistHints: []string{"Vaundy"},
+		Text: `2027年08月28日(土)／2027年08月29日(日) 愛知・クロコくんホール（旧 日本ガイシホール）`,
+	})
+	if len(vn.Events) != 2 || vn.Events[0].Date.String() != "2027-08-28" || vn.Events[1].Date.String() != "2027-08-29" || vn.Events[0].Venue != "クロコくんホール(旧 日本ガイシホール)" {
+		t.Fatalf("vn slash full-year = %+v", vn.Events)
+	}
+
+	// Aimer detail/23: explicit year on left of ~ anchors yearless right side.
+	am := Parse(Input{
+		Title: "NIGHT OWLS 二次先行", Published: ref, ArtistHints: []string{"Aimer"},
+		Text: `▼チケット受付情報
+《NIGHT OWLS＜海外会員＞二次先行》
+受付期間：2026年9月28日(月)18:00～10月4日(日)23:59`,
+	})
+	if len(am.Rounds) != 1 || moment(am.Rounds[0].OpensAt) != "2026-09-28 18:00" || moment(am.Rounds[0].ClosesAt) != "2026-10-04 23:59" {
+		t.Fatalf("aimer round year = %+v", am.Rounds)
+	}
+
+	// MGA FAQ line must not become tour title.
+	if got := tourLineIn([]string{"同一の「Harmony CODE」を使用して複数の公演にお申し込みできる場合"}); got != "" {
+		t.Fatalf("tourLineIn accepted FAQ line: %q", got)
+	}
+}
+
+func TestOfficialScheduleTimes(t *testing.T) {
+	for _, tt := range []struct{ name, body, want string }{
+		{"paired dates", `【日程/会場】
+2027年1月10日(日) / 11日(月・祝)
+東京・有明アリーナ
+2027年1月30日(土) / 31日(日)
+大阪・Asueアリーナ大阪
+【OPEN/START】
+全日程
+公演1日目 15:30 / 17:00
+公演2日目 14:30 / 16:00`, "01-10 15:30/17:00,01-11 14:30/16:00,01-30 15:30/17:00,01-31 14:30/16:00"},
+		{"no extrapolation", `2027年1月10日(日) 東京 有明アリーナ
+2027年1月30日(土) 大阪 Asueアリーナ大阪
+【OPEN/START】
+全日程
+公演1日目 15:30 / 17:00
+公演2日目 14:30 / 16:00`, "01-10 -/-,01-30 -/-"},
+		{"weekday table", `2026/12/10,12,13(Thu,Sat,Sun) KYOCERA DOME OSAKA
+開場/開演
+木：17:00 / 19:00 土,日：16:00 / 18:00`, "12-10 17:00/19:00,12-12 16:00/18:00,12-13 16:00/18:00"},
+		{"English dates with colon", `2026/11/14,15 (Sat, Sun)：MIZUHO PayPay Dome FUKUOKA [Fukuoka]`, "11-14 -/-,11-15 -/-"},
+		{"explicit ICT", `2027/5/1(Sat) National Stadium
+Opens/Starts
+5:00 PM / 7:00 PM [ICT]`, "05-01 19:00/21:00"},
+		{"indexed Japanese dates", `4 9月23日(水・祝) 香川県・サンポートホール高松 大ホール(開場16:00開演17:00)
+5 9月26日(土) 京都府・ロームシアター京都 メインホール(開場16:00開演17:00)`, "09-23 16:00/17:00,09-26 16:00/17:00"},
+		{"split tour table", `2026 7.22 (Wed)
+NAGOYA
+Zepp Nagoya
+SOLD OUT
+OPEN 18:00 / START 19:00`, "07-22 18:00/19:00"},
+		{"corrected time", `2026
+04.25SAT
+高知
+高知県立県民文化ホール
+オレンジホール
+【変更後】
+open / start
+17:30 / 18:00`, "04-25 17:30/18:00"},
+		{"artist slot", `2026.12.30(水) 千葉県 幕張メッセ国際展示場
+2026.12.31(木) 千葉県 幕張メッセ国際展示場
+※緑黄色社会は12月30日(水) 17:35~ EARTH STAGEに出演`, "12-30 -/17:35"},
+		{"tweet date", `2026.08.19
+TOUR
+台北公演
+Tweet
+シェア
+✦ 日時：2026年12月19日（土）
+✦ 会場：台北流行音楽センター`, "12-19 -/-"},
+		{"same venue repeated evening", `2026年8月1日(土) 神奈川 パシフィコ横浜 開場11:30 開演13:00
+2026年8月1日(土) 神奈川 パシフィコ横浜 開場16:30 開演18:00
+2026年8月1日(土) 神奈川 パシフィコ横浜 開場16:30 開演18:00`, "08-01 11:30/13:00,08-01 16:30/18:00"},
+		{"invalid day and trade deadline", `2026年2月30日(月) 東京 東京ドーム
+7/9(木)12:00まで`, ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			r := Parse(Input{Title: "LIVE TOUR", ArtistHints: []string{"緑黄色社会"}, Text: tt.body, Schedule: true, Published: published})
+			var got []string
+			for _, e := range r.Events {
+				if strings.HasPrefix(e.Venue, ",") || e.Venue == "" {
+					t.Errorf("bad venue: %+v", e)
+				}
+				got = append(got, e.Date.String()[5:]+" "+clock(e.OpenAt)+"/"+clock(e.StartAt))
+			}
+			if strings.Join(got, ",") != tt.want {
+				t.Errorf("got %v, want %s", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestApplicationsAndMerchandise(t *testing.T) {
+	r := Parse(Input{Published: published, Title: "なとり ARENA TOUR 2027", Text: `◆オフィシャル2次先行(抽選)
+【受付期間】2026年12月23日(水)12:00~2027年1月11日(月・祝)23:59
+【当落/入金期間】2027年1月16日(土)12:00~2027年1月19日(火)21:00
+お申込みはこちら ⇒ https://eplus.jp/natori27/`})
+	if len(r.Rounds) != 1 || moment(r.Rounds[0].ClosesAt) != "2027-01-11 23:59" || moment(r.Rounds[0].ResultAt) != "2027-01-16 12:00" || r.Rounds[0].URL != "https://eplus.jp/natori27/" {
+		t.Fatalf("rounds: %+v", r.Rounds)
+	}
+	r = Parse(Input{Schedule: true, Published: published, Title: "ZUTOMAYO Hall Tour", Text: `2026年10月10日(土) 奈良 平城京 開場16:00 開演17:00
+【一般発売】
+受付期間 9/26(土)10:00～
+抽選販売限定100点
+抽選販売
+受付期間：10月2日(金)12:00～10月6日(火)23:59
+インフォメーション
+2026.12.26new
+全公演チケット完売のお知らせ`})
+	if len(r.Events) != 1 || len(r.Rounds) != 1 || moment(r.Rounds[0].OpensAt) != "2026-09-26 10:00" || r.Rounds[0].ClosesAt != nil {
+		t.Fatalf("merch or news leaked: %+v", r)
+	}
+}
+
+func TestExplicitSalesYearIsNotShiftedToAnOldShow(t *testing.T) {
+	r := Parse(Input{Schedule: true, Title: "TOUR 2025", Published: published, Text: `2025年1月9日(木) 東京 東京ドーム
+【一般発売】
+受付期間 2027年1月10日(日)10:00～`})
+	if len(r.Rounds) != 1 || moment(r.Rounds[0].OpensAt) != "2027-01-10 10:00" {
+		t.Fatal(r.Rounds)
+	}
+}
+
+func TestTourStopApplicationsAndDeadlineOnly(t *testing.T) {
+	r := Parse(Input{Schedule: true, Title: "Prema World Tour", Published: published, Text: `＜TOKYO DOME＞
+2027/4/14,15(Wed,Thu)
+開場/開演
+17:00 / 19:00
+チケット申し込み
+チケット最速先行(抽選) ※日本公演のみ
+12/21(月) 12:00 〜 2027/1/11(月) 23:59 まで`})
+	if len(r.Rounds) != 1 || len(r.Rounds[0].ShowDates) != 2 {
+		t.Fatalf("%+v", r.Rounds)
+	}
+	r = Parse(Input{Title: "「JAPAN JAM 2027」出演決定!", Published: published, Text: "〇チケット第1次抽選先行受付:~12/21(月)16:00まで先行詳細:https://japanjam.jp/"})
+	if len(r.Rounds) != 1 || r.Rounds[0].OpensAt != nil || moment(r.Rounds[0].ClosesAt) != "2026-12-21 16:00" {
+		t.Fatalf("%+v", r.Rounds)
 	}
 }

@@ -1,15 +1,16 @@
 package views
 
 import (
+	"context"
 	"fmt"
 	"log"
 	"sort"
 	"strings"
 	"time"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/theme"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/internal/theme"
+	"livedoki/locales"
 )
 
 // Reminder is one system notification: a ticket deadline about to pass.
@@ -21,29 +22,47 @@ type Reminder struct {
 	EntryID  string // the calendar entry a click opens
 }
 
-// How far ahead deadlines are announced, and how many at a time.
-const (
-	reminderDays = 3
-	reminderMax  = 3
-)
+const reminderMax = 3
+
+func (a *App) setReminderDays(days int) {
+	if days == a.reminderDays {
+		return
+	}
+	a.reminderDays = days
+	if a.opt.SetReminderDays != nil {
+		if err := a.opt.SetReminderDays(days); err != nil {
+			log.Printf("prefs.json: %v", err)
+		}
+	}
+	if a.cancelReminders != nil {
+		// Finish recording any notification already sent before rechecking.
+		a.cancelReminders()
+		return
+	}
+	a.notifyDeadlines()
+}
 
 // notifyDeadlines shows a system notification for the lottery deadlines
 // of the next few days that were not announced yet. It runs on the UI
 // thread, and shows them on a background goroutine: asking for the
 // notification permission blocks.
 func (a *App) notifyDeadlines() {
-	if a.opt.Notify == nil || a.notifyBusy || a.notifyOff {
+	if a.opt.Notify == nil || a.cancelReminders != nil || a.notifyOff {
 		return
 	}
 	notes := a.deadlineReminders(a.opt.Now())
 	if len(notes) == 0 {
 		return
 	}
-	a.notifyBusy = true
+	ctx, cancel := context.WithCancel(context.Background())
+	a.cancelReminders = cancel
 	a.opt.Go(func() {
 		shown := make([]Reminder, 0, len(notes))
 		var failure error
 		for _, n := range notes {
+			if ctx.Err() != nil {
+				break
+			}
 			if err := a.opt.Notify(n); err != nil {
 				failure = err
 				break
@@ -51,7 +70,11 @@ func (a *App) notifyDeadlines() {
 			shown = append(shown, n)
 		}
 		a.opt.Post(func() {
-			a.notifyBusy = false
+			a.cancelReminders = nil
+			if ctx.Err() != nil {
+				defer a.notifyDeadlines()
+			}
+			cancel()
 			if failure != nil {
 				// Denied, or no packaged app: do not ask again this run.
 				log.Printf("notification: %v", failure)
@@ -83,8 +106,11 @@ func (a *App) notifyDeadlines() {
 // deadlineReminders lists the deadlines of the next days that have not
 // been announced, nearest first.
 func (a *App) deadlineReminders(now time.Time) []Reminder {
+	if a.reminderDays <= 0 {
+		return nil
+	}
 	today := domain.DateOf(now, theme.DisplayZone)
-	end := today.AddDays(reminderDays)
+	end := today.AddDays(a.reminderDays)
 	snap := a.opt.Catalog.Snapshot()
 	type due struct {
 		at time.Time
@@ -117,7 +143,7 @@ func (a *App) deadlineReminders(now time.Time) []Reminder {
 			ID:       id,
 			Title:    locales.ReminderTitle(),
 			Subtitle: e.Title,
-			Body:     label + " · " + countdown(&domain.Moment{Date: e.Date, Clock: e.At}, now),
+			Body:     label + "  " + countdown(&domain.Moment{Date: e.Date, Clock: e.At}, now),
 			EntryID:  e.ID,
 		}})
 	}
@@ -151,5 +177,6 @@ func (a *App) OpenEntry(id string) {
 	if id == "" {
 		return
 	}
+	a.FinishLaunch()
 	a.showEntry(id)
 }

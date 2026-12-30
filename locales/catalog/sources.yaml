@@ -1,0 +1,606 @@
+# Sources stage UI, add-source form, crawl rules, and sync logs.
+
+sources_add:
+  zh-Hans: "新增数据源"
+  ja: "データソースを追加"
+  en: "Add source"
+
+sources_other:
+  zh-Hans: "其他来源"
+  ja: "その他のデータソース"
+  en: "Other sources"
+
+sources_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 个数据源}}"
+  ja: "{n, plural, other {#件のデータソース}}"
+  en: "{n, plural, one {# source} other {# sources}}"
+
+sources_enable:
+  args:
+    name: String
+  zh-Hans: "启用 {name}"
+  ja: "{name} を有効化"
+  en: "Enable {name}"
+
+sources_last_sync:
+  args:
+    time: String
+  zh-Hans: "上次同步 {time}"
+  ja: "前回の同期 {time}"
+  en: "Last sync {time}"
+
+sources_new_items:
+  args:
+    n: int
+  zh-Hans: "新增 {n, plural, other {# 条}}"
+  ja: "新規 {n, plural, other {#件}}"
+  en: "{n, plural, one {# new} other {# new}}"
+
+sources_updated_items:
+  args:
+    n: int
+  zh-Hans: "更新 {n, plural, other {# 条}}"
+  ja: "更新 {n, plural, other {#件}}"
+  en: "{n, plural, one {# updated} other {# updated}}"
+
+sources_manual:
+  zh-Hans: "仅手动同步"
+  ja: "手動のみ"
+  en: "Manual only"
+
+sources_every_auto:
+  args:
+    interval: String
+  zh-Hans: "每 {interval}自动同步"
+  ja: "{interval}ごとに自動同期"
+  en: "Sync every {interval}"
+
+sources_more_warnings:
+  args:
+    n: int
+  zh-Hans: "另有 {n, plural, other {# 条提示}}"
+  ja: "ほか{n, plural, other {#件のヒント}}"
+  en: "{n, plural, one {# more notice} other {# more notices}}"
+
+sources_sync:
+  args:
+    name: String
+  zh-Hans: "同步 {name}"
+  ja: "{name} を同期"
+  en: "Sync {name}"
+
+sources_delete:
+  args:
+    name: String
+  zh-Hans: "删除 {name}"
+  ja: "{name} を削除"
+  en: "Delete {name}"
+
+sources_delete_title:
+  args:
+    name: String
+  zh-Hans: "删除数据源「{name}」？"
+  ja: "データソース「{name}」を削除しますか？"
+  en: "Delete source “{name}”?"
+
+sources_delete_body:
+  zh-Hans: "将从配置文件中移除该数据源，并清除它抓取的公告。此操作无法撤销。"
+  ja: "設定ファイルからこのデータソースを削除し、取得した発表も消去します。この操作は元に戻せません。"
+  en: "The source will be removed from the config file and its announcements deleted. This cannot be undone."
+
+sources_deleted:
+  args:
+    name: String
+  zh-Hans: "已删除「{name}」"
+  ja: "「{name}」を削除しました"
+  en: "Deleted “{name}”"
+
+sources_deleted_volatile:
+  args:
+    name: String
+  zh-Hans: "已删除「{name}」（仅本次运行有效）"
+  ja: "「{name}」を削除しました（今回の実行のみ有効）"
+  en: "Deleted “{name}” (this run only)"
+
+sources_deleted_error:
+  args:
+    name: String
+    err: String
+  zh-Hans: "已删除「{name}」，但写入配置失败：{err}"
+  ja: "「{name}」を削除しましたが、設定の書き込みに失敗しました：{err}"
+  en: "Deleted “{name}”, but writing the config failed: {err}"
+
+sources_log_empty:
+  zh-Hans: "还没有同步记录"
+  ja: "同期履歴はまだありません"
+  en: "No sync history yet"
+
+sources_log_failed:
+  args:
+    err: String
+  zh-Hans: "失败：{err}"
+  ja: "失敗：{err}"
+  en: "Failed: {err}"
+
+sources_log_ok:
+  args:
+    fetched: int
+    new: int
+    updated: int
+    sec: String
+  zh-Hans: "成功  读取 {fetched}  新增 {new}  更新 {updated}  用时 {sec}s"
+  ja: "成功  取得 {fetched}  新規 {new}  更新 {updated}  {sec}秒"
+  en: "Synced  {fetched} fetched  {new} new  {updated} updated  {sec}s"
+
+sources_log_unchanged:
+  zh-Hans: "成功  无变化（304）"
+  ja: "成功  変更なし（304）"
+  en: "Unchanged (304)"
+
+sources_kind_demo:
+  zh-Hans: "演示"
+  ja: "デモ"
+  en: "Demo"
+
+sources_kind_website:
+  zh-Hans: "官网页面"
+  ja: "公式サイト"
+  en: "Website"
+
+sources_kind_api:
+  zh-Hans: "官网数据接口（JSON）"
+  ja: "公式API（JSON）"
+  en: "Official API (JSON)"
+
+sources_layer_live:
+  zh-Hans: "日程层"
+  ja: "スケジュール"
+  en: "Schedule"
+
+sources_layer_news:
+  zh-Hans: "公告/票务层"
+  ja: "お知らせ/チケット"
+  en: "News / tickets"
+
+sources_interval_manual:
+  zh-Hans: "手动"
+  ja: "手動"
+  en: "Manual"
+
+sources_interval_every:
+  args:
+    interval: String
+  zh-Hans: "每 {interval}"
+  ja: "{interval}ごと"
+  en: "Every {interval}"
+
+sources_interval_hours:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 小时}}"
+  ja: "{n, plural, other {#時間}}"
+  en: "{n, plural, one {# hour} other {# hours}}"
+
+sources_interval_minutes:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 分钟}}"
+  ja: "{n, plural, other {#分}}"
+  en: "{n, plural, one {# minute} other {# minutes}}"
+
+sources_state_off:
+  zh-Hans: "已关闭"
+  ja: "停止中"
+  en: "Disabled"
+
+sources_state_failed_retry:
+  zh-Hans: "失败  稍后重试"
+  ja: "失敗  後で再試行します"
+  en: "Failed  Will retry later"
+
+sources_state_failed:
+  zh-Hans: "失败"
+  ja: "失敗"
+  en: "Failed"
+
+sources_state_ok_unchanged:
+  zh-Hans: "成功  无变化"
+  ja: "成功  変更なし"
+  en: "No changes"
+
+sources_state_ok:
+  zh-Hans: "成功"
+  ja: "成功"
+  en: "OK"
+
+sources_state_check:
+  zh-Hans: "需检查"
+  ja: "要確認"
+  en: "Check source"
+
+sources_state_filtered:
+  zh-Hans: "暂无相关公告"
+  ja: "対象記事なし"
+  en: "No matching posts"
+
+sources_state_empty:
+  zh-Hans: "暂无公告"
+  ja: "記事なし"
+  en: "No posts"
+
+sources_checked:
+  args:
+    n: int
+  zh-Hans: "已检查 {n, plural, other {# 条}}"
+  ja: "{n, plural, other {# 件確認}}"
+  en: "{n, plural, one {# checked} other {# checked}}"
+
+sources_state_waiting:
+  zh-Hans: "等待同步"
+  ja: "同期待ち"
+  en: "Waiting to sync"
+
+sources_default_config:
+  zh-Hans: "内置默认配置"
+  ja: "標準設定"
+  en: "Built-in defaults"
+
+sources_config_error:
+  args:
+    err: String
+  zh-Hans: "读取 sources.yaml 失败，正在使用内置默认配置：{err}"
+  ja: "sources.yaml を読み込めなかったため、標準設定を使用しています：{err}"
+  en: "Couldn’t read sources.yaml. Using built-in defaults. {err}"
+
+sources_stage_all_artists:
+  zh-Hans: "全部艺人"
+  ja: "全アーティスト"
+  en: "All artists"
+
+sources_stage_artists_tab:
+  zh-Hans: "艺人总览"
+  ja: "アーティスト"
+  en: "Artists"
+
+sources_stage_all_sources_tab:
+  zh-Hans: "全部数据源"
+  ja: "すべて"
+  en: "All sources"
+
+sources_stage_issues_tab:
+  zh-Hans: "异常"
+  ja: "要確認"
+  en: "Issues"
+
+sources_stage_logs_tab:
+  zh-Hans: "同步记录"
+  ja: "同期履歴"
+  en: "Sync log"
+
+sources_stage_overview_tab:
+  zh-Hans: "概览"
+  ja: "概要"
+  en: "Overview"
+
+sources_stage_shows_tab:
+  zh-Hans: "行程"
+  ja: "日程"
+  en: "Schedule"
+
+sources_stage_sources_tab:
+  zh-Hans: "数据源"
+  ja: "ソース"
+  en: "Sources"
+
+sources_stage_prev_artist:
+  zh-Hans: "上一位艺人"
+  ja: "前のアーティスト"
+  en: "Previous artist"
+
+sources_stage_next_artist:
+  zh-Hans: "下一位艺人"
+  ja: "次のアーティスト"
+  en: "Next artist"
+
+sources_stage_back_artists:
+  zh-Hans: "返回全部艺人"
+  ja: "全アーティストへ"
+  en: "Back to artists"
+
+sources_stage_syncing:
+  zh-Hans: "同步中"
+  ja: "同期中"
+  en: "Syncing"
+
+sources_stage_retry:
+  zh-Hans: "重试"
+  ja: "再試行"
+  en: "Retry"
+
+sources_stage_upcoming_count:
+  zh-Hans: "待演场次"
+  ja: "今後の公演"
+  en: "Upcoming"
+
+sources_stage_total_shows:
+  zh-Hans: "收录场次"
+  ja: "収録公演"
+  en: "Shows"
+
+sources_stage_anns_count:
+  zh-Hans: "已收录公告"
+  ja: "お知らせ"
+  en: "Posts"
+
+sources_stage_next_ticket:
+  zh-Hans: "近期票务"
+  ja: "次のチケット受付"
+  en: "Next ticket date"
+
+sources_stage_next_show:
+  zh-Hans: "下一场演出"
+  ja: "次回公演"
+  en: "Next show"
+
+sources_stage_upcoming_shows:
+  zh-Hans: "近期演出"
+  ja: "今後の日程"
+  en: "Upcoming"
+
+sources_stage_recent_shows:
+  zh-Hans: "近期回顾"
+  ja: "最近の公演"
+  en: "Recent"
+
+sources_stage_official_sources:
+  zh-Hans: "官方数据源"
+  ja: "公式ソース"
+  en: "Official sources"
+
+sources_stage_view_all_shows:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {查看全部 # 场}}"
+  ja: "{n, plural, other {全#公演を見る}}"
+  en: "{n, plural, one {View # show} other {View all # shows}}"
+
+sources_stage_manage_sources:
+  zh-Hans: "管理抓取配置"
+  ja: "データソースを管理"
+  en: "Manage sources"
+
+sources_stage_tickets_heading:
+  zh-Hans: "抽选与票务"
+  ja: "チケット受付"
+  en: "Tickets"
+
+sources_stage_rounds_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 轮}}"
+  ja: "{n, plural, other {# 件}}"
+  en: "{n, plural, one {# round} other {# rounds}}"
+
+sources_stage_no_shows:
+  zh-Hans: "暂无日程"
+  ja: "日程はありません"
+  en: "No shows yet"
+
+sources_stage_add_for:
+  args:
+    name: String
+  zh-Hans: "为 {name} 新增数据源"
+  ja: "{name} のソースを追加"
+  en: "Add source for {name}"
+
+sources_stage_rules:
+  zh-Hans: "抓取规则"
+  ja: "取得ルール"
+  en: "Rules"
+
+sources_stage_rules_default:
+  zh-Hans: "默认规则"
+  ja: "標準ルール"
+  en: "Default rules"
+
+sources_stage_rules_api:
+  zh-Hans: "JSON 接口"
+  ja: "JSON API"
+  en: "JSON API"
+
+sources_stage_rules_demo:
+  zh-Hans: "本地演示"
+  ja: "ローカルデモ"
+  en: "Local demo"
+
+sources_stage_rules_inline:
+  zh-Hans: "内联列表"
+  ja: "一覧分割"
+  en: "Inline list"
+
+sources_stage_rules_feature:
+  zh-Hans: "列表 + 特设页"
+  ja: "一覧・特設ページ"
+  en: "List + feature page"
+
+sources_stage_rules_follow:
+  zh-Hans: "列表 → 详情页"
+  ja: "一覧 → 詳細"
+  en: "List → details"
+
+sources_stage_rules_single:
+  zh-Hans: "直读单页"
+  ja: "単一ページ"
+  en: "Single page"
+
+sources_stage_search_placeholder:
+  zh-Hans: "搜索艺人或数据源"
+  ja: "アーティスト・ソースを検索"
+  en: "Search artists or sources"
+
+sources_stage_clear_search:
+  zh-Hans: "清空搜索"
+  ja: "検索をクリア"
+  en: "Clear search"
+
+sources_stage_roster_title:
+  zh-Hans: "即将开演"
+  ja: "開催予定"
+  en: "Upcoming"
+
+sources_stage_no_matches:
+  zh-Hans: "没有匹配结果"
+  ja: "一致する項目がありません"
+  en: "No matches"
+
+sources_stage_no_issues:
+  zh-Hans: "所有数据源运行正常"
+  ja: "すべてのデータソースが正常です"
+  en: "All sources are working"
+
+sources_stage_failed_short:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 个失败}}"
+  ja: "{n, plural, other {#件失敗}}"
+  en: "{n, plural, one {# failed} other {# failed}}"
+
+sources_stage_check_short:
+  zh-Hans: "需检查"
+  ja: "要確認"
+  en: "Check"
+
+sources_stage_anns_short:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 条公告}}"
+  ja: "{n, plural, other {# 件のお知らせ}}"
+  en: "{n, plural, one {# post} other {# posts}}"
+
+sources_stage_copy_url:
+  zh-Hans: "复制地址"
+  ja: "URLをコピー"
+  en: "Copy URL"
+
+sources_stage_upcoming_short:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 场待演}}"
+  ja: "{n, plural, other {#公演予定}}"
+  en: "{n, plural, one {# upcoming show} other {# upcoming shows}}"
+
+sources_stage_view_carousel:
+  zh-Hans: "轮播"
+  ja: "カルーセル"
+  en: "Carousel"
+
+sources_stage_view_grid:
+  zh-Hans: "网格"
+  ja: "グリッド"
+  en: "Grid"
+
+sources_stage_open_artist:
+  zh-Hans: "进入主页"
+  ja: "ページを開く"
+  en: "Open page"
+
+source_form_note:
+  zh-Hans: "仅支持允许公开访问的官网或 RSS，配置保存在 `sources.yaml`。"
+  ja: "公開情報の取得が許可された公式サイトまたは RSS のみ追加できます。設定は `sources.yaml` に保存されます。"
+  en: "Add only public official sites or RSS feeds that allow access. Sources are saved in `sources.yaml`."
+
+source_form_add:
+  zh-Hans: "添加"
+  ja: "追加"
+  en: "Add"
+
+source_form_after:
+  zh-Hans: "添加后立即同步一次。"
+  ja: "追加後すぐに同期します。"
+  en: "Syncs immediately after adding."
+
+source_err_name:
+  zh-Hans: "请填写名称"
+  ja: "名前を入力してください"
+  en: "Enter a name"
+
+source_err_url:
+  zh-Hans: "请输入以 https:// 或 http:// 开头的公开网址"
+  ja: "https:// または http:// で始まる公開ページの URL を入力してください"
+  en: "Enter a public URL starting with https:// or http://"
+
+source_added:
+  args:
+    name: String
+  zh-Hans: "已添加「{name}」，正在同步"
+  ja: "「{name}」を追加しました。同期中です"
+  en: "Added “{name}”. Syncing…"
+
+source_added_volatile:
+  args:
+    name: String
+  zh-Hans: "已添加「{name}」（仅本次运行有效）"
+  ja: "「{name}」を追加しました（今回の実行のみ有効）"
+  en: "Added “{name}” (this run only)"
+
+source_added_error:
+  args:
+    name: String
+    err: String
+  zh-Hans: "已添加「{name}」，但写入配置失败：{err}"
+  ja: "「{name}」を追加しましたが、設定の書き込みに失敗しました：{err}"
+  en: "Added “{name}”, but writing the config failed: {err}"
+
+source_kind_website_option:
+  zh-Hans: "官网"
+  ja: "公式サイト"
+  en: "Website"
+
+source_kind_rss_option:
+  zh-Hans: "RSS"
+  ja: "RSS"
+  en: "RSS"
+
+source_layer_live_option:
+  zh-Hans: "日程"
+  ja: "スケジュール"
+  en: "Schedule"
+
+source_layer_news_option:
+  zh-Hans: "公告"
+  ja: "お知らせ"
+  en: "News"
+
+source_parse_lost:
+  args:
+    title: String
+  zh-Hans: "「{title}」更新后未能解析出演出或票务，已保留上次数据，请核对原文"
+  ja: "「{title}」の更新後に公演やチケット情報を読み取れません。前回のデータを保持しています。公式情報をご確認ください"
+  en: "No shows or ticket rounds could be read after “{title}” changed. Previous data retained. Check the original post."
+
+source_form_help_website:
+  zh-Hans: "填写 LIVE、SCHEDULE 或 NEWS 列表页，请勿添加机器翻译或需要登录的页面"
+  ja: "LIVE、SCHEDULE、NEWS の一覧ページを指定してください。機械翻訳されたページやログインが必要なページは使えません。"
+  en: "Use a LIVE, SCHEDULE or NEWS page. Avoid machine translations and pages that require sign-in."
+
+source_form_help_rss:
+  zh-Hans: "填写 RSS 或 Atom 订阅地址"
+  ja: "RSS または Atom フィードの URL"
+  en: "RSS or Atom feed URL"
+
+source_layer_live_hint:
+  zh-Hans: "演出和票务日程会显示在日历上"
+  ja: "公演とチケットの日程をカレンダーに表示"
+  en: "Show concerts and ticket dates on the calendar"
+
+source_layer_news_hint:
+  zh-Hans: "新闻和票务公告"
+  ja: "ニュースやチケットのお知らせ"
+  en: "News and ticket announcements"
+
+sources_kind_rss:
+  zh-Hans: "RSS / Atom"
+  ja: "RSS / Atom"
+  en: "RSS / Atom"

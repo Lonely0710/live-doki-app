@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
 )
 
 func TestRestoreKeepsHiddenSourcesAndRevisions(t *testing.T) {

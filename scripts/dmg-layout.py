@@ -3,7 +3,7 @@
 
 `mygo build` writes a .dmg whose window shows the app next to a link to
 /Applications, over a plain white background (see cmd/mygo/dsstore.go in
-MyGo). This script replaces that background with assets/dmg/background.png
+MyGo). This script replaces that background with packaging/darwin/background.png
 (the same paper, grain and type as assets/readme/hero.svg) and rewrites the
 window's .DS_Store so the icons sit on the empty zones of the artwork.
 
@@ -33,15 +33,17 @@ import tempfile
 import time
 
 # Artwork zones, in points from the top-left corner of the window content,
-# matching assets/dmg/background.svg (680x420).
-DEFAULT_WINDOW = (680, 420)
+# matching packaging/darwin/background.svg.
 DEFAULT_ICON_SIZE = 128
 DEFAULT_APP = (185, 200)
 DEFAULT_APPLICATIONS = (495, 200)
-DEFAULT_APP_NAME = "Live Calendar.app"
+DEFAULT_APP_NAME = "LiveDoki.app"
 
-# Finder places the window this far from the bottom-left corner of the screen.
-WINDOW_POSITION = (200, 400)
+# Finder saves the outer frame in bwsp. The title and tab bars take 68 pt,
+# and the path and status bars can take another 56 pt, even with the flags
+# below turned off. Keep the artwork and both icon centers in content points.
+FINDER_BARS_HEIGHT = 68 + 56
+WINDOW_POSITION = (200, 280)  # Distance from the bottom-left of the screen.
 
 BACKGROUND_DIR = ".background"
 BACKGROUND_FILE = "bg.tiff"
@@ -317,7 +319,7 @@ def style(dmg, background, background_2x, app_name, window, icon_size, app_pos, 
 
 def main(argv):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    assets = os.path.join(root, "assets", "dmg")
+    assets = os.path.join(root, "packaging", "darwin")
 
     parser = argparse.ArgumentParser(description="Set the Finder background of the app's .dmg.")
     parser.add_argument("dmg", help="disk image to restyle, in place")
@@ -350,12 +352,13 @@ def main(argv):
                 "%s is %dx%d, not twice %dx%d"
                 % (args.background_2x, two[0], two[1], width, height)
             )
+        window = (width, height + FINDER_BARS_HEIGHT)
         style(
             args.dmg,
             args.background,
             args.background_2x,
             args.app_name,
-            (width, height),
+            window,
             args.icon_size,
             point(args.app, "--app"),
             point(args.applications, "--applications"),
@@ -363,8 +366,8 @@ def main(argv):
     except LayoutError as err:
         print("dmg-layout: %s" % err, file=sys.stderr)
         return 1
-    print("dmg-layout: %s now opens on %s (%dx%d)" % (
-        os.path.basename(args.dmg), os.path.basename(args.background), width, height))
+    print("dmg-layout: %s opens in a %dx%d window with %dx%d artwork" % (
+        os.path.basename(args.dmg), *window, width, height))
     return 0
 
 

@@ -1,15 +1,28 @@
 {
-  "name": "Live Calendar",
+  "name": "LiveDoki",
   "identifier": "com.lonely.jpoplivecalendar",
-  "version": "1.2.1",
+  "version": "2.0.0",
+  "macos": {
+    "minimumSystemVersion": "13.0"
+  },
   "out": "build",
+  "resourcesExclude": [
+    "appicons",
+    "brands",
+    "icon.png",
+    "icon.svg",
+    "tray.png",
+    "tray-win.png",
+    "PPEditorialNew-Ultrabold.otf",
+    "**/.DS_Store"
+  ],
   "i18n": {
     "dir": "locales",
     "source": "zh-Hans"
   },
   "updates": {
-    "publicKey": "11HumB0JWFT8fie12gBdhRvxgE504SmLCzrxF0idHnc=",
-    "github": "Lonely0710/jpop-live-calendar",
+    "publicKey": "BMmsZDdKuYA/6qEGB698YszQQPsmpX5k71UJKv2ygeA=",
+    "github": "Lonely0710/live-doki-app",
     "changelog": "CHANGELOG.md"
   }
 }

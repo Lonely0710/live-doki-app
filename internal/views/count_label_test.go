@@ -7,10 +7,10 @@ import (
 	"github.com/egoist/mygo/i18n"
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/locales"
+	"livedoki/config"
+	"livedoki/internal/catalog"
+	"livedoki/internal/domain"
+	"livedoki/locales"
 )
 
 // TestCountLabelsStayOnOneLine checks the figure a row puts on its right
@@ -23,13 +23,13 @@ func TestCountLabelsStayOnOneLine(t *testing.T) {
 		i18n.SetLocaleFunc(func() string { return tag })
 		app := New(Options{Config: config.Default(), Catalog: demoCatalog(t, now), Now: func() time.Time { return now }})
 		s := catalog.ArtistSummary{Artist: domain.Artist{ID: "a-long", Name: "Neon Orchard"}}
-		// The popover's real width, its rows, and a name long enough to
+		// The floating drawer's real width, its rows, and a name long enough to
 		// leave the count almost no room.
 		tt := ui.NewTester(func(c *ui.Context) {
-			ui.Column(c).Width(340).Padding(6).Gap(1).Children(func() {
-				app.tourChoice(c, s, "", locales.ArtistAllTours(), 43)
-				app.tourChoice(c, s, "k1", "ZUTOMAYO Hall Tour 2027 「アビが鳴く」", 36)
-				app.tourChoice(c, s, "k2", "ROCK IN JAPAN FESTIVAL 2026", 1)
+			ui.Column(c).Width(292).Padding(6).Gap(3).Children(func() {
+				app.tourDrawerRow(c, s, "", locales.ArtistAllTours(), 43, 3, false, true)
+				app.tourDrawerRow(c, s, "k1", "ZUTOMAYO Hall Tour 2027 「アビが鳴く」", 36, 2, false, false)
+				app.tourDrawerRow(c, s, "k2", "ROCK IN JAPAN FESTIVAL 2026", 1, 0, false, false)
 			})
 		}, 400, 300)
 		tt.SetLocale(tag)

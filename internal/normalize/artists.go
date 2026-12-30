@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 // Artists unifies artist names: configured aliases first, then every

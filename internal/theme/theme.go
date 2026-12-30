@@ -1,4 +1,4 @@
-// Package theme is the Spotlight design system of Live Calendar: the color
+// Package theme is the Spotlight design system of LiveDoki: the color
 // tokens of the color spec, the MyGo theme built from them, and the layout
 // metrics of the macOS window.
 package theme
@@ -10,41 +10,62 @@ import (
 	"github.com/egoist/mygo/plugins/glass"
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/internal/domain"
+	"livedoki/internal/domain"
 )
 
 // Brand colors (Spotlight color spec).
 var (
-	PaperIvory    = ui.Hex("#F7F3EA") // 主背景
+	PaperIvory    = ui.Hex("#F4EFE6") // 主背景（暖纸底）
 	InkCharcoal   = ui.Hex("#2E2A28") // 主文字、线条、默认图标
 	LiveCoral     = ui.Hex("#E85A3A") // 选中、Live 标记、关键操作（控制在 3–5%）
 	WarmSpotlight = ui.Hex("#FFD9A8") // 柔和高亮
 	MistGray      = ui.Hex("#D8D1C7") // 分隔线、网格
 	SoftAsh       = ui.Hex("#C7C0B6") // 次要、未激活
-	CloudWhite    = ui.Hex("#FFFDF8") // 卡片、面板
+	CloudWhite    = ui.Hex("#FFFEFB") // 主板、浮白卡
 )
 
-// Status colors.
+// Solid button fills are deepened for legibility. Icons, markers and
+// highlights retain the original Spotlight pigments.
 var (
-	StatusSuccess = ui.Hex("#22B05E")
-	StatusInfo    = ui.Hex("#3D86F5")
-	StatusWarning = ui.Hex("#FF9A1F")
-	StatusError   = ui.Hex("#EF4444")
+	SurfaceMuted       = ui.Hex("#EFEAE1") // 四阶弱区
+	AccentTint         = WarmSpotlight
+	Action             = ui.Hex("#BB4025")
+	CoralText          = LiveCoral.Mix(InkCharcoal, 0.36)
+	Destructive        = ui.Hex("#C82828") // 独立冷正红危险色（与暖珊瑚区分）
+	DestructiveHover   = ui.Hex("#B21E1E")
+	DestructivePressed = ui.Hex("#991818")
+	DestructiveTint    = Destructive.Alpha(0.11)
+	DestructiveText    = ui.Hex("#B01E1E")
+	TextSecondary      = InkCharcoal.Mix(SoftAsh, 0.40)
+	TextDisabled       = InkCharcoal.Mix(SoftAsh, 0.65)
+	Hover              = WarmSpotlight.Alpha(0.26).Over(CloudWhite)
+	Pressed            = WarmSpotlight.Alpha(0.45).Over(CloudWhite)
+	SelectedBg         = WarmSpotlight.Alpha(0.55).Over(CloudWhite)
+	OutsideMonth       = CloudWhite        // matches Apple Calendar: adjacent months stay on column fill, differentiated by muted numerals
+	WeekendCell        = ui.Hex("#F6F5F3") // subtle neutral wash for Sat/Sun columns, matching Apple Calendar light mode
+	StatusSuccess      = ui.Hex("#22B05E")
+	StatusInfo         = ui.Hex("#3D86F5")
+	StatusWarning      = ui.Hex("#FF9A1F")
+	StatusError        = ui.Hex("#EF4444")
+	DisabledOpacity    = float32(0.45)
 )
 
-// Derived colors. Soft Ash is too light for body text on Paper Ivory, so
-// secondary text mixes it into Ink Charcoal to stay readable (≈ 4.5:1).
-var (
-	TextSecondary = InkCharcoal.Mix(SoftAsh, 0.45)
-	TextDisabled  = SoftAsh
-	CoralText     = LiveCoral.Mix(InkCharcoal, 0.3) // 主色加深，用于暖底上的文字（≥ 4.5:1）
-	SidebarBg     = PaperIvory.Mix(MistGray, 0.22)
-	Hover         = WarmSpotlight.Alpha(0.32).Over(CloudWhite)
-	Pressed       = PaperIvory.Mix(MistGray, 0.7)
-	// SelectedBg is the warm wash of a chosen row and of a chosen app icon:
-	// a tint, not a fill, so the glass of a pane keeps showing through it.
-	SelectedBg   = WarmSpotlight.Alpha(0.55)
-	OutsideMonth = ui.Hex("#F6F5F2") // a day of another month: a neutral veil
+// 5-tier mathematical nesting radii.
+const (
+	RadiusXS   = 4   // 标签、翻页牌、键帽
+	RadiusSM   = 8   // 输入框、列表行、演出卡
+	RadiusMD   = 12  // 卡片、分区容器
+	RadiusLG   = 16  // 主板、侧栏、并排详情
+	RadiusXL   = 20  // 临时浮层、对话框
+	RadiusFull = 999 // 胶囊按钮、徽标、滑块、图标圆
+)
+
+// 4-step icon scale inside pages.
+const (
+	IconXS = 12
+	IconSM = 14
+	IconMD = 16
+	IconLG = 18
 )
 
 // Layout metrics in DIPs.
@@ -57,16 +78,13 @@ const (
 	TrafficLightX  = 20 // the close button's corner: centered in the band
 	TrafficLightY  = 19 // (52 - 14) / 2, 14 being the buttons' height
 
-	SidebarWidth   = 220
-	InspectorWidth = 300
+	SidebarWidth   = 192
+	InspectorWidth = 320
 	ContentPadding = 20
-	Radius         = 8
-	CardRadius     = 12
-	IconSize       = 18 // toolbar / sidebar; the library is drawn on 24×24
+	Radius         = RadiusSM
+	CardRadius     = RadiusMD
+	IconSize       = IconLG
 	ToolButton     = 30
-	TitleSize      = 18
-	BodySize       = 13
-	CaptionSize    = 11.5
 	HourHeight     = 44 // week / day views
 	TimeGutter     = 76
 )
@@ -82,7 +100,7 @@ var DisplayZone = domain.Tokyo
 func Spotlight() *ui.Theme {
 	t := *ui.LightTheme()
 	t.Dark = false
-	t.Background = PaperIvory
+	t.Background = SurfaceMuted
 	t.Surface = CloudWhite
 	// MyGo's own hover, as the sidebar's items: the same light wash of ink
 	// the glass controls use, so a row of the sidebar does not darken more
@@ -92,14 +110,14 @@ func Spotlight() *ui.Theme {
 	t.Border = MistGray
 	t.Text = InkCharcoal
 	t.TextMuted = TextSecondary
-	t.Accent = LiveCoral
-	t.AccentHover = LiveCoral.Mix(InkCharcoal, 0.08)
-	t.AccentPressed = LiveCoral.Mix(InkCharcoal, 0.16)
+	t.Accent = Action
+	t.AccentHover = Action.Mix(InkCharcoal, 0.08)
+	t.AccentPressed = Action.Mix(InkCharcoal, 0.16)
 	t.AccentText = CloudWhite
-	t.Danger = StatusError
+	t.Danger = Destructive
 	t.Warning = StatusWarning
 	t.Success = StatusSuccess
-	t.Selection = WarmSpotlight
+	t.Selection = AccentTint
 	t.Focus = LiveCoral.Alpha(0.6)
 	t.Inverse = InkCharcoal
 	t.InverseText = CloudWhite
@@ -110,7 +128,8 @@ func Spotlight() *ui.Theme {
 	// The sidebar's item metrics and the icon the app repaints over a
 	// focused item assume MyGo's 4 DIP spacing unit.
 	t.Spacing = 4
-	t.FontSize = BodySize + 1 // the sidebar and MyGo’s own controls read a size up
+	t.Font = FontUI
+	t.FontSize = FontBody
 	return &t
 }
 
@@ -139,109 +158,92 @@ func KindColor(k domain.EntryKind, st domain.Status) ui.Color {
 // name them in the language the app shows.
 var Legend = []ui.Color{LiveCoral, StatusWarning, StatusInfo, StatusSuccess, StatusError}
 
-// Liquid Glass layout: the sidebar and the inspector are panes of glass
-// floating over a warm backdrop, inset from the window's edges; the
-// calendar sits on a Cloud White sheet between them.
+// Liquid Glass layout: window-chrome panes (rail/sidebar and toolbar
+// capsules) use native macOS NSGlassEffectView on macOS 26+ and fall back to
+// solid surfaces elsewhere; floating in-sheet overlays use Regular glass
+// (or solid surfaces under Reduce Transparency).
 const (
-	PaneInset    = 8  // gap between a pane and the window's edge
-	PaneGap      = 6  // gap between the panes and the sheet
-	RailWidth    = 56 // the collapsed sidebar: a rail of icons
-	NavInset     = 11 // the sidebar's lists from its edges: icons centered in the rail
-	PaneRadius   = 18 // the panes' corners, close to macOS 26's sidebar
-	SheetRadius  = 14 // the content sheet's corners
-	CapsuleH     = 32 // toolbar capsules
-	ToggleButton = 28
+	PaneInset         = 8  // gap between a pane and the window's edge
+	PaneGap           = 8  // gap between the panes and the sheet
+	NavInset          = 10 // expanded sidebar horizontal padding
+	PaneRadius        = RadiusLG
+	SheetRadius       = RadiusLG
+	FloatingRadius    = RadiusXL
+	SectionCardRadius = RadiusMD
+	CapsuleH          = 36 // toolbar capsules; 3 + ControlH(30) + 3, pill radius = 18
+	ControlH          = 30
+	SettingLabelW     = 120
+	ToggleButton      = 28
 
-	// The rows of the sidebar's lists, as tall as a rail item is square,
-	// so a collapsing sidebar neither jumps nor slides its icons.
-	NavRowH     = 34
-	NavIcon     = 19 // an item's icon, in the expanded sidebar
-	RailIcon    = 20 // an item's icon, in the rail
-	NavTextLeft = 37 // where an item's label starts: past its icon
+	NavRowH     = 40
+	NavIcon     = 20 // an item's icon in the expanded sidebar (Jelly 20pt)
+	NavTextLeft = 41 // where an item's label starts: 10 + 20 + 11
+	NavFontSize = 14
 )
 
-// The backdrop the glass shows: Paper Ivory warmed by soft glows of the
-// brand colors, so the panes read as glass rather than flat paper. The
-// glows sit where the panes are, so what shows through them has color.
+// Warm paper four-tier surfaces, dual neutral borders, neutral charcoal
+// shadows, and glass sheen interaction states.
 var (
-	BackdropTop    = ui.Hex("#F8F5EF")
-	BackdropBottom = ui.Hex("#EEE7DB")
-	SheetShadow    = InkCharcoal.Alpha(0.12)
-	TodayTint      = LiveCoral.Alpha(0.07).Over(CloudWhite)
-	GlassHover     = WarmSpotlight.Alpha(0.35)
-	GlassPressed   = InkCharcoal.Alpha(0.12)
-	GlassSelected  = WarmSpotlight.Alpha(0.7)
-	GlassLine      = InkCharcoal.Alpha(0.08)
-	// GridLine is the hairline of the calendar's grid: light enough to sit
-	// under a month of entries without ruling the page. CardLine frames a
-	// card just as lightly, so a page reads as panels, not as boxes.
-	GridLine = ui.Hex("#E8E4DC")
-	CardLine = InkCharcoal.Alpha(0.05)
-	// CardEdge is the hairline over a card of glass: white, so the dark rim
-	// MyGo draws along its sides reads as light instead.
-	CardEdge = ui.Hex("#FFFFFF").Alpha(0.75)
-	// The panes of glass: a light tint that keeps the backdrop's color
-	// showing through while text stays readable on it, and a bright
-	// hairline along their edge, as the glass of macOS 26 has. The hairline
-	// also covers the dark rim MyGo draws along a pane's sides.
-	PaneTint   = CloudWhite.Alpha(0.10)
-	PaneEdge   = ui.Hex("#FFFFFF").Alpha(0.90)
-	PaneShadow = InkCharcoal.Alpha(0.14)
-	// The glass inside the window: the cards the pages are built of and the
-	// toolbar's capsules, each a heavier tint than the panes'. Glass only
-	// lifts what is under it, never darkens it, so a card shows as a
-	// frosted tile on the warm sheet rather than as a second pane.
-	CardTint    = CloudWhite.Alpha(0.40)
-	CapsuleTint = CloudWhite.Alpha(0.30)
-	// CapsuleEdge is the hairline of the toolbar's capsules: white, so it
-	// reads as light rather than as a border, and covers the dark rim MyGo
-	// draws along their rounded ends.
-	CapsuleEdge = ui.Hex("#FFFFFF").Alpha(0.55)
-	// NavIconColor is the ink of an icon of the sidebar that is not chosen:
-	// a little lighter than text, as a rail of icons reads better so.
-	NavIconColor = InkCharcoal.Alpha(0.85)
-	// TextFaint is the dot between two parts of a line, as the date and the
-	// countdown of a deadline: a mark, not a word.
-	TextFaint = SoftAsh
-	// The split-flap board of the summary's figures: the upper flap lit a
-	// little by the room, the lower one in its shadow, the digits warm white
-	// on the ink.
-	FlapLit   = InkCharcoal.Mix(SoftAsh, 0.12)
-	FlapShade = InkCharcoal.Mix(ui.Hex("#000000"), 0.30)
-	FlapDigit = CloudWhite
-	// FlapSeam is the gap between the two flaps.
-	FlapSeam = ui.Hex("#000000").Alpha(0.55)
-	// NavSelectedText is the label of the sidebar's chosen item: the brand's
-	// coral, deepened until it reads at body size on the selection's warm
-	// wash (≥ 4.5:1).
+	WindowBackdrop = ui.Hex("#F4EFE6")
+	CardSurface    = ui.Hex("#FBF9F6")
+	Hairline       = ui.RGBA(46, 42, 40, 0.08)
+	PaperRim       = ui.RGBA(46, 42, 40, 0.045)
+	ControlBorder  = ui.RGBA(46, 42, 40, 0.16)
+
+	ShadowSubtle = ui.RGBA(46, 42, 40, 0.055)
+	ShadowPop    = ui.RGBA(46, 42, 40, 0.10)
+	ShadowFloat  = ui.RGBA(46, 42, 40, 0.16)
+
+	SidebarGlassFill      = ui.RGBA(255, 255, 255, 0.44)
+	CapsuleGlassFill      = ui.RGBA(255, 255, 255, 0.36)
+	GlassInnerRim         = ui.RGBA(255, 255, 255, 0.68)
+	GlassShadowTight      = ShadowSubtle
+	GlassShadowSoft       = ui.RGBA(46, 42, 40, 0.028)
+	SidebarSelectedGlass  = ui.RGBA(255, 255, 255, 0.76)
+	SidebarSelectedRim    = ui.RGBA(255, 255, 255, 0.84)
+	SidebarSelectedShadow = ui.RGBA(46, 42, 40, 0.07)
+	GlassSheenHover       = ui.RGBA(255, 255, 255, 0.46)
+	GlassSheenRim         = ui.RGBA(255, 255, 255, 0.78)
+	GlassSheenPressed     = ui.RGBA(46, 42, 40, 0.09)
+
+	FlapLit         = InkCharcoal.Mix(SoftAsh, 0.12)
+	FlapShade       = InkCharcoal.Mix(ui.Hex("#000000"), 0.30)
+	FlapDigit       = CloudWhite
+	FlapSeam        = ui.Hex("#000000").Alpha(0.55)
+	PanelShadow     = ShadowPop
+	SheetShadow     = ui.RGBA(46, 42, 40, 0.045)
+	FloatingShadow  = ShadowFloat
+	TodayTint       = LiveCoral.Alpha(0.05).Over(CloudWhite)
+	GlassHover      = ui.RGBA(46, 42, 40, 0.055)
+	GlassPressed    = ui.RGBA(46, 42, 40, 0.11)
+	GlassSelected   = ui.RGBA(239, 103, 55, 0.12)
+	GlassLine       = Hairline
+	GridLine        = Hairline
+	CardLine        = PaperRim
+	GlassTrackFill  = ui.RGBA(46, 42, 40, 0.065)
+	GlassFieldFill  = ui.RGBA(255, 255, 255, 0.62)
+	FloatingEdge    = Hairline
 	NavSelectedText = CoralText
-	// EndedVeil is the light gray laid over a show or round that is over:
-	// it washes the card's colors out, as an inactive layer instead of a
-	// darker one.
-	EndedVeil = SoftAsh.Alpha(0.55)
+	EndedVeil       = CloudWhite.Alpha(0.24)
 )
 
-// PaneMaterial is the material of the sidebar and the inspector: Liquid
-// Glass in its clear style, so the backdrop's color and glow show through
-// the pane and the lens at its edges bends them, tinted enough for text to
-// keep its contrast. The regular style lifts light colors to near white,
-// which is why a pane of it reads as flat paper here.
-func PaneMaterial() glass.Glass {
-	return glass.Glass{Style: glass.Clear, Tint: PaneTint}
+// FloatingControlMaterial is the Regular glass shell of floating in-sheet
+// controls such as the map zoom pill, map legend, settings rail, popovers,
+// menus, and toasts.
+func FloatingControlMaterial() glass.Glass {
+	return glass.Glass{Style: glass.Regular}
 }
 
-// CardMaterial is the material of the cards inside the sheet: the regular
-// glass, which frosts and lifts what shows through, so a card reads as a
-// tile of frosted glass laid on the page rather than as a printed
-// rectangle.
-func CardMaterial() glass.Glass {
-	return glass.Glass{Style: glass.Regular, Tint: CardTint}
+// FloatingPanelMaterial is the Regular Liquid Glass shell of floating
+// overlay panels (Detail B, Filter B, dialogs, modals, and non-native chrome).
+func FloatingPanelMaterial() glass.Glass {
+	return glass.Glass{Style: glass.Regular, Clarity: 0.25}
 }
 
-// CapsuleMaterial is the material of the toolbar's capsules: clear glass
-// tinted lightly, so the band of the window shows through them.
-func CapsuleMaterial() glass.Glass {
-	return glass.Glass{Style: glass.Clear, Tint: CapsuleTint}
+// FloatingInteractiveMaterial is the interactive Regular Liquid Glass shell
+// for pressable floating controls (grows slightly on press, brightens rim on hover).
+func FloatingInteractiveMaterial() glass.Glass {
+	return glass.Glass{Style: glass.Regular, Interactive: true}
 }
 
 // ArtistPalette is how an artist's theme color shows on the calendar.
@@ -296,4 +298,98 @@ func Contrast(a, b ui.Color) float64 {
 		la, lb = lb, la
 	}
 	return (la + 0.05) / (lb + 0.05)
+}
+
+// Past markers use a neutral palette, independent of artist or ticket type.
+var pastMarker = ArtistPalette{
+	Base: ui.Hex("#949494"), Accent: ui.Hex("#A4A4A4"),
+	Tint: ui.Hex("#F4F4F4"), Hover: ui.Hex("#E7E7E7"), Strong: ui.Hex("#DADADA"),
+	Text: ui.Hex("#5C5C5C"), OnBase: InkCharcoal,
+}
+
+// CalendarPalette keeps the artist pigment in the narrow marker. Derive
+// the fill and type from that same pigment, including monochrome artwork.
+// Light pigments need more ink on ivory than near-black photographs do.
+func CalendarPalette(base ui.Color, date, today domain.Date) ArtistPalette {
+	if date.Before(today) {
+		return pastMarker
+	}
+	p := Artist(base)
+	ink := p.Accent.Mix(InkCharcoal, 0.16)
+	strength := float32(0.09)
+	if date == today {
+		strength = 0.16
+	} else {
+		p.Accent = p.Accent.Mix(CloudWhite, 0.18)
+	}
+	return eventTints(p, ink, strength, 0.25)
+}
+
+// TodayLive boosts chroma around the same lightness midpoint. Ticket
+// milestones and cancelled or postponed shows keep their status palette.
+func TodayLive(base ui.Color) ArtistPalette {
+	p := Artist(base)
+	c := p.Accent
+	mid := (float32(max(c.R, c.G, c.B)) + float32(min(c.R, c.G, c.B))) / 2
+	channel := func(v uint8) uint8 {
+		return uint8(min(float32(255), max(float32(0), mid+(float32(v)-mid)*1.20)) + .5)
+	}
+	p.Accent = ui.RGB(channel(c.R), channel(c.G), channel(c.B))
+	return eventTints(p, p.Accent.Mix(InkCharcoal, 0.07), 0.19, 0.28)
+}
+
+func eventTints(p ArtistPalette, ink ui.Color, strength, textMix float32) ArtistPalette {
+	strength *= 0.78 + 0.8*float32(Luminance(ink))
+	p.Tint = CloudWhite.Mix(ink, strength)
+	p.Hover = CloudWhite.Mix(ink, strength+0.04)
+	p.Strong = CloudWhite.Mix(ink, strength+0.09)
+	p.Text = ink.Mix(InkCharcoal, textMix)
+	for i := 0; i < 12 && Contrast(p.Text, p.Strong) < 4.5; i++ {
+		p.Text = p.Text.Mix(InkCharcoal, 0.2)
+	}
+	return p
+}
+
+// Detail softens venue and time text without losing legibility on selection.
+func (p ArtistPalette) Detail() ui.Color {
+	if p == pastMarker {
+		return p.Text
+	}
+	col := p.Text.Mix(TextSecondary, 0.62)
+	for i := 0; i < 8 && Contrast(col, p.Strong) < 4.5; i++ {
+		col = col.Mix(InkCharcoal, 0.1)
+	}
+	return col
+}
+
+// LiveFill carries a little more pigment near the artist stripe, fading
+// toward the paper. Both stops stay within the tested text contrast range.
+func (p ArtistPalette) LiveFill(fill ui.Color) (ui.Color, ui.Color) {
+	return fill.Mix(p.Strong, 0.62), fill.Mix(CloudWhite, 0.23)
+}
+
+// Matte-Obsidian Stage palette used inside the Sources page content sheet.
+var (
+	StageBg         = ui.Hex("#0B0B0C")
+	StagePanel      = ui.Hex("#141416")
+	StagePanelSoft  = ui.Hex("#1B1B1E")
+	StagePanelHover = ui.Hex("#202024")
+	StageInk        = ui.Hex("#F2F0EB")
+	StageMuted      = ui.Hex("#9C9891")
+	StageSubtle     = ui.Hex("#6F6C67")
+	StageLine       = ui.Hex("#262523")
+	StageLineStrong = ui.Hex("#363431")
+	StageError      = ui.Hex("#F87171")
+	StageWarn       = ui.Hex("#F59E0B")
+)
+
+// StageAccent returns an artist's pigment brightened enough to read clearly
+// against StageBg (WCAG contrast >= 4.5:1), including monochrome/dark photos.
+func StageAccent(col ui.Color) ui.Color {
+	col.A = 255
+	out := col
+	for i := 0; i < 12 && Contrast(out, StageBg) < 4.5; i++ {
+		out = out.Mix(StageInk, 0.16)
+	}
+	return out
 }

@@ -1,0 +1,48 @@
+name: Checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check documentation, media and offline site
+        run: |
+          node --test scripts/*.test.cjs
+          bash scripts/build-site.sh --static
+          test "$(find _site -name '*.mp4')" = '_site/video/LiveDoki-1080p-60fps.mp4'
+          test "$(git ls-files '*.mp4')" = 'docs/video/LiveDoki-1080p-60fps.mp4'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Check Go, MyGo and translations
+        run: |
+          go mod download
+          go mod verify
+          files="$(gofmt -l .)"
+          if [[ -n "$files" ]]; then echo "$files"; exit 1; fi
+          go vet ./...
+          go tool mygo vet .
+          go tool mygo i18n check
+      - name: Run tests and compile for Windows
+        run: |
+          go test ./...
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o "$RUNNER_TEMP/LiveDoki.exe" .
+          git diff --exit-code

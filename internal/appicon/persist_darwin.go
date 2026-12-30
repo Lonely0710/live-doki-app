@@ -5,26 +5,22 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"strings"
 	"unsafe"
 
 	"github.com/ebitengine/purego/objc"
 
-	"jpop-live-calendar/resources/appicons"
+	"livedoki/internal/buildinfo"
+	"livedoki/resources/appicons"
 )
 
 // bundlePath is the .app the running executable sits in:
-// Live Calendar.app/Contents/MacOS/<exe>.
+// LiveDoki.app/Contents/MacOS/<exe>.
 func bundlePath() (string, error) {
-	exe, err := os.Executable()
+	app, bundle, err := buildinfo.InstallLocation()
 	if err != nil {
 		return "", err
 	}
-	if p, err := filepath.EvalSymlinks(exe); err == nil {
-		exe = p
-	}
-	app := filepath.Dir(filepath.Dir(filepath.Dir(exe)))
-	if !strings.EqualFold(filepath.Ext(app), ".app") || filepath.Base(filepath.Dir(exe)) != "MacOS" {
+	if !bundle {
 		return "", ErrNotInstalled
 	}
 	return app, nil

@@ -1,23 +1,37 @@
-# Rebuilds the website on Cloudflare Pages every 6 hours, so its shows and
-# deadlines stay current (Cloudflare itself rebuilds only on push).
-# Cloudflare: project → Settings → Builds → Deploy hooks → add one, then save
-# its URL as the repository secret CF_DEPLOY_HOOK.
 name: Refresh site
-
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    # Stagger the four daily runs away from the busiest UTC hours.
+    - cron: '37 2,8,14,20 * * *'
   workflow_dispatch:
+  release:
+    types: [published]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   refresh:
+    if: >-
+      (github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft) ||
+      (github.event_name != 'release' && github.ref_name == github.event.repository.default_branch)
+    concurrency:
+      group: pages-production-refresh
+      cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
-      - name: Trigger Cloudflare Pages build
+      # Always run the trusted default-branch script, including for tagged releases.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/refresh-site.cjs
+            scripts/trailers.json
+          sparse-checkout-cone-mode: false
+      - name: Refresh Pages and verify the live site
         env:
-          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK is not set"; exit 1; fi
-          curl -fsS -X POST "$HOOK"
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/refresh-site.cjs

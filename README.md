@@ -1,30 +1,39 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" width="100%" alt="Live Calendar · 日本音楽ライブ情報暦">
+  <a href="https://jpop-live-calendar.pages.dev/video/2.0/zh.mp4" aria-label="观看 2.0 宣传片《一张票的旅程》"><img src="assets/readme/hero.svg" width="100%" alt="LiveDoki — 日本音乐 Live 日历"></a>
 </p>
 
 <p align="center">
-  <a href="#更新记录"><img src="https://img.shields.io/badge/version-1.2.1-E85A3A?style=flat-square&labelColor=2E2A28" alt="版本 1.2.1"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2E2A28?style=flat-square" alt="MIT"></a>
-  <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.27+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.27+"></a>
-  <a href="https://github.com/egoist/mygo"><img src="https://img.shields.io/badge/MyGo-v0.5.5-3D86F5?style=flat-square&labelColor=2E2A28&logo=go&logoColor=white" alt="MyGo v0.5.5"></a>
-  <a href="#快速开始"><img src="https://img.shields.io/badge/macOS-13+-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+"></a>
-  <a href="#快速开始"><img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square" alt="Windows 10 / 11"></a>
-  <a href="https://github.com/Lonely0710/jpop-live-calendar/commits"><img src="https://img.shields.io/github/last-commit/Lonely0710/jpop-live-calendar?style=flat-square&color=22B05E" alt="最近提交"></a>
-  <a href="https://github.com/Lonely0710/jpop-live-calendar"><img src="https://img.shields.io/github/languages/top/Lonely0710/jpop-live-calendar?style=flat-square&color=00ADD8" alt="主要语言"></a>
-  <a href="#数据原则"><img src="https://img.shields.io/badge/robots.txt-RFC%209309-22B05E?style=flat-square" alt="robots.txt RFC 9309"></a>
-  <a href="#spotlight-icons"><img src="https://img.shields.io/badge/Spotlight%20Icons-63-E85A3A?style=flat-square&labelColor=2E2A28" alt="Spotlight Icons 63"></a>
-  <a href="https://github.com/Lonely0710/jpop-live-calendar/pulls"><img src="https://img.shields.io/badge/PRs-welcome-22B05E?style=flat-square" alt="PRs welcome"></a>
+  <a href="#更新记录"><img src="assets/readme/badges/version-2.0.0.svg" alt="版本 2.0.0"></a>
+  <a href="LICENSE"><img src="assets/readme/badges/license.svg" alt="MIT"></a>
+  <a href="https://go.dev"><img src="assets/readme/badges/go.svg" alt="Go 1.27.3+"></a>
+  <a href="https://github.com/egoist/mygo"><img src="assets/readme/badges/mygo.svg" alt="MyGo v0.8.3"></a>
+  <a href="#下载安装"><img src="assets/readme/badges/mac.svg" alt="macOS 13+"></a>
+  <a href="#下载安装"><img src="assets/readme/badges/windows.svg" alt="Windows 10 / 11"></a>
+  <br>
+  <a href="#数据原则"><img src="assets/readme/badges/robots.svg" alt="robots.txt RFC 9309"></a>
+  <a href="https://github.com/kubai087/kubai-icons"><img src="assets/readme/badges/kubai.svg" alt="Kubai Icons MIT"></a>
+  <a href="https://madeofjelly.com"><img src="assets/readme/badges/jelly.svg" alt="Jelly Icons MIT"></a>
+  <a href="https://awesomemygo.dev/apps/live-calendar"><img src="assets/readme/badges/awesome.svg" alt="Listed on Awesome MyGo"></a>
+  <a href="https://github.com/Lonely0710/live-doki-app/pulls"><img src="assets/readme/badges/prs.svg" alt="PRs welcome"></a>
 </p>
 
 <p align="center">
-  <a href="https://awesomemygo.dev/apps/live-calendar"><img src="https://awesomemygo.dev/badge.svg" alt="Listed on Awesome MyGo" height="28"></a>
+  <b>简体中文</b> &nbsp; / &nbsp; <a href="README.ja.md">日本語</a> &nbsp; / &nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p align="center">每一场想赴的日本 Live，都不止演出当晚那一页。把各轮先行、当落时刻与巡演落点排进日历，从抽票到入场一路分明。</p>
+
+<p align="center">
+  <a href="https://jpop-live-calendar.pages.dev/download.html?platform=macos&amp;lang=zh"><img src="assets/readme/download-macos.svg" alt="下载 macOS 版" height="45"></a>
+  &nbsp;
+  <a href="https://jpop-live-calendar.pages.dev/download.html?platform=windows&amp;lang=zh"><img src="assets/readme/download-windows.svg" alt="下载 Windows 版" height="45"></a>
+  &nbsp;
+  <a href="https://jpop-live-calendar.pages.dev/?lang=zh"><img src="assets/readme/website.svg" alt="官网" height="45"></a>
 </p>
 
 <p align="center">
-  <b>简体中文</b> · <a href="README.ja.md">日本語</a> · <a href="README.en.md">English</a>
+  <video src="https://jpop-live-calendar.pages.dev/video/2.0/zh.mp4" width="100%" autoplay muted loop playsinline controls aria-label="观看 2.0 宣传片《一张票的旅程》"></video>
 </p>
-
-Live Calendar 是一款 macOS / Windows 原生桌面应用，把日本音乐的 Live 场次、抽选 / 先行受付、结果公布和一般发售，从官方公告整理成一张日历。
 
 ![月视图](assets/screenshots/zh/month-live.png)
 
@@ -32,147 +41,114 @@ Live Calendar 是一款 macOS / Windows 原生桌面应用，把日本音乐的 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/calendar.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>01</code>&nbsp;<b>日历</b><br><sub>月 / 周 / 日 / 列表四种视图，支持搜索，按类型、数据源、地区和日期筛选。</sub></td>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/preorder-start.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>02</code>&nbsp;<b>票务节点</b><br><sub>各轮受付、结果公布和一般发售分别显示，附倒计时和官方链接。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/Calendar.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>01</code>&nbsp;<b>多维日历</b><br><sub>月、周、日与列表四种视角，直搜艺人、巡演与场馆。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/Time.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>02</code>&nbsp;<b>票务时间轴</b><br><sub>先行抽选、当落公布与一般发售分列，自带截止倒计时。</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/venue.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>03</code>&nbsp;<b>地图</b><br><sub>按都道府县统计 Live，点选地区后在右侧列出场次。</sub></td>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/artist.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>04</code>&nbsp;<b>艺人</b><br><sub>按巡演和月份整理场次，可置顶、筛选巡演、隐藏已结束的巡演。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/MapJapan.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>03</code>&nbsp;<b>日本地图</b><br><sub>按都道府县分布落点，点选即见当地日程与场馆。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/Artists.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>04</code>&nbsp;<b>艺人视图</b><br><sub>置顶关注艺人，按月检视巡演与抽票，随时收起往期。</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/official-info.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>05</code>&nbsp;<b>来源追溯</b><br><sub>查看来源公告、发布时间、抓取时间、版本和解析用文本。</sub></td>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/update-log.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>06</code>&nbsp;<b>变更记录</b><br><sub>延期、中止和截止时间变更都会留痕，不直接覆盖旧数据。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/SourceInfo.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>05</code>&nbsp;<b>原文溯源</b><br><sub>每条排期直通官方公告，开场时间与抽选条款有据可查。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/UpdateLog.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>06</code>&nbsp;<b>变更档案</b><br><sub>延期、中止与截止调整逐条留档，不静默覆盖旧记录。</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/sync.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>07</code>&nbsp;<b>后台运行</b><br><sub>菜单栏（macOS）/ 系统托盘（Windows）常驻同步，抽选截止前 3 天通知。</sub></td>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/download.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>08</code>&nbsp;<b>本地快照</b><br><sub>启动时先显示上次结果再后台更新；单个数据源出错互不影响。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/Synced.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>07</code>&nbsp;<b>截止通知</b><br><sub>抽选截止提醒可提前 1、3 或 7 天，也可在「设置 → 通用」关闭。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/DataStatus.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>08</code>&nbsp;<b>本地缓存</b><br><sub>同步结果留存本地快照，离线状态亦可随时查阅。</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="packages/spotlight-icons/svg/globe.svg" width="20" height="20" align="absmiddle">&nbsp;&nbsp;<code>09</code>&nbsp;<b>界面语言</b><br><sub>跟随系统，或手动选择简体中文、日本語、English；界面、解析提示与变更记录一并切换。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/SourceSite.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>09</code>&nbsp;<b>三语切换</b><br><sub>默认跟随系统，支持简体中文、日本語与 English。</sub></td>
+<td width="50%" valign="top"><img src="assets/features/SettingsNav.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;&nbsp;<code>10</code>&nbsp;<b>外观材质</b><br><sub>液态玻璃与暖纸实底双材质，内含四款 Uniguri 图标。</sub></td>
 </tr>
 </table>
-
-<p align="center">
-  <img src="assets/readme/board.svg" width="100%" alt="近期截止：抽选截止、结果公布与一般发售（示例数据）">
-</p>
-
-<p align="center">
-  <img src="assets/readme/map.svg" width="100%" alt="点阵日本地图：按都道府县统计 Live（示例数据）">
-</p>
-
-<p align="center"><sub>以上两图为示例数据，仅作展示。</sub></p>
 
 ## 界面
 
+每次冷启动随机播放「今日入场券」或「眨眼招呼」。点击、滚动或按键即可直接操作首页。从托盘恢复、通过通知打开详情或启用系统的「减少动态效果」时会跳过动画。
+
 <table width="100%">
   <tr>
-    <td width="50%" align="center" valign="top"><b><small>FIG. 1</small> 详情面板</b><br><img src="assets/screenshots/zh/inspector.png" width="100%" alt="详情面板：场次、票务节点与变更记录"></td>
-    <td width="50%" align="center" valign="top"><b><small>FIG. 2</small> 地图</b><br><img src="assets/screenshots/zh/map.png" width="100%" alt="地图：按都道府县统计 Live"></td>
+    <td width="50%" align="center" valign="top"><b>FIG.&nbsp;1&ensp;详情面板</b><br><img src="assets/screenshots/zh/inspector.png" width="100%" alt="详情面板：场次、抽票时间与变更记录"></td>
+    <td width="50%" align="center" valign="top"><b>FIG.&nbsp;2&ensp;地图</b><br><img src="assets/screenshots/zh/map.png" width="100%" alt="地图：按都道府县统计 Live"></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b><small>FIG. 3</small> 艺人</b><br><img src="assets/screenshots/zh/artists-live.png" width="100%" alt="艺人页：按巡演整理场次"></td>
-    <td width="50%" align="center" valign="top"><b><small>FIG. 4</small> 数据源</b><br><img src="assets/screenshots/zh/sources.png" width="100%" alt="数据源页：按艺人分组的同步状态"></td>
+    <td width="50%" align="center" valign="top"><b>FIG.&nbsp;3&ensp;艺人</b><br><img src="assets/screenshots/zh/artists-live.png" width="100%" alt="艺人页：按巡演整理场次"></td>
+    <td width="50%" align="center" valign="top"><b>FIG.&nbsp;4&ensp;数据源</b><br><img src="assets/screenshots/zh/sources.png" width="100%" alt="在数据源页按艺人浏览官方网站和公告来源"></td>
   </tr>
 </table>
-
-## 数据原则
-
-- **只用公开信息**：数据来自官网、RSS 和 Sony Music 公开 JSON；不登录，不读取会员页，不爬取票务平台，票务链接只从官方公告中获取。
-- **礼貌抓取**：遵守 robots.txt（RFC 9309）；对同一站点串行请求，间隔至少 1 秒。
-- **不猜测**：未公布的时间或场地如实显示为「时间未公布」或「场地未公布」，没有把握的解析结果标为「需确认」。
-
-默认关注 21 位艺人，启用 34 个数据源。
 
 ## 下载安装
 
-<p align="center">
-  <a href="https://github.com/Lonely0710/jpop-live-calendar/releases/latest"><img src="https://img.shields.io/badge/Download-macOS%20.dmg-000000?style=for-the-badge&logo=apple&logoColor=white" alt="下载 macOS 版" height="36"></a>
-  &nbsp;
-  <a href="https://github.com/Lonely0710/jpop-live-calendar/releases/latest"><img src="https://img.shields.io/badge/Download-Windows%20.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="下载 Windows 版" height="36"></a>
-</p>
+- **macOS 13 及以上版本（Apple Silicon）** 打开 `.dmg`，将应用拖入「应用程序」。
+- **Windows 10 / 11（x64）** 运行 `-setup.exe` 安装程序，也可以直接运行 [免安装版](https://jpop-live-calendar.pages.dev/download.html?platform=windows&lang=zh#portable)。
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<b>macOS</b> · 13 及以上 · Apple Silicon / Intel
-<ol>
-<li>打开 <code>.dmg</code>，把 <code>Live Calendar</code> 拖进「应用程序」</li>
-<li>第一次打开时按住 <kbd>Control</kbd> 点按图标，选「打开」</li>
-<li>若提示「已损坏」，到「系统设置 → 隐私与安全性」点「仍要打开」</li>
-</ol>
-</td>
-<td width="50%" valign="top">
-<b>Windows</b> · 10 / 11 x64
-<ol>
-<li>运行 <code>-setup.exe</code>，按提示完成安装</li>
-<li>若出现「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」</li>
-</ol>
-</td>
-</tr>
-</table>
+[GitHub 备用下载](https://github.com/Lonely0710/live-doki-app/releases/latest)  /  [SHA256SUMS.txt](https://github.com/Lonely0710/live-doki-app/releases/latest/download/SHA256SUMS.txt)
 
-> **为什么会被系统拦一次？** 安装包没有代码签名（Apple Developer ID 与 Windows 代码签名证书都是付费订阅）。文件可用 Release 里的 `SHA256SUMS.txt` 校验；之后的版本在菜单栏 / 系统托盘的「检查更新…」里升级，更新包用内置公钥验签，验签不通过不会安装。
+## 数据原则
 
-## 快速开始
+演出和票务以艺人官网、RSS 和 Sony Music 公告为准。缺少时间时会补查场馆、主办方和音乐节日程。购票链接取自原公告，程序不访问会员页或抓取票务平台。
 
-| 依赖 | 版本 |
-| --- | --- |
-| Go | 1.27+ |
-| macOS | 13+（Apple Silicon / Intel） |
-| Windows | 10 / 11 x64，可在 macOS / Linux 上交叉编译 |
-| Xcode Command Line Tools | 在 macOS 上打包时需要 |
-| NSIS | 可选，用于生成 Windows 安装程序 |
+按艺人和巡演名检索 Yahoo! リアルタイム検索 收录的 X 公告，核对官方账号和原帖链接。公开活动目录和 note 订阅提供补充线索。只有核实了日期和场地才会补时，转载信息标为「需确认」。
 
-```bash
-go mod download
-go tool mygo dev                  # 开发模式，保存后自动重启
-go test ./...                     # 测试
-go vet ./... && go tool mygo vet .
+- 时间按日本标准时间（JST）显示。公告没写明的时间或场馆会标为未公布。信息有疑问时，请查看「需确认」标记和公告原文。
+- 同步遵守 `robots.txt`，对同一站点的请求至少间隔 1 秒。默认收录的艺人和网站见 [数据源配置](config/sources.yaml)。
 
-scripts/package.sh all            # → build/release/<版本>/：macOS .dmg、Windows -setup.exe
-```
+## 已知限制
 
-发布带自动更新的版本时提供签名私钥，更新包与清单会一并归集：
+- 搜索索引可能遗漏公告。场馆补查只覆盖部分网站，图片和 PDF 识别仅支持 macOS。
+- 地图按都道府县汇总场次，标记位于县厅所在地，不能用于场馆导航。
+- 选择 Liquid Glass 时，支持原生玻璃的 macOS 会在侧边栏、工具栏和艺人面板使用系统材质。Windows 和较早的 macOS 使用模拟玻璃。「设置 → 外观」会显示当前生效的材质。
+- Windows 版的托盘、通知和标题栏尚未在真机上完整验证。
+- 切换界面语言后，艺人名、巡演名、场馆名和公告原文保持不变。
 
-```bash
-MYGO_UPDATER_PRIVATE_KEY="$(cat ~/Library/Application\ Support/mygo/update-keys/mygo-update.key)" \
-  scripts/package.sh all
-```
+## 使用与开发
 
-把 `build/release/<版本>/` 里的文件整批传到同一个 GitHub Release（tag 为 `v<版本>`），应用才读得到 `update-<平台>.json`。私钥只放在本机与 CI 的 secret 里，不进仓库。
-
-## 快捷键
+<details>
+<summary>快捷键</summary>
 
 | 操作 | macOS | Windows |
 | --- | --- | --- |
 | 上一页 / 下一页 | ⌘← / ⌘→ | Ctrl+← / Ctrl+→ |
 | 回到今天 | ⌘T | Ctrl+T |
 | 切换月 / 周 / 日 / 列表 | ⌘1 – ⌘4 | Ctrl+1 – Ctrl+4 |
+| 搜索 | ⌘F | Ctrl+F |
 | 立即同步 | ⌘R | Ctrl+R |
+| 打开设置 | ⌘, | Ctrl+, |
 | 显示 / 隐藏侧边栏 | ⌃⌘S | Ctrl+Shift+S |
 | 显示 / 隐藏详情面板 | ⌥⌘I | Ctrl+Alt+I |
 | 返回上一级 / 清空搜索 | Esc | Esc |
 
-地图获得焦点时：←/→ 切换地区，+/− 缩放，0 显示全国。也可以用鼠标拖动、滚轮缩放、双击放大。
+地图获得焦点后，用方向键切换地区，按 `+` 或 `−` 缩放，按 `0` 查看全国。
 
-## 配置
+</details>
 
-数据源和艺人在 `sources.yaml` 中定义，按以下顺序读取：
+<details>
+<summary>配置</summary>
 
-1. 环境变量 `LIVE_CALENDAR_CONFIG`
-2. 用户目录：macOS 为 `~/Library/Application Support/Live Calendar/`，Windows 为 `%AppData%\Live Calendar\`
+在「设置 → 通用」可以查看安装位置、选择每周起始日和调整截止提醒。默认提前 3 天提醒，每个截止时间只通知一次。
+
+「设置 → 数据同步」用 Uniguri 文件夹标出数据根目录。目录内的文件显示相对路径，长路径会折叠。悬停可查看完整路径，复制按钮始终复制完整路径。
+
+在「数据源」页可以添加、停用或删除来源。手动编辑 `sources.yaml` 时，LiveDoki 按以下顺序读取最先找到的配置文件。
+
+1. 环境变量 `LIVEDOKI_CONFIG`
+2. 用户目录：macOS 为 `~/Library/Application Support/LiveDoki/`，Windows 为 `%AppData%\LiveDoki\`
 3. 当前目录下的 `config/sources.yaml`
 4. 编译进应用的默认配置
+
+兼容旧环境变量 `LIVE_CALENDAR_CONFIG`。如果只有旧版 `Live Calendar` 数据目录，LiveDoki 会继续使用其中的配置和缓存。
+
+打开应用时会先显示上次保存的日程，再按各个网站的同步间隔检查更新。临近开票、抽选截止、结果公布或开演时，应用会更频繁地检查相关公告。将 `interval` 设为 `0` 或省略这一项，就只手动同步该来源。
 
 ```yaml
 sources:
   - id: my-band-live
-    name: 某乐队官网 LIVE
+    name: ステラリウム LIVE
     kind: website        # demo | rss | website | api
-    layer: live          # live：日程页；news：公告页
+    layer: live
     url: https://example.com/live/
     interval: 12h        # 0 表示只手动同步
-    artist: 某乐队        # 可选：将页面固定归属到该艺人
+    artist: ステラリウム
 
 artists:
   - name: ステラリウム
@@ -180,90 +156,84 @@ artists:
     color: "#3975AB"     # 可选：主题色
 ```
 
-完整字段（`article` 过滤、`follow` / `feature` 正则、头像设置等）见 [`config/sources.yaml`](config/sources.yaml) 的注释。`name` / `note` 是中文写法，另写 `name_ja` / `name_en`（`note` 同理写 `note_ja` / `note_en`）后，切换界面语言时显示对应语言。也可以在应用的「数据源」页新增、停用或删除来源，写回文件时会保留注释。
+在 `artists` 下用 `x_accounts: [band, band_staff]` 指定官方账号，省略 `@`。未设置时会尝试从 `official_url` 识别。
+
+可用 `name_ja`、`name_en`、`note_ja` 和 `note_en` 提供数据源名称和说明的日英译文。公告筛选和链接匹配规则见 [配置示例](config/sources.yaml)。
 
 ### 头像
 
-头像**照片优先、封面兜底**：依次查 Deezer（`api.deezer.com`，艺人照片）→ QQ 音乐（`c.y.qq.com`，艺人照片）→ iTunes（`itunes.apple.com`，专辑封面，600 px）。三者都免账号、都按艺人名与别名精确匹配。
+默认先在 Deezer 和 QQ 音乐查找艺人照片，找不到时使用 iTunes 专辑封面。`avatars` 可设为 `deezer`（默认）、`qq`、`itunes` 或 `off`（关闭自动查找）。
 
-为什么最后一档是封面：Apple 的公开接口（Search / Lookup API）里，`entity=musicArtist` 只返回 `artistId` / `artistLinkUrl` / 流派，**根本没有图片字段**；只有专辑和单曲才带 `artworkUrl100`。Apple Music 网页上的艺人头像走的是需要 token 的内部接口，用不了。要找艺人照片只能是 Deezer 或 QQ 音乐。
+可用 `avatar_url` 指定艺人头像，填 `none` 则隐藏头像。`color` 优先于自动取色。
 
-`api.deezer.com` 在中国大陆直连不通，所以国内实际拿到的是 QQ 音乐的艺人照片（腾讯没公开这个接口的文档，介意就写 `avatars: itunes`）。`avatars:` 的取值：`deezer`（默认，照片优先）、`qq`（跳过 Deezer，直接 QQ → iTunes）、`itunes`（只用 Apple 封面）、`off`（不联网，只用 `avatar_url` / `color`）。
+每次进入数据源的艺人首页，音乐墙都会重新搭配头像、唱片封面和演出海报，并随机选中一位艺人。LiveDoki 会在后台从公开发行和演出页面获取可用图片，缩略图保存在本机的 `wall-art.json`。设置 `avatars: off` 可关闭自动获取。
 
-## 项目结构
+音乐墙只在准备入场时解码本轮需要的缩略图。在「设置 → 数据同步 → 图片缓存」可查看艺人头像、官网视觉和音乐墙的磁盘占用，并一并清理。日程和设置会保留，重启后会按配置重新获取图片。
 
-```
-main.go              入口：窗口、菜单栏 / 托盘、后台同步
-config/              sources.yaml 的加载、校验和写回
-internal/
-  sources/ crawler/  数据源适配器，以及遵守 robots.txt 的抓取器
-  parser/ normalize/ 日文公告解析与规范化
-  dedup/ catalog/    合并、变更记录、内存快照
-  views/ theme/      界面与主题
-  avatar/ cache/     艺人头像、本地 JSON 快照
-  geo/               内嵌的都道府县地图数据
-packages/spotlight-icons/  图标库（63 个 SVG）
-scripts/package.sh   打包脚本
-```
+</details>
 
-## Spotlight Icons
+<details>
+<summary>从源码运行</summary>
 
-项目自带的图标库：63 个 24×24 SVG，分 6 组，线宽 1.75–2，只使用 Spotlight 主题的三种颜色。它是主 module 中的普通包，直接 import 即可使用。
+需要 Go 1.27.3 或更高版本。在 macOS 上打包需要 Xcode Command Line Tools，生成 Windows 安装程序需要 NSIS。
 
-<p align="center">
-  <img src="assets/readme/icons.svg" width="100%" alt="Spotlight Icons：图标总览">
-</p>
-
-```go
-import (
-	icons "jpop-live-calendar/packages/spotlight-icons"
-	"jpop-live-calendar/packages/spotlight-icons/mygoicons"
-)
-
-mygoicons.Image(c, icons.Calendar, 18) // 保留原色（Ink Charcoal + Live Coral）
-mygoicons.Mono(c, icons.Calendar, 18)  // 单色，跟随文字颜色
+```bash
+go mod download
+go tool mygo dev                  # 开发模式，保存后自动重启
+go test ./...                     # 测试
+go vet ./... && go tool mygo vet .
 ```
 
-新增或替换图标、重新生成常量的步骤见 [packages/spotlight-icons](packages/spotlight-icons/README.md)。
+<details>
+<summary>打包与官网构建</summary>
 
-## 已知限制
+`scripts/package.sh all` 在 macOS 上为 Apple Silicon 和 Windows x64 打包，在其他系统上只打包 Windows 版本。产物保存在 `build/release/<版本>/`。
 
-- 解析规则只覆盖日文公告的常见写法，结果以原文为准。
-- 地图只精确到都道府县，场次标在县厅所在地，而非场馆的实际位置。
-- Windows 版的托盘、通知和标题栏尚未在真机上完整验证。
-- 界面语言在简体中文、日本語和 English 之间切换；艺人名、巡演、场馆、公告原文和 `sources.yaml` 中的名称保持原文，不翻译。
+打包脚本默认读取 macOS 的 `~/Library/Application Support/mygo/update-keys/mygo-update.key`。自定义路径用 `MYGO_UPDATER_KEY_FILE`，CI 可用 `MYGO_UPDATER_PRIVATE_KEY` 注入密钥。请单独备份私钥，切勿提交。将版本目录中的安装包、更新归档、清单、校验文件和签名一起上传到同一个 GitHub Release（`v<版本>`）。
 
-## 路线图
+用 `bash scripts/build-site.sh` 构建官网。Cloudflare Pages 上的[镜像脚本](scripts/mirror-downloads.py)校验最新正式版并同步下载文件。App 优先从 Pages 下载更新，镜像落后或不可用时回退到 GitHub Releases，安装前由 MyGo 验签。
 
-- 改进票务轮次的解析，例如日期写在「●エントリー期間」下一行的公告。
-- 在「数据源」页直接编辑 `article` 过滤和 `follow` 规则。
-- 在日历中显示中国和日本的节假日（可选）。
+各类图片、视频和安装器素材的存放位置与更新方法见[资源目录](assets/README.md)。
+
+</details>
+
+</details>
 
 ## 更新记录
 
-- **1.2.1**（2026-11-17）：应用内自动更新，菜单栏与系统托盘的「检查更新…」显示更新说明并验签安装；安装包未签名，首次打开的放行步骤见「下载安装」。
-- **1.2.0**（2026-11-17）：界面换成通透的 Liquid Glass（侧栏、详情面板、工具栏），统计数字改成翻牌，设置页可切换 App 图标。
-- **1.1.1**（2026-11-02）：设置页分组重构、数据源显示服务品牌图标、日历支持周日/周一起始，官网公告解析更完整。
-- **1.1.0**（2026-10-25）：界面支持简体中文 / 日本語 / English，安装包与官网同步更新。
-- **1.0.2**（2026-10-23）：新增地图页，按都道府县统计 Live。
-- **1.0.1**（2026-10-22）：支持 Windows；艺人页按巡演分组；修正若干解析问题；图标增至 63 个。
-- **1.0.0**：菜单栏常驻、截止提醒、在应用内新增数据源、头像缓存。
-- **0.7.0**：本地 JSON 快照。
-- **0.6.0**：数据源分为日程层和公告层；接入 Sony Music 公开 JSON。
-- **0.5.0**：改用 MyGo 原生控件；侧边栏可折叠。
-- **0.4.0**：Liquid Glass 界面；艺人头像与主题色。
+- **2.0.0** 重新设计了日历、地图、艺人和数据源页面，加入 Uniguri 插画、Kubai Icons 和 Jelly Icons。
+- **1.2.1** 在菜单栏或系统托盘中选择「检查更新…」，即可查看发行说明并安装更新。
+
+[查看全部正式版本](https://github.com/Lonely0710/live-doki-app/releases)
 
 ## 许可与致谢
 
 代码以 [MIT](LICENSE) 许可证发布。地图数据商业用途须向国土地理院报告。
 
+[图标来源与许可](internal/icons/README.md)
+
 <table align="center">
-<tr><td align="right"><sub>作者</sub></td><td><img src="https://github.com/Lonely0710.png?size=64" width="24" height="24"></td><td><a href="https://github.com/Lonely0710"><b>Lonely Yang</b></a></td></tr>
-<tr><td align="right"><sub>原生 UI 框架</sub></td><td><img src="assets/credits/mygo.png" width="24" height="24"></td><td><a href="https://github.com/egoist/mygo"><b>MyGo</b></a></td></tr>
-<tr><td align="right"><sub>编程语言</sub></td><td><img src="assets/credits/go.svg" width="24" height="24"></td><td><a href="https://go.dev"><b>Go</b></a></td></tr>
-<tr><td align="right"><sub>地图数据</sub></td><td><img src="assets/credits/gsi.png" width="24" height="24"></td><td><a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html"><b>地球地图日本（国土地理院）</b></a></td></tr>
-<tr><td align="right"><sub>GeoJSON 转换</sub></td><td><img src="assets/credits/dataofjapan.png" width="24" height="24"></td><td><a href="https://github.com/dataofjapan/land"><b>dataofjapan/land</b></a></td></tr>
-<tr><td align="right"><sub>公开 JSON 数据源</sub></td><td><img src="assets/credits/sony.png" width="24" height="24"></td><td><a href="https://www.sonymusic.co.jp"><b>Sony Music</b></a></td></tr>
-<tr><td align="right"><sub>艺人头像</sub></td><td><img src="assets/credits/deezer.png" width="24" height="24"></td><td><a href="https://www.deezer.com"><b>Deezer API</b></a></td></tr>
-<tr><td align="right"><sub>代码托管</sub></td><td><img src="assets/credits/github.svg" width="24" height="24"></td><td><a href="https://github.com"><b>GitHub</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>作者</b></td><td align="center" width="24" valign="middle"><img src="https://github.com/Lonely0710.png?size=64" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://github.com/Lonely0710"><b>Lonely Yang</b></a></td></tr>
+<tr>
+  <td align="center" rowspan="2" valign="middle"><img src="assets/readme/special-thanks.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;<b>特别感谢</b></td>
+  <td align="center" valign="top"><img src="assets/readme/fan-pages.svg" width="24" height="24" align="absmiddle" alt=""></td>
+  <td valign="top"><a href="https://jpopfans.vercel.app/#harha"><b>Fan Pages</b></a>&emsp;<a href="https://x.com/lurulu159"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/lurulu159-dark.svg"><img src="assets/readme/lurulu159-light.svg" width="106" height="22" align="absmiddle" alt="X @lurulu159"></picture></a><br>
+  <sub>艺人页设计灵感</sub></td>
+</tr>
+<tr>
+  <td align="center" valign="top"><img src="assets/readme/zutomayo.svg" width="24" height="24" align="absmiddle" alt=""></td>
+  <td valign="top"><a href="https://zutomayo.net/"><b>ZUTOMAYO</b></a><br>
+  <sub>角色原型「Uniguri」</sub></td>
+</tr>
+<tr><td align="right" valign="middle"><b>原生 UI 框架</b></td><td align="center" valign="middle"><img src="assets/credits/mygo.png" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://github.com/egoist/mygo"><b>MyGo</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>操作图标</b></td><td align="center" valign="middle"><img src="assets/credits/kubai.png" width="24" height="24" align="absmiddle" alt=""></td><td valign="middle"><a href="https://github.com/kubai087/kubai-icons"><b>Kubai Icons</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>导航图标</b></td><td align="center" valign="middle"><img src="assets/credits/jelly.png" width="24" height="24" align="absmiddle" alt=""></td><td valign="middle"><a href="https://madeofjelly.com"><b>Jelly Icons</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>字标</b></td><td align="center" valign="middle"><b>PP</b></td><td valign="middle"><a href="https://pangrampangram.com"><b>PP Editorial New</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>备用等宽字体</b></td><td align="center" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/vercel-white.svg"><img src="assets/credits/vercel.svg" width="24" height="21" align="absmiddle" alt="Vercel"></picture></td><td valign="middle"><a href="https://github.com/vercel/geist-font"><b>Geist Mono</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>编程语言</b></td><td align="center" valign="middle"><img src="assets/credits/go.svg" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://go.dev"><b>Go</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>地图数据</b></td><td align="center" valign="middle"><img src="assets/credits/gsi.png" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html"><b>地球地图日本（国土地理院）</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>GeoJSON 转换</b></td><td align="center" valign="middle"><img src="assets/credits/dataofjapan.png" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://github.com/dataofjapan/land"><b>dataofjapan/land</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>公开 JSON 数据源</b></td><td align="center" valign="middle"><img src="assets/readme/sony.png" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://www.sonymusic.co.jp"><b>Sony Music</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>艺人头像</b></td><td align="center" valign="middle"><img src="assets/credits/deezer.png" width="24" height="24" align="absmiddle"></td><td valign="middle"><a href="https://www.deezer.com"><b>Deezer API</b></a></td></tr>
+<tr><td align="right" valign="middle"><b>代码托管</b></td><td align="center" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/github-white.svg"><img src="assets/credits/github.svg" width="24" height="24" align="absmiddle" alt=""></picture></td><td valign="middle"><a href="https://github.com"><b>GitHub</b></a></td></tr>
 </table>

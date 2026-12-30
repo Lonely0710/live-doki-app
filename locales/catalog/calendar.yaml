@@ -1,0 +1,153 @@
+# Calendar views (month, week, day, agenda), summary bar, and countdowns.
+
+calendar_live_tooltip:
+  zh-Hans: "色条代表艺人主题色"
+  ja: "色付きの線はアーティストのテーマカラーです"
+  en: "The color bar identifies the artist"
+
+calendar_stats_tooltip:
+  zh-Hans: "当前视图内的公开日程（日本时间）"
+  ja: "表示中の公演とチケット情報の件数（日本時間）"
+  en: "Shows and ticket dates in view (JST)"
+
+calendar_filtered:
+  zh-Hans: "已筛选"
+  ja: "絞り込み中"
+  en: "Filtered"
+
+calendar_more_shows:
+  args:
+    n: int
+  zh-Hans: "还有 {n, plural, other {# 场}}"
+  ja: "ほか{n, plural, other {#公演}}"
+  en: "{n, plural, one {# more show} other {# more shows}}"
+
+calendar_more_items:
+  args:
+    n: int
+  zh-Hans: "还有 {n, plural, other {# 项}}"
+  ja: "ほか{n, plural, other {#件}}"
+  en: "{n, plural, one {# more item} other {# more items}}"
+
+calendar_time_tba:
+  zh-Hans: "时间未公布"
+  ja: "時間未定"
+  en: "Time TBA"
+
+calendar_venue_tba:
+  zh-Hans: "场地未公布"
+  ja: "会場未定"
+  en: "Venue TBA"
+
+calendar_updated:
+  zh-Hans: "有更新"
+  ja: "更新あり"
+  en: "Updated"
+
+calendar_update_tag:
+  zh-Hans: "更新"
+  ja: "更新"
+  en: "Update"
+
+calendar_needs_review:
+  zh-Hans: "需确认"
+  ja: "要確認"
+  en: "Needs review"
+
+calendar_all_day:
+  zh-Hans: "全天 /"
+  ja: "終日 /"
+  en: "All day /"
+
+calendar_empty_title:
+  zh-Hans: "这段时间暂无日程"
+  ja: "この期間の予定はありません"
+  en: "No events in this period"
+
+calendar_empty_body:
+  args:
+    from: String
+    to: String
+  zh-Hans: "{from} 至 {to} 暂无演出或票务信息。试试切换月份，或在「数据源」中启用更多来源。"
+  ja: "{from}～{to} の公演やチケット情報はありません。別の月を選ぶか、「データソース」で他の配信元を有効にしてください。"
+  en: "No shows or ticket dates from {from} to {to}. Try another month or enable more sources."
+
+calendar_range_count:
+  args:
+    from: String
+    to: String
+    n: int
+  zh-Hans: "{from} – {to}，共 {n, plural, other {# 项}}"
+  ja: "{from} – {to}、全{n, plural, other {#件}}"
+  en: "{from} – {to}, {n, plural, one {# item} other {# items}}"
+
+calendar_search_results:
+  args:
+    q: String
+    n: int
+  zh-Hans: "「{q}」的搜索结果：{n, plural, other {# 项}}"
+  ja: "「{q}」の検索結果：{n, plural, other {#件}}"
+  en: "Results for “{q}”: {n, plural, one {# item} other {# items}}"
+
+calendar_no_results:
+  zh-Hans: "没有找到匹配的事件"
+  ja: "一致するイベントが見つかりません"
+  en: "No matching events"
+
+calendar_no_results_body:
+  zh-Hans: "试试艺人别名、场馆名、都道府县（如「東京」），或调整筛选与日期范围。"
+  ja: "アーティストの別名、会場名、都道府県（例：「東京」）を試すか、フィルターや期間を変更してください。"
+  en: "Try an artist’s alias, venue or prefecture (such as 東京), or change the filters and date range."
+
+calendar_today_suffix:
+  zh-Hans: "  今天"
+  ja: "  今日"
+  en: "  today"
+
+calendar_from_date:
+  args:
+    date: String
+  zh-Hans: "从 {date} 起"
+  ja: "{date} から"
+  en: "From {date}"
+
+calendar_countdown_days:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {还有 # 天}}"
+  ja: "{n, plural, other {あと#日}}"
+  en: "{n, plural, one {# day left} other {# days left}}"
+
+calendar_countdown_hours:
+  args:
+    n: int
+  zh-Hans: "{n, plural, =0 {不到 1 小时} other {还有 # 小时}}"
+  ja: "{n, plural, =0 {あと1時間未満} other {あと#時間}}"
+  en: "{n, plural, =0 {Under 1 hour} one {# hour left} other {# hours left}}"
+
+calendar_past:
+  zh-Hans: "已过"
+  ja: "終了"
+  en: "Ended"
+
+calendar_heading_search_title:
+  zh-Hans: "搜索结果"
+  ja: "検索結果"
+  en: "Search results"
+
+calendar_heading_search_count:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 条}}"
+  ja: "{n, plural, other {#件}}"
+  en: "{n, plural, one {# result} other {# results}}"
+
+calendar_heading_clear:
+  zh-Hans: "清除"
+  ja: "クリア"
+  en: "Clear"
+
+calendar_heading_filtering:
+  zh-Hans: "筛选中"
+  ja: "絞り込み中"
+  en: "Filters on"

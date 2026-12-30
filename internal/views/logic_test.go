@@ -5,12 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/internal/sources"
-	"jpop-live-calendar/internal/theme"
+	"livedoki/config"
+	"livedoki/internal/catalog"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
+	"livedoki/internal/sources"
+	"livedoki/internal/theme"
 
 	"github.com/egoist/mygo/ui"
 )
@@ -59,17 +59,12 @@ func TestDraftSource(t *testing.T) {
 }
 
 func TestDefaultAvatar(t *testing.T) {
-	for _, id := range []string{"a-1", "a-2", "artist", "", "ステラリウム"} {
-		i := defaultAvatarIndex(id)
-		if i < 0 || i >= len(defaultAvatars) {
-			t.Fatalf("index of %q = %d", id, i)
-		}
-		if again := defaultAvatarIndex(id); again != i {
-			t.Errorf("index of %q changed", id)
-		}
+	app := App{avatarSVGs: map[avatarKey]*avatarArt{}}
+	if a, b := app.defaultAvatar("artist", theme.LiveCoral), app.defaultAvatar("artist", ui.Hex("#6B8EB6")); a == nil || b == nil || a == b || a != app.defaultAvatar("artist", theme.LiveCoral) {
+		t.Fatal("expected one reusable singer per pose and theme color")
 	}
 	for _, col := range []ui.Color{
-		theme.LiveCoral, theme.WarmSpotlight, ui.Hex("#3D86F5"), ui.Hex("#F7F3EA"), ui.Hex("#2E2A28"),
+		theme.LiveCoral, theme.AccentTint, ui.Hex("#3D86F5"), ui.Hex("#F7F3EA"), ui.Hex("#2E2A28"),
 	} {
 		disc, ink, accent := defaultAvatarPalette(col)
 		if c := theme.Contrast(ink, disc); c < 4.5 {
@@ -143,5 +138,40 @@ func TestNotifyDeadlines(t *testing.T) {
 	app.notifyDeadlines()
 	if len(shown) != want {
 		t.Errorf("a second check showed %d more", len(shown)-want)
+	}
+}
+
+func TestReminderWindowAndOptOut(t *testing.T) {
+	now := time.Date(2026, 10, 21, 12, 0, 0, 0, domain.Tokyo)
+	cat := demoCatalog(t, now)
+	var queued func()
+	shown := 0
+	app := New(Options{
+		Catalog: cat, Now: func() time.Time { return now },
+		Go:     func(fn func()) { queued = fn },
+		Notify: func(Reminder) error { shown++; return nil },
+	})
+	if len(app.deadlineReminders(now)) == 0 {
+		t.Fatal("missing demo deadline in the default window")
+	}
+	app.notifyDeadlines()
+	app.setReminderDays(0)
+	queued()
+	if shown != 0 || len(app.deadlineReminders(now)) != 0 || len(app.notified) != 0 {
+		t.Fatal("disabling reminders should suppress pending checks")
+	}
+	app.setReminderDays(1)
+	if len(app.deadlineReminders(now)) != 0 {
+		t.Fatal("demo deadline is more than one day away")
+	}
+	app.setReminderDays(7)
+	queued()
+	if shown == 0 || len(app.notified) != shown {
+		t.Fatal("widening the reminder window did not send eligible notifications")
+	}
+	off := 0
+	reopened := New(Options{Catalog: cat, ReminderDays: &off})
+	if got := reopened.deadlineReminders(now); len(got) != 0 {
+		t.Fatalf("opt-out lost on startup: %v", got)
 	}
 }

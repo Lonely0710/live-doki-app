@@ -15,8 +15,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/locales"
 )
 
 //go:embed sources.yaml
@@ -87,12 +87,13 @@ type file struct {
 	Avatars string       `yaml:"avatars"`
 	Sources []fileSource `yaml:"sources"`
 	Artists []struct {
-		Name     string   `yaml:"name"`
-		Aliases  []string `yaml:"aliases"`
-		Official string   `yaml:"official_url"`
-		Avatar   string   `yaml:"avatar_url"`
-		Color    string   `yaml:"color"`
-		Follow   *bool    `yaml:"follow"` // default true
+		Name      string   `yaml:"name"`
+		Aliases   []string `yaml:"aliases"`
+		Official  string   `yaml:"official_url"`
+		XAccounts []string `yaml:"x_accounts"`
+		Avatar    string   `yaml:"avatar_url"`
+		Color     string   `yaml:"color"`
+		Follow    *bool    `yaml:"follow"` // default true
 	} `yaml:"artists"`
 }
 
@@ -103,7 +104,9 @@ const Embedded = "builtin"
 // Candidates returns the paths Load tries, in order.
 func Candidates() []string {
 	var out []string
-	if p := os.Getenv("LIVE_CALENDAR_CONFIG"); p != "" {
+	if p := os.Getenv("LIVEDOKI_CONFIG"); p != "" {
+		out = append(out, p)
+	} else if p := os.Getenv("LIVE_CALENDAR_CONFIG"); p != "" {
 		out = append(out, p)
 	}
 	if p, err := UserPath(); err == nil {
@@ -255,7 +258,15 @@ func Parse(b []byte) (Config, error) {
 			if a.Color != "" && !hexRe.MatchString(a.Color) {
 				return Config{}, fmt.Errorf("%s", locales.ConfigArtistColor(a.Name))
 			}
-			c.Artists = append(c.Artists, domain.Artist{Name: a.Name, Aliases: a.Aliases, OfficialURL: a.Official,
+			seen := make(map[string]bool)
+			for _, account := range a.XAccounts {
+				key := strings.ToLower(account)
+				if !accountRE.MatchString(account) || seen[key] {
+					return Config{}, fmt.Errorf("%s: x_accounts %q", a.Name, account)
+				}
+				seen[key] = true
+			}
+			c.Artists = append(c.Artists, domain.Artist{Name: a.Name, Aliases: a.Aliases, OfficialURL: a.Official, XAccounts: a.XAccounts,
 				AvatarURL: a.Avatar, Color: a.Color, Followed: a.Follow == nil || *a.Follow})
 		}
 	}
@@ -263,6 +274,7 @@ func Parse(b []byte) (Config, error) {
 }
 
 var hexRe = regexp.MustCompile(`^#[0-9A-Fa-f]{6}$`)
+var accountRE = regexp.MustCompile(`^[A-Za-z0-9_]{1,15}$`)
 
 // translations keeps the languages a source names, nil when it names none
 // so a source without them keeps the text written in sources.yaml.

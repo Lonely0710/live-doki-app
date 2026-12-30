@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/config"
+	"livedoki/internal/domain"
 )
 
 func TestPlaceFilters(t *testing.T) {

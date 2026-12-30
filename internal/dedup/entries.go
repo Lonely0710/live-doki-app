@@ -4,8 +4,8 @@ import (
 	"sort"
 	"strings"
 
-	"jpop-live-calendar/internal/domain"
-	"jpop-live-calendar/locales"
+	"livedoki/internal/domain"
+	"livedoki/locales"
 )
 
 // Entries turns shows and ticket rounds into calendar entries: one for each
@@ -112,9 +112,9 @@ func Entries(events []domain.PublicEvent, rounds []domain.PublicTicketRound, art
 		// The builder names a round's change fields in the language it
 		// builds in, so the entry has to look for the same names.
 		msgs := locales.In(locale)
-		add(open, r.OpensAt, msgs.ChangeFieldOpens())
-		add(domain.EntryLotteryClose, r.ClosesAt, msgs.ChangeFieldCloses())
-		add(domain.EntryResult, r.ResultAt, msgs.ChangeFieldResults())
+		add(open, r.OpensAt, msgs.EntryKindLotteryOpen())
+		add(domain.EntryLotteryClose, r.ClosesAt, msgs.EntryKindLotteryClose())
+		add(domain.EntryResult, r.ResultAt, msgs.LegendResult())
 	}
 	sort.SliceStable(out, func(i, j int) bool { return Less(out[i], out[j]) })
 	return out

@@ -20,7 +20,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"jpop-live-calendar/resources/appicons"
+	"livedoki/resources/appicons"
 )
 
 // ErrNotInstalled reports a build that runs outside an installed app

@@ -12,13 +12,14 @@ import (
 	"github.com/egoist/mygo/i18n"
 	"github.com/egoist/mygo/ui"
 
-	"jpop-live-calendar/config"
-	"jpop-live-calendar/internal/avatar"
-	"jpop-live-calendar/internal/cache"
-	"jpop-live-calendar/internal/catalog"
-	"jpop-live-calendar/internal/crawler"
-	"jpop-live-calendar/internal/dedup"
-	"jpop-live-calendar/internal/domain"
+	"livedoki/config"
+	"livedoki/internal/avatar"
+	"livedoki/internal/brand"
+	"livedoki/internal/cache"
+	"livedoki/internal/catalog"
+	"livedoki/internal/crawler"
+	"livedoki/internal/dedup"
+	"livedoki/internal/domain"
 )
 
 // TestScreenshots renders the pictures the READMEs and the website show, one
@@ -28,9 +29,11 @@ import (
 //
 //	LIVE_CALENDAR_SHOTS=/tmp/shots go test -count=1 ./internal/views -run TestScreenshots
 //
+// LIVE_CALENDAR_SMALL checks the minimum window. LIVE_CALENDAR_EXTRA
+// also captures the form, settings, agenda and filters for local review.
 // By default the shows come from the announcements and avatars the last real
 // sync left in the cache, so the pictures are offline and repeatable; the
-// sync status in them reads 尚未同步. With LIVE_CALENDAR_SYNC=1 the sources of
+// sync status comes from the same snapshot. With LIVE_CALENDAR_SYNC=1 the sources of
 // sources.yaml are synced once first, which is slower and hits the network
 // with the app's own rules, but leaves a real 更新于 in the footer and real
 // rows on the sources page.
@@ -62,11 +65,12 @@ func TestScreenshots(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		anns, err := cache.Load(cachePath)
+		anns, refresh, err := cache.LoadWithRefresh(cachePath)
 		if err != nil || len(anns) == 0 {
 			t.Skipf("no snapshot of a real sync: %v", err)
 		}
 		cat.Restore(anns)
+		sched.RestoreRefreshState(refresh)
 		t.Logf("restored %d announcements", len(anns))
 	}
 
@@ -79,11 +83,24 @@ func TestScreenshots(t *testing.T) {
 		}
 	}
 
+	brandStore := brand.NewStore()
+	if brandPath, err := config.BrandCachePath(); err == nil {
+		if cached, err := cache.LoadBrands(brandPath); err != nil {
+			t.Logf("brands.json: %v", err)
+		} else {
+			brandStore.Restore(cached)
+		}
+	}
+
 	for _, tag := range localeChoices {
 		i18n.SetLocaleFunc(func() string { return tag })
-		app := New(Options{Config: cfg, Catalog: cat, Scheduler: sched, Avatars: store, Now: func() time.Time { return now }})
+		app := New(Options{Config: cfg, Catalog: cat, Scheduler: sched, Avatars: store, Brands: brandStore, Now: func() time.Time { return now }})
 		app.InitLocale(tag)
-		tt := ui.NewTester(app.View, 1440, 900)
+		w, h := 1440, 900
+		if os.Getenv("LIVE_CALENDAR_SMALL") != "" {
+			w, h = 1100, 680
+		}
+		tt := ui.NewTester(app.View, w, h)
 		tt.SetLocale(tag)
 		dir := filepath.Join(out, shotLang(tag))
 		if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -159,10 +176,9 @@ func shotPages(t *testing.T, app *App, tt *ui.Tester, dir string) {
 	t.Helper()
 	save := func(name string) {
 		t.Helper()
-		// The inspector slides in and out over 220ms, so let the tester's
-		// clock run before the picture is taken.
+		// Let the inspector and navigation artwork settle before capture.
 		tt.Frame()
-		tt.Advance(500 * time.Millisecond)
+		tt.Advance(2200 * time.Millisecond)
 		tt.Frame()
 		f, err := os.Create(filepath.Join(dir, name))
 		if err != nil {
@@ -193,18 +209,46 @@ func shotPages(t *testing.T, app *App, tt *ui.Tester, dir string) {
 	app.mapPref = ""
 	save("map.png")
 
-	// The artist page, opened on the first artist listed.
+	// The artist page, opened on the first artist with an upcoming show.
 	app.section = SectionArtists
 	app.inspector = false
-	for _, a := range app.snap.Artists {
-		app.artistID = a.ID
-		break
+	for _, a := range app.artistSummaries() {
+		if a.Next != nil {
+			app.artistID = a.Artist.ID
+			break
+		}
 	}
 	save("artists-live.png")
 
 	// The sources page with the sync status of each one.
 	app.section = SectionSources
 	save("sources.png")
+	if os.Getenv("LIVE_CALENDAR_EXTRA") != "" {
+		app.sourceForm.open = true
+		save("add.png")
+		app.section = SectionSettings
+		save("settings.png")
+		app.section = SectionCalendar
+		app.mode = int(ModeAgenda)
+		save("agenda.png")
+		app.filterOpen = true
+		save("filter.png")
+		if err := tt.Click(regionLabel(allRegions)); err != nil {
+			t.Fatal(err)
+		}
+		save("regions.png")
+		tt.Key(0, ui.KeyEscape)
+		app.filterOpen = false
+		tt.Frame()
+		app.section = SectionArtists
+		app.tourPickOpen = true
+		save("tours.png")
+		app.tourPickOpen = false
+		app.section = SectionMap
+		tt.Frame()
+		app.filterOpen = true
+		save("map-filter.png")
+	}
 }
 
 // busiestShow is the upcoming show that makes the best picture: the busiest

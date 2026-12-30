@@ -1,0 +1,283 @@
+# Prefecture map view, regions, and regional capital cities.
+
+map_stats_tooltip:
+  zh-Hans: "所选时段内的演出统计"
+  ja: "選択した期間の公演数"
+  en: "Shows in the selected date range"
+
+map_date_range:
+  zh-Hans: "日期范围"
+  ja: "表示期間"
+  en: "Date range"
+
+map_control_tooltip:
+  zh-Hans: "拖动平移，滚轮或 +/− 缩放，←/→ 切换都道府县，0 复位"
+  ja: "ドラッグで移動、スクロールまたは +/− で拡大縮小、←/→ で都道府県を切り替え、0 でリセット"
+  en: "Drag to pan. Scroll or press +/− to zoom. Press ←/→ to switch prefectures or 0 to reset."
+
+map_inset:
+  zh-Hans: "沖縄・奄美"
+  ja: "沖縄・奄美"
+  en: "Okinawa & Amami"
+
+map_pref_shows:
+  args:
+    n: int
+  zh-Hans: "  {n, plural, other {# 场}}"
+  ja: "  {n, plural, other {#公演}}"
+  en: "  {n, plural, one {# show} other {# shows}}"
+
+map_no_live:
+  zh-Hans: "  暂无 Live"
+  ja: "  ライブなし"
+  en: "  no shows"
+
+map_legend_less:
+  zh-Hans: "少"
+  ja: "少"
+  en: "Fewer"
+
+map_legend_more:
+  zh-Hans: "多"
+  ja: "多"
+  en: "More"
+
+map_legend_count:
+  zh-Hans: "场数"
+  ja: "公演数"
+  en: "Shows"
+
+map_unknown_button:
+  args:
+    n: int
+  zh-Hans: "地区未公布 {n, plural, other {# 场}}"
+  ja: "地域未発表 {n, plural, other {#公演}}"
+  en: "Region TBA  {n, plural, one {# show} other {# shows}}"
+
+map_unknown_caption:
+  args:
+    n: int
+  zh-Hans: "地区未公布 {n, plural, other {# 场}}（不在地图上）"
+  ja: "地域未発表 {n, plural, other {#公演}}（地図に表示されません）"
+  en: "Region TBA  {n, plural, one {# show} other {# shows}} (not shown on map)"
+
+map_source:
+  zh-Hans: "地球地图日本（国土地理院）"
+  ja: "地球地図日本（国土地理院）"
+  en: "Global Map Japan (Geospatial Information Authority of Japan)"
+
+map_zoom_in:
+  zh-Hans: "放大 (+)"
+  ja: "拡大 (+)"
+  en: "Zoom in (+)"
+
+map_zoom_out:
+  zh-Hans: "缩小 (−)"
+  ja: "縮小 (−)"
+  en: "Zoom out (−)"
+
+map_reset:
+  zh-Hans: "显示全国 (0)"
+  ja: "全国を表示 (0)"
+  en: "Show all of Japan (0)"
+
+map_national:
+  zh-Hans: "日本全国"
+  ja: "日本全国"
+  en: "All of Japan"
+
+map_national_summary:
+  args:
+    scope: String
+    n: int
+    p: int
+  zh-Hans: "{scope}  {n, plural, other {# 场 Live}}  {p, plural, other {# 个都道府县}}"
+  ja: "{scope}  {n, plural, other {#公演}}  {p, plural, other {#都道府県}}"
+  en: "{scope}  {n, plural, one {# show} other {# shows}}  {p, plural, one {# prefecture} other {# prefectures}}"
+
+map_empty_title:
+  zh-Hans: "没有符合条件的 Live"
+  ja: "条件に合うライブはありません"
+  en: "No matching shows"
+
+map_empty_body:
+  zh-Hans: "调整日期范围、搜索或筛选后，这里会按地区列出各都道府县的 Live。"
+  ja: "期間、検索、フィルターを調整すると、地域ごとに都道府県のライブが表示されます。"
+  en: "Adjust the date range, search or filters to see shows by prefecture."
+
+map_regions_label:
+  zh-Hans: "各地区 Live"
+  ja: "地域ごとのライブ"
+  en: "Shows by region"
+
+map_unknown:
+  zh-Hans: "地区未公布"
+  ja: "地域未発表"
+  en: "Region TBA"
+
+map_unknown_body:
+  zh-Hans: "公告里没有写明都道府县，不在地图上标注"
+  ja: "発表に都道府県の記載がないため、地図には表示しません"
+  en: "These shows aren’t on the map because no prefecture was announced."
+
+map_pref_summary:
+  args:
+    scope: String
+    n: int
+  zh-Hans: "{scope}  {n, plural, other {# 场 Live}}"
+  ja: "{scope}  {n, plural, other {#公演}}"
+  en: "{scope}  {n, plural, one {# show} other {# shows}}"
+
+map_view_by_date:
+  zh-Hans: "按日期"
+  ja: "日付別"
+  en: "By date"
+
+map_view_by_venue:
+  zh-Hans: "按场馆"
+  ja: "会場別"
+  en: "By venue"
+
+map_pref_view_mode:
+  zh-Hans: "场次分组方式"
+  ja: "表示の切り替え"
+  en: "Group shows"
+
+map_top_regions:
+  zh-Hans: "热门地区"
+  ja: "人気の地域"
+  en: "Top prefectures"
+
+map_venues:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 个场馆}}"
+  ja: "{n, plural, other {#会場}}"
+  en: "{n, plural, one {# venue} other {# venues}}"
+
+map_pref_empty_title:
+  zh-Hans: "这里还没有 Live"
+  ja: "ここにはまだライブがありません"
+  en: "No shows here yet"
+
+map_pref_empty_body:
+  zh-Hans: "换个日期范围，或在地图上选择标有数字的地区。"
+  ja: "期間を変えるか、地図で数字のある地域を選んでください。"
+  en: "Try another date range, or pick a numbered region on the map."
+
+map_pref_lives:
+  args:
+    where: String
+  zh-Hans: "{where} 的 Live"
+  ja: "{where}のライブ"
+  en: "Shows in {where}"
+
+map_pref_tooltip:
+  args:
+    label: String
+    n: int
+  zh-Hans: "{label}，{n, plural, other {# 场 Live}}"
+  ja: "{label}、{n, plural, other {#公演}}"
+  en: "{label}, {n, plural, one {# show} other {# shows}}"
+
+region_all:
+  zh-Hans: "全部地区"
+  ja: "すべての地域"
+  en: "All regions"
+
+city_all:
+  zh-Hans: "全部城市"
+  ja: "すべての都市"
+  en: "All cities"
+
+region_hokkaido:
+  zh-Hans: "北海道"
+  ja: "北海道"
+  en: "Hokkaido"
+
+region_tohoku:
+  zh-Hans: "东北"
+  ja: "東北"
+  en: "Tohoku"
+
+region_kanto:
+  zh-Hans: "关东"
+  ja: "関東"
+  en: "Kanto"
+
+region_chubu:
+  zh-Hans: "中部"
+  ja: "中部"
+  en: "Chubu"
+
+region_kansai:
+  zh-Hans: "关西（近畿）"
+  ja: "関西（近畿）"
+  en: "Kansai (Kinki)"
+
+region_chugoku:
+  zh-Hans: "中国"
+  ja: "中国"
+  en: "Chugoku"
+
+region_shikoku:
+  zh-Hans: "四国"
+  ja: "四国"
+  en: "Shikoku"
+
+region_kyushu:
+  zh-Hans: "九州・冲绳"
+  ja: "九州・沖縄"
+  en: "Kyushu & Okinawa"
+
+city_sapporo:
+  zh-Hans: "札幌"
+  ja: "札幌"
+  en: "Sapporo"
+
+city_sendai:
+  zh-Hans: "仙台"
+  ja: "仙台"
+  en: "Sendai"
+
+city_tokyo:
+  zh-Hans: "东京"
+  ja: "東京"
+  en: "Tokyo"
+
+city_nagoya:
+  zh-Hans: "名古屋"
+  ja: "名古屋"
+  en: "Nagoya"
+
+city_osaka:
+  zh-Hans: "大阪"
+  ja: "大阪"
+  en: "Osaka"
+
+city_hiroshima:
+  zh-Hans: "广岛"
+  ja: "広島"
+  en: "Hiroshima"
+
+city_takamatsu:
+  zh-Hans: "高松"
+  ja: "高松"
+  en: "Takamatsu"
+
+city_fukuoka:
+  zh-Hans: "福冈"
+  ja: "福岡"
+  en: "Fukuoka"
+
+map_heading_title:
+  zh-Hans: "演出地图"
+  ja: "ライブマップ"
+  en: "Concert map"
+
+map_heading_prefs:
+  args:
+    n: int
+  zh-Hans: "{n, plural, other {# 个都道府县}}"
+  ja: "{n, plural, other {#都道府県}}"
+  en: "{n, plural, one {# prefecture} other {# prefectures}}"

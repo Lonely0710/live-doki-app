@@ -1,0 +1,500 @@
+# Settings page, appearance/material, app icon, updates, and data principles.
+
+settings_version:
+  zh-Hans: "版本"
+  ja: "バージョン"
+  en: "Version"
+
+settings_timezone:
+  zh-Hans: "时区"
+  ja: "タイムゾーン"
+  en: "Time zone"
+
+settings_timezone_value:
+  zh-Hans: "日本标准时间"
+  ja: "日本標準時"
+  en: "Japan Standard Time"
+
+settings_week_start:
+  zh-Hans: "每周起始日"
+  ja: "週の始まり"
+  en: "First day of week"
+
+settings_app_icon:
+  zh-Hans: "应用图标"
+  ja: "アプリアイコン"
+  en: "App icon"
+
+settings_app_icon_default:
+  zh-Hans: "眨眼（默认）"
+  ja: "ウィンク（標準）"
+  en: "Wink (Default)"
+
+settings_app_icon_chorus:
+  zh-Hans: "合唱"
+  ja: "合唱"
+  en: "Chorus"
+
+settings_app_icon_ticket:
+  zh-Hans: "票根"
+  ja: "半券"
+  en: "Ticket Stub"
+
+settings_app_icon_showday:
+  zh-Hans: "演出日"
+  ja: "ライブ当日"
+  en: "Show Day"
+
+settings_app_icon_failed:
+  zh-Hans: "图标仅在本次运行中生效，无法保存到系统"
+  ja: "アイコンを保存できなかったため、次回起動時に元に戻ります"
+  en: "Couldn’t save the icon. It will reset on relaunch."
+
+settings_install_location:
+  zh-Hans: "安装位置"
+  ja: "インストール先"
+  en: "Install location"
+
+settings_data_folder:
+  zh-Hans: "数据根目录"
+  ja: "データフォルダ"
+  en: "Data folder"
+
+settings_config_file:
+  zh-Hans: "配置文件"
+  ja: "設定ファイル"
+  en: "Configuration file"
+
+settings_map_data:
+  zh-Hans: "地图数据"
+  ja: "地図データ"
+  en: "Map data"
+
+settings_data_storage:
+  zh-Hans: "日程缓存"
+  ja: "予定のキャッシュ"
+  en: "Calendar cache"
+
+settings_avatar_cache:
+  zh-Hans: "头像缓存"
+  ja: "アイコンキャッシュ"
+  en: "Avatar cache"
+
+settings_image_cache:
+  zh-Hans: "图片缓存"
+  ja: "画像キャッシュ"
+  en: "Image cache"
+
+settings_image_cache_usage:
+  zh-Hans: "磁盘占用"
+  ja: "ディスク使用量"
+  en: "Disk usage"
+
+settings_image_cache_brands:
+  zh-Hans: "官网视觉"
+  ja: "公式ビジュアル"
+  en: "Website artwork"
+
+settings_image_cache_wall:
+  zh-Hans: "音乐墙"
+  ja: "ミュージックウォール"
+  en: "Music wall"
+
+settings_image_cache_reading:
+  zh-Hans: "正在计算…"
+  ja: "計算中…"
+  en: "Calculating…"
+
+settings_image_cache_unavailable:
+  zh-Hans: "无法获取磁盘占用"
+  ja: "使用量を取得できません"
+  en: "Disk usage unavailable"
+
+settings_image_cache_clear:
+  zh-Hans: "清理缓存"
+  ja: "キャッシュを消去"
+  en: "Clear cache"
+
+settings_image_cache_confirm:
+  zh-Hans: "确认清理"
+  ja: "画像を消去"
+  en: "Clear images"
+
+settings_image_cache_explanation:
+  zh-Hans: "清理后图片会暂时隐藏，日程和设置会保留。重启后会按设置重新下载图片。"
+  ja: "画像は一時的に非表示になります。予定と設定は残り、再起動後に設定に応じて画像を再取得します。"
+  en: "Images will disappear until restart, then download according to your settings. Your calendar and settings stay intact."
+
+settings_image_cache_clearing:
+  zh-Hans: "正在清理…"
+  ja: "消去中…"
+  en: "Clearing…"
+
+settings_image_cache_cleared:
+  zh-Hans: "图片缓存已清理，重启后会按设置重新下载图片。"
+  ja: "画像キャッシュを消去しました。再起動後に設定に応じて画像を再取得します。"
+  en: "Image cache cleared. After restart, images will download again according to your settings."
+
+settings_image_cache_failed:
+  zh-Hans: "未能清理全部图片缓存，请检查数据目录的访问权限。"
+  ja: "画像キャッシュをすべて消去できませんでした。データフォルダへのアクセス権を確認してください。"
+  en: "Some cached images could not be cleared. Check your data folder permissions."
+
+settings_menu_bar_label:
+  zh-Hans: "菜单栏"
+  ja: "メニューバー"
+  en: "Menu bar"
+
+settings_tray_label:
+  zh-Hans: "系统托盘"
+  ja: "タスクトレイ"
+  en: "System tray"
+
+settings_menu_bar_value:
+  args:
+    shortcut: String
+  zh-Hans: "关闭窗口后继续同步，按 {shortcut} 退出"
+  ja: "ウインドウを閉じても同期を継続（{shortcut} で終了）"
+  en: "Syncs in the background. Press {shortcut} to quit."
+
+settings_tray_value:
+  zh-Hans: "关闭窗口后继续同步，可从系统托盘退出"
+  ja: "ウィンドウを閉じても同期を継続（タスクトレイから終了）"
+  en: "Syncs in the background. Quit from the system tray."
+
+settings_deadlines:
+  zh-Hans: "截止提醒"
+  ja: "締切リマインダー"
+  en: "Deadline reminders"
+
+settings_deadlines_value:
+  args:
+    days: int
+  zh-Hans: "截止前 {days} 天"
+  ja: "締切の{days}日前"
+  en: "{days, plural, one {# day before} other {# days before}}"
+
+settings_deadlines_off:
+  zh-Hans: "关闭"
+  ja: "オフ"
+  en: "Off"
+
+settings_deadlines_unavailable:
+  zh-Hans: "未获通知权限或应用未打包"
+  ja: "通知が未許可、またはアプリが未パッケージ"
+  en: "Notifications blocked or app not packaged"
+
+settings_default_avatar:
+  zh-Hans: "默认头像"
+  ja: "デフォルト画像"
+  en: "Default avatars"
+
+settings_default_avatar_value:
+  zh-Hans: "主题色插画"
+  ja: "テーマカラーのイラスト"
+  en: "Artwork in each artist’s color"
+
+settings_avatars:
+  zh-Hans: "艺人头像"
+  ja: "アーティスト画像"
+  en: "Artist avatars"
+
+settings_avatars_value:
+  zh-Hans: "Deezer → QQ 音乐 → iTunes"
+  ja: "Deezer → QQ ミュージック → iTunes"
+  en: "Deezer → QQ Music → iTunes"
+
+settings_avatars_off:
+  zh-Hans: "关闭，仅使用 `sources.yaml` 的 `avatar_url` 和 `color`"
+  ja: "オフ（`sources.yaml` の `avatar_url` と `color` のみ）"
+  en: "Off (only `avatar_url` and `color` from `sources.yaml`)"
+
+settings_theme_color:
+  zh-Hans: "艺人主题色"
+  ja: "テーマカラー"
+  en: "Artist theme color"
+
+settings_theme_color_value:
+  zh-Hans: "取自头像或 `sources.yaml`"
+  ja: "画像または `sources.yaml` から取得"
+  en: "From the avatar or `sources.yaml`"
+
+settings_pins:
+  zh-Hans: "艺人置顶"
+  ja: "ピン留め"
+  en: "Pinned artists"
+
+settings_group_general:
+  zh-Hans: "通用"
+  ja: "一般"
+  en: "General"
+
+settings_group_data:
+  zh-Hans: "数据同步"
+  ja: "データ同期"
+  en: "Data & sync"
+
+settings_categories_label:
+  zh-Hans: "设置分类"
+  ja: "設定カテゴリ"
+  en: "Settings categories"
+
+settings_group_appearance:
+  zh-Hans: "外观"
+  ja: "外観"
+  en: "Appearance"
+
+settings_tab_artists:
+  zh-Hans: "艺人展示"
+  ja: "アーティストの表示"
+  en: "Artist display"
+
+settings_group_shortcuts:
+  zh-Hans: "快捷键"
+  ja: "ショートカット"
+  en: "Shortcuts"
+
+settings_section_calendar:
+  zh-Hans: "语言与日历"
+  ja: "言語とカレンダー"
+  en: "Language & calendar"
+
+settings_section_system:
+  zh-Hans: "应用"
+  ja: "アプリ"
+  en: "App"
+
+settings_section_material:
+  zh-Hans: "界面材质"
+  ja: "質感"
+  en: "Material"
+
+settings_section_storage:
+  zh-Hans: "配置与缓存"
+  ja: "設定とキャッシュ"
+  en: "Settings & cache"
+
+settings_section_shortcuts_nav:
+  zh-Hans: "导航与视图"
+  ja: "ナビゲーションと表示"
+  en: "Navigation & views"
+
+settings_section_shortcuts_app:
+  zh-Hans: "应用快捷键"
+  ja: "アプリの操作"
+  en: "App shortcuts"
+
+settings_material_label:
+  zh-Hans: "风格"
+  ja: "スタイル"
+  en: "Style"
+
+settings_material_native:
+  zh-Hans: "原生玻璃"
+  ja: "ネイティブ"
+  en: "Native glass"
+
+settings_material_fallback:
+  zh-Hans: "模拟玻璃"
+  ja: "ガラス風"
+  en: "Simulated glass"
+
+settings_material_reduced:
+  zh-Hans: "已降低透明度"
+  ja: "透明度を下げる設定がオン"
+  en: "Reduced transparency"
+
+settings_material_solid:
+  zh-Hans: "不透明"
+  ja: "不透明"
+  en: "Opaque"
+
+settings_copy_path:
+  zh-Hans: "复制路径"
+  ja: "パスをコピー"
+  en: "Copy path"
+
+settings_shortcut_sidebar:
+  zh-Hans: "展开 / 收起侧边栏"
+  ja: "サイドバーを開閉"
+  en: "Toggle sidebar"
+
+settings_shortcut_inspector:
+  zh-Hans: "打开 / 关闭详情"
+  ja: "詳細パネルを開閉"
+  en: "Toggle details"
+
+settings_shortcut_today:
+  zh-Hans: "跳回今天"
+  ja: "今日へ移動"
+  en: "Jump to today"
+
+settings_shortcut_step:
+  zh-Hans: "上一时段 / 下一时段"
+  ja: "前後の期間に移動"
+  en: "Previous or next period"
+
+settings_shortcut_views:
+  zh-Hans: "切换月、周、日或列表视图"
+  ja: "月・週・日・リスト表示を切り替える"
+  en: "Switch calendar views"
+
+settings_shortcut_search:
+  zh-Hans: "聚焦搜索框"
+  ja: "検索欄に移動"
+  en: "Focus search field"
+
+settings_shortcut_sync:
+  zh-Hans: "刷新全部数据源"
+  ja: "すべてのソースを同期"
+  en: "Refresh all sources"
+
+settings_shortcut_settings:
+  zh-Hans: "打开设置"
+  ja: "設定を開く"
+  en: "Open settings"
+
+settings_shortcut_close:
+  zh-Hans: "返回或关闭面板"
+  ja: "戻る、またはパネルを閉じる"
+  en: "Go back or close a panel"
+
+settings_shortcut_quit:
+  zh-Hans: "退出应用"
+  ja: "アプリを終了"
+  en: "Quit app"
+
+settings_shortcut_close_window:
+  zh-Hans: "隐藏到系统托盘"
+  ja: "タスクトレイに格納"
+  en: "Minimize to tray"
+
+settings_status_unavailable:
+  zh-Hans: "不可用"
+  ja: "利用不可"
+  en: "Unavailable"
+
+settings_principles:
+  zh-Hans: "数据原则"
+  ja: "データの取り扱い"
+  en: "Data policy"
+
+settings_principle_robots:
+  zh-Hans: "仅读取公开的官方公告或新闻，遵守 `robots.txt`（RFC 9309），同站请求至少间隔 1 秒。"
+  ja: "公開されている公式情報やニュースのみを取得します。`robots.txt`（RFC 9309）に従い、同じサイトへのアクセスは1秒以上間隔を空けます。"
+  en: "LiveDoki reads public announcements and news, respects `robots.txt` (RFC 9309) and waits at least one second between requests to the same site."
+
+settings_principle_avatars:
+  zh-Hans: "仅通过公开接口获取头像，可设置 `avatars: off` 关闭。"
+  ja: "画像は公開 API から取得。`avatars: off` で無効にできます。"
+  en: "Avatars use public APIs. Set `avatars: off` to disable them."
+
+settings_principle_tba:
+  zh-Hans: "时间或场地未公开时显示「未公布」，信息不确定时标为「需确认」。"
+  ja: "未発表の時間や会場は「未定」、不確かな情報は「要確認」と表示します。"
+  en: "Unannounced times and venues appear as TBA. Uncertain details are flagged for review."
+
+settings_principle_changes:
+  zh-Hans: "延期、中止和截止时间的变化都会记入变更记录。"
+  ja: "延期・中止・締切の変更は履歴に残ります。"
+  en: "The change log records postponements, cancellations and changes to deadlines."
+
+settings_principle_sources:
+  zh-Hans: "每条信息都可追溯到来源公告，可打开原文核对。"
+  ja: "各項目から元の発表を開いて内容を確認できます。"
+  en: "Each item links to the original announcement."
+
+settings_avatars_itunes:
+  zh-Hans: "iTunes 专辑封面"
+  ja: "iTunes のジャケット"
+  en: "iTunes album covers"
+
+settings_avatars_qq:
+  zh-Hans: "QQ 音乐 → iTunes"
+  ja: "QQ ミュージック → iTunes"
+  en: "QQ Music → iTunes"
+
+settings_material_mode_glass:
+  zh-Hans: "液态玻璃"
+  ja: "Liquid Glass"
+  en: "Liquid Glass"
+
+settings_material_mode_paper:
+  zh-Hans: "暖纸实底"
+  ja: "ウォームペーパー"
+  en: "Warm Paper"
+
+settings_group_credits:
+  zh-Hans: "致谢"
+  ja: "謝辞"
+  en: "Credits"
+
+settings_credit_artist_inspiration:
+  zh-Hans: "艺人页设计灵感"
+  ja: "アーティストページ参考"
+  en: "Artist page inspiration"
+
+settings_credit_mascot:
+  zh-Hans: "角色原型「Uniguri」"
+  ja: "キャラクター「Uniguri」"
+  en: "Mascot based on Uniguri"
+
+settings_credit_ui:
+  zh-Hans: "原生 UI 框架"
+  ja: "ネイティブ UI"
+  en: "Native UI"
+
+settings_credit_lang:
+  zh-Hans: "编程语言"
+  ja: "開発言語"
+  en: "Programming language"
+
+settings_credit_motion_icons:
+  zh-Hans: "动效图标"
+  ja: "アニメーションアイコン"
+  en: "Animated icons"
+
+settings_credit_nav_icons:
+  zh-Hans: "导航图标"
+  ja: "ナビアイコン"
+  en: "Navigation icons"
+
+settings_credit_brand_font:
+  zh-Hans: "字标字体"
+  ja: "ロゴの書体"
+  en: "Wordmark font"
+
+settings_credit_map_geo:
+  zh-Hans: "地图轮廓"
+  ja: "地図の輪郭"
+  en: "Map outlines"
+
+settings_credit_public_api:
+  zh-Hans: "公开日程接口"
+  ja: "公開スケジュール API"
+  en: "Public schedule API"
+
+settings_credit_author:
+  zh-Hans: "作者"
+  ja: "作者"
+  en: "Author"
+
+settings_credit_license:
+  zh-Hans: "开源许可"
+  ja: "ライセンス"
+  en: "License"
+
+settings_credit_mygo_desc:
+  zh-Hans: "macOS / Windows 原生渲染引擎"
+  ja: "macOS / Windows ネイティブ描画"
+  en: "Native macOS & Windows UI engine"
+
+settings_credit_go_desc:
+  zh-Hans: "并发抓取与本地调度内核"
+  ja: "並行取得とローカル制御コア"
+  en: "Concurrent crawl & scheduling core"
+
+settings_credit_awesome_mygo:
+  zh-Hans: "生态收录"
+  ja: "アプリ掲載"
+  en: "App showcase"
