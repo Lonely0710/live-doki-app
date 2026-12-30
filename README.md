@@ -31,9 +31,7 @@
   <a href="https://jpop-live-calendar.pages.dev/?lang=zh"><img src="assets/readme/website.svg" alt="官网" height="45"></a>
 </p>
 
-<p align="center">
-  <video src="https://jpop-live-calendar.pages.dev/video/2.0/zh.mp4" width="100%" autoplay muted loop playsinline controls aria-label="观看 2.0 宣传片《一张票的旅程》"></video>
-</p>
+https://github.com/user-attachments/assets/15bd6b0b-c685-47e1-9d12-687173b65a21
 
 ![月视图](assets/screenshots/zh/month-live.png)
 

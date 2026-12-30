@@ -31,9 +31,7 @@
   <a href="https://jpop-live-calendar.pages.dev/?lang=ja"><img src="assets/readme/website.svg" alt="公式サイト" height="45"></a>
 </p>
 
-<p align="center">
-  <video src="https://jpop-live-calendar.pages.dev/video/2.0/ja.mp4" width="100%" autoplay muted loop playsinline controls aria-label="2.0 紹介映像「一枚のチケットの旅」"></video>
-</p>
+https://github.com/user-attachments/assets/3fa367aa-ecd4-46fe-9a5f-7a3fcda522dc
 
 ![月表示](assets/screenshots/ja/month-live.png)
 

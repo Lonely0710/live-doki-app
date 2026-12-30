@@ -6,7 +6,7 @@
 | macOS 磁盘映像 | `packaging/darwin/` | Finder 背景的 SVG 原稿和两种分辨率的 PNG。 |
 | Windows 安装器 | `packaging/windows/` | NSIS 脚本、向导页原稿、BMP 和 ICO。 |
 | 官网 | `docs/` | 网页、字体、图标动画和 1080p 短片。构建脚本只复制清单中的公开文件。 |
-| 三语 README | `assets/readme/` | 封面、徽章、下载按钮和致谢图。封面链接与播放器共用对应语言的官网地址。 |
+| 三语 README | `assets/readme/` | 封面、徽章、下载按钮和致谢图。封面链接到对应语言的 4K 原片，正文用 GitHub 附件内嵌播放 1080p60 版本。 |
 | 4K 宣传片 | Cloudflare R2 的 `livedoki-media` 私有桶 | 本地原片与对象路径均为 `video/2.0/{zh,ja,en}.mp4`。Git 只保存校验值，原片不进 Git 或 Pages 静态目录。 |
 | 共用资源 | `assets/screenshots/`、`assets/features/`、`assets/credits/` | 官网与 README 复用截图、功能图标与致谢素材。桌面端只内嵌 `credits/credits.go` 列出的标识。 |
 
@@ -23,6 +23,8 @@
 [图标维护说明](../internal/icons/README.md)列出了重新采样图标所需的工具。应用、安装器和官网构建直接使用已入库的成品。插画重绘脚本另需本地设计源稿。预览、视频工程、提示词和构建产物都不进入资源目录。
 
 ## 视频托管
+
+在三语 README 中，将各自的 GitHub 视频附件地址（`https://github.com/user-attachments/assets/…`）单独放在一个段落，前后各留一行空白。GitHub 会生成带播放控件的播放器。换片时同步更新 `scripts/assets.test.cjs` 中的语言和附件 ID 对照表，并检查 GitHub 渲染后的三个页面。视频附件无需提交到仓库。
 
 官网贴纸短片由 Pages 直接提供。只有 `/video/2.0/*` 进入 Pages Function。生产环境通过 `wrangler.jsonc` 的 `TRAILERS` 绑定读取 R2，预览部署不绑定生产桶。不要开启整桶公开访问。
 

@@ -45,23 +45,34 @@ test('build requirements match the public badges and download guide', () => {
   assert.ok(read('docs/download.html').includes('macOS ' + mac + ' / Apple Silicon'))
 })
 
-test('README links resolve and each language uses its own R2 film and screenshots', () => {
-  const published = new Set()
+test('each README embeds its GitHub video and links the cover to the matching 4K film', () => {
+  const attachments = {
+    zh: '15bd6b0b-c685-47e1-9d12-687173b65a21',
+    ja: '3fa367aa-ecd4-46fe-9a5f-7a3fcda522dc',
+    en: 'df899681-7150-4355-bc05-a395da023a8b'
+  }
   const trailers = require('./trailers.json')
   for (const [file, lang] of readmes) {
     const md = read(file)
-    const media = new Set()
     const key = 'video/2.0/' + lang + '.mp4'
     assert.match(trailers[key], /^[a-f0-9]{64}$/)
     const film = 'https://jpop-live-calendar.pages.dev/' + key
-    assert.ok(md.includes('<a href="' + film + '"'), file + ' hero')
-    assert.ok(md.includes('<video src="' + film + '"'), file + ' video')
+    const hero = lang === 'zh' ? 'hero.svg' : 'hero.' + lang + '.svg'
+    const cover = md.match(/<a href="([^"]+)"[^>]*><img src="assets\/readme\/(hero[^"]*)"/)
+    assert.deepEqual(cover?.slice(1), [film, hero], file + ' cover')
+    const inline = 'https://github.com/user-attachments/assets/' + attachments[lang]
+    assert.deepEqual(md.match(/https:\/\/github\.com\/user-attachments\/assets\/[^\s]+/g), [inline], file)
+    assert.ok(md.includes('\n\n' + inline + '\n\n'), file + ' video needs its own paragraph')
+    assert.doesNotMatch(md, /<video\b/i, file)
+  }
+})
+
+test('README links resolve and each language uses its own screenshots', () => {
+  const published = new Set()
+  for (const [file, lang] of readmes) {
+    const md = read(file)
+    const media = new Set()
     for (const [, url] of md.matchAll(/(?:\b(?:src|srcset|href)="|\]\()([^"\s)]+)/g)) {
-      if (url.includes('.mp4')) {
-        assert.equal(url, film)
-        media.add(url)
-        continue
-      }
       if (/^(?:https?:|#)/.test(url)) continue
       const name = url.split(/[?#]/)[0]
       assert.ok(fs.existsSync(path.join(root, name)), file + ' missing ' + name)
@@ -71,7 +82,7 @@ test('README links resolve and each language uses its own R2 film and screenshot
         media.add(name)
       }
     }
-    assert.equal(media.size, 6, file + ' should show five screenshots and one film')
+    assert.equal(media.size, 5, file + ' should show five screenshots')
   }
   const dir = 'assets/readme'
   for (const entry of fs.readdirSync(path.join(root, dir), {recursive:true})) {

@@ -31,9 +31,7 @@
   <a href="https://jpop-live-calendar.pages.dev/?lang=en"><img src="assets/readme/website.svg" alt="Website" height="45"></a>
 </p>
 
-<p align="center">
-  <video src="https://jpop-live-calendar.pages.dev/video/2.0/en.mp4" width="100%" autoplay muted loop playsinline controls aria-label="Watch the 2.0 trailer “A Ticket’s Journey”"></video>
-</p>
+https://github.com/user-attachments/assets/df899681-7150-4355-bc05-a395da023a8b
 
 ![Month view](assets/screenshots/en/month-live.png)
 
