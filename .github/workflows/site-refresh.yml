@@ -4,6 +4,11 @@ on:
     # Stagger the four daily runs away from the busiest UTC hours.
     - cron: '37 2,8,14,20 * * *'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional latest stable tag to verify (vX.Y.Z)'
+        type: string
+        required: false
   release:
     types: [published]
 
@@ -33,5 +38,6 @@ jobs:
       - name: Refresh Pages and verify the live site
         env:
           CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+          GITHUB_TOKEN: ${{ (github.event_name == 'release' || inputs.release_tag) && github.token || '' }}
         run: node scripts/refresh-site.cjs

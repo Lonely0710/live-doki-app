@@ -1,11 +1,17 @@
 // A successful Deploy Hook response only means the build was queued.
 const site = 'https://jpop-live-calendar.pages.dev'
+const latestRelease = 'https://api.github.com/repos/Lonely0710/live-doki-app/releases/latest'
 const targets = ['darwin-arm64', 'windows-amd64']
 const trailers = Object.keys(require('./trailers.json'))
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 async function readJSON(url) {
-  const response = await fetch(url, {signal: AbortSignal.timeout(10000), cache: 'no-store'})
+  const options = {signal: AbortSignal.timeout(10000), cache: 'no-store'}
+  if (url === latestRelease && process.env.GITHUB_TOKEN) {
+    options.headers = {Authorization: 'Bearer ' + process.env.GITHUB_TOKEN}
+    options.redirect = 'error'
+  }
+  const response = await fetch(url, options)
   if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url)
   return response.json()
 }
@@ -42,9 +48,10 @@ async function checkTrailers(get = fetch) {
 
 async function refresh({event, tag, hook, read = readJSON, send = trigger, wait = sleep, attempts = 30, probe = checkTrailers}) {
   const start = Date.now()
-  if (event === 'release') {
+  const verifyRelease = event === 'release' || (event === 'workflow_dispatch' && tag)
+  if (verifyRelease) {
     if (!/^v\d+\.\d+\.\d+$/.test(tag)) throw new Error('Expected a stable vX.Y.Z tag')
-    const latest = await read('https://api.github.com/repos/Lonely0710/live-doki-app/releases/latest')
+    const latest = await read(latestRelease)
     if (latest.tag_name !== tag) {
       console.log('Skipping a release that is not marked latest:', tag)
       return
@@ -70,7 +77,7 @@ async function refresh({event, tag, hook, read = readJSON, send = trigger, wait 
         reason = 'the public event snapshot is still old'
         continue
       }
-      if (event === 'release') {
+      if (verifyRelease) {
         const manifests = await Promise.all(targets.map(platform =>
           read(site + '/updates/update-' + platform + '.json?check=' + Date.now())))
         if (manifests.some(m => 'v' + m.version !== tag)) {

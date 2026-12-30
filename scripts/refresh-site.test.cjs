@@ -49,6 +49,47 @@ test('a missing deploy hook fails before contacting Cloudflare', async () => {
   await assert.rejects(refresh({event: 'workflow_dispatch'}), /Missing CF_DEPLOY_HOOK/)
 })
 
+test('only the GitHub release lookup receives the Actions token, including manual retries', async t => {
+  const original = process.env.GITHUB_TOKEN
+  t.after(() => {
+    if (original === undefined) delete process.env.GITHUB_TOKEN
+    else process.env.GITHUB_TOKEN = original
+  })
+  process.env.GITHUB_TOKEN = 'test-only'
+  const hook = 'https://example.org/hook'
+  const seen = []
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const headers = new Headers(options.headers)
+    if (url === 'https://api.github.com/repos/Lonely0710/live-doki-app/releases/latest') {
+      assert.equal(headers.get('Authorization'), 'Bearer test-only')
+      assert.equal(options.redirect, 'error')
+      seen.push('latest')
+      return Response.json({tag_name: 'v2.0.0'})
+    }
+    assert.equal(headers.has('Authorization'), false)
+    if (url === hook) {
+      seen.push('hook')
+      return new Response(null)
+    }
+    const {origin, pathname} = new URL(url)
+    assert.equal(origin, 'https://jpop-live-calendar.pages.dev')
+    seen.push(pathname)
+    if (pathname.endsWith('.mp4')) {
+      return new Response('1234ftyp', {status: 206, headers: {
+        'Content-Type': 'video/mp4', 'Content-Range': 'bytes 0-7/1234'
+      }})
+    }
+    return Response.json(pathname.endsWith('events.json') ? current() : {version: '2.0.0'})
+  })
+  for (const event of ['release', 'workflow_dispatch']) {
+    seen.length = 0
+    await refresh({event, tag: 'v2.0.0', hook, wait: async () => {}, attempts: 1})
+    assert.deepEqual(seen.sort(), ['latest', 'hook', '/data/events.json',
+      '/updates/update-darwin-arm64.json', '/updates/update-windows-amd64.json',
+      '/video/2.0/zh.mp4', '/video/2.0/ja.mp4', '/video/2.0/en.mp4'].sort())
+  }
+})
+
 test('probe the three public video routes with tiny requests and reject HTML fallbacks', async () => {
   const urls = []
   const headers = {'Content-Type': 'video/mp4', 'Content-Range': 'bytes 0-7/1234'}
